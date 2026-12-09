@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國中自然第一冊｜自主學習數位教學島嶼（四大單元整合總入口）</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --card: rgba(22, 33, 54, 0.92);
+      --border: rgba(148, 163, 184, 0.24);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --green: #4ade80;
+      --amber: #facc15;
+      --purple: #c084fc;
+      --rose: #fb7185;
+      --teal: #2dd4bf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 5%, rgba(192, 132, 252, 0.14) 0%, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 56px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px 18px 40px; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(23, 37, 84, 0.9) 55%, rgba(17, 46, 56, 0.92) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 22px;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+      margin-bottom: 18px;
+    }
+    .hero-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .hero h1 { font-size: 1.72rem; color: #ffffff; margin-bottom: 6px; letter-spacing: 0.4px; }
+    .hero p { font-size: 0.92rem; color: #cbd5e1; max-width: 720px; }
+
+    .hero-qr {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(10, 16, 30, 0.86);
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      border-radius: 16px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: transform 0.16s, border-color 0.16s;
+    }
+    .hero-qr:hover { transform: translateY(-2px); border-color: var(--amber); }
+    .hero-qr img { width: 78px; height: 78px; background: #fff; padding: 4px; border-radius: 10px; }
+
+    /* Top Control Bar: Role Switch + Global Cloud Bind */
+    .control-bar {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .role-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .role-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s;
+    }
+    .role-btn.active-stu { background: linear-gradient(135deg, #22c55e, #16a34a); color: #052e16; box-shadow: 0 2px 12px rgba(34, 197, 94, 0.45); }
+    .role-btn.active-tch { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #ffffff; box-shadow: 0 2px 12px rgba(56, 189, 248, 0.45); }
+
+    .cloud-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+    }
+    .cloud-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+    }
+    .cloud-pill.ok { background: rgba(34, 197, 94, 0.18); border-color: rgba(74, 222, 128, 0.6); color: #86efac; }
+
+    .cloud-drawer {
+      display: none;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .cloud-drawer.open { display: block; }
+    .cloud-input {
+      flex: 1;
+      min-width: 260px;
+      background: #0b1120;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      color: #ffffff;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .cloud-input:focus { border-color: var(--teal); }
+
+    /* Unit Cards Grid */
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .unit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .unit-card:hover { transform: translateY(-3px); }
+    .unit-card.rose { border-top: 5px solid var(--rose); }
+    .unit-card.sky { border-top: 5px solid var(--cyan); }
+    .unit-card.green { border-top: 5px solid var(--green); }
+    .unit-card.teal { border-top: 5px solid var(--teal); }
+
+    .unit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .unit-chap {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      margin-bottom: 5px;
+    }
+    .unit-card h2 { font-size: 1.24rem; color: #ffffff; line-height: 1.3; }
+    .unit-comic-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--amber);
+      margin-top: 3px;
+    }
+    .unit-desc { font-size: 0.86rem; color: #cbd5e1; }
+
+    .feature-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fpill {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: transform 0.14s, opacity 0.14s;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn.rose { background: linear-gradient(135deg, #fb7185, #e11d48); color: #ffffff; }
+    .btn.sky { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #ffffff; }
+    .btn.green { background: linear-gradient(135deg, #4ade80, #16a34a); color: #052e16; }
+    .btn.teal { background: linear-gradient(135deg, #2dd4bf, #0d9488); color: #042f2e; }
+    .btn.amber { background: linear-gradient(135deg, #facc15, #f59e0b); color: #1c1002; }
+    .btn.purple { background: linear-gradient(135deg, #c084fc, #7c3aed); color: #ffffff; }
+    .btn.outline { background: rgba(255, 255, 255, 0.06); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .btn.sm { padding: 6px 10px; font-size: 0.78rem; }
+
+    /* Teacher Section inside Unit Card */
+    .teacher-panel {
+      display: none;
+      background: rgba(10, 16, 30, 0.72);
+      border: 1px dashed rgba(56, 189, 248, 0.4);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    body.mode-teacher .teacher-panel { display: block; }
+    .teacher-panel-title { font-size: 0.78rem; font-weight: 800; color: #7dd3fc; margin-bottom: 8px; }
+
+    /* Overview Comparison Matrix */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .section-card h2 { font-size: 1.15rem; color: #ffffff; margin-bottom: 12px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.08); vertical-align: top; }
+    th { background: rgba(15, 23, 42, 0.85); color: #7dd3fc; font-weight: 800; white-space: nowrap; }
+
+    /* Skill Footer Banner */
+    .skill-banner {
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.35), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Fullscreen QR Projection Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 9, 20, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .qr-modal {
+      background: #0f172a;
+      border: 2px solid var(--cyan);
+      border-radius: 22px;
+      padding: 26px 30px;
+      text-align: center;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8);
+    }
+    .qr-modal img { width: 270px; height: 270px; background: #fff; padding: 10px; border-radius: 14px; margin: 14px 0; }
+
+    @media (max-width: 880px) {
+      .units-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Hero Banner -->
+    <header class="hero">
+      <div>
+        <span class="hero-tag">國中自然科學第一冊（七上生物）• 科技輔助自主學習四學模式 • 完整數位教學島嶼</span>
+        <h1>🏝️ 七上生物自主學習總入口網（四大單元整合）</h1>
+        <p>一站串聯 <strong>3-2 循環系統</strong>、<strong>3-3 免疫反應</strong>、<strong>4-1 神經與反應時間</strong>、<strong>4-2 內分泌系統</strong>！內含互動實驗室、路徑排序遊戲、8 格解剖填圖錯題人數統計、漫畫學習單與 Google Sheet 教師管理後台。</p>
+      </div>
+      <div class="hero-qr" id="openMasterQrBtn" title="點擊放大投影總入口 QR Code">
+        <img id="masterQrImg" src="" alt="總入口 QR Code" />
+        <div>
+          <strong style="display:block; font-size:0.9rem; color:var(--cyan);">📱 一碼通四單元</strong>
+          <span style="font-size:0.74rem; color:var(--muted);">點擊放大全螢幕投影</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Role Switcher & Global Google Sheet Connection Bar -->
+    <div class="control-bar">
+      <div class="role-switch" role="tablist">
+        <button class="role-btn active-stu" id="btnRoleStudent" type="button">👩‍🎓 學生學習模式（選單元進入）</button>
+        <button class="role-btn" id="btnRoleTeacher" type="button">👨‍🏫 教師公開授課模式（說觀議課／管理後台）</button>
+      </div>
+
+      <div class="cloud-inline">
+        <span class="cloud-pill" id="globalCloudPill">⚪ 雲端試算表：未綁定</span>
+        <button class="btn outline sm" id="toggleCloudDrawerBtn" type="button" style="border-color:var(--teal); color:#5eead4;">☁️ 綁定全站 Google Sheet</button>
+      </div>
+    </div>
+
+    <!-- Collapsible Global Apps Script Binder -->
+    <div class="cloud-drawer" id="cloudDrawer">
+      <div style="font-size:0.86rem; font-weight:700; color:#99f6e4; margin-bottom:8px;">
+        🔗 選用進階：貼上您的 Google Apps Script 網址（<code>/exec</code>），下方所有單元的實驗室、測驗與總入口 QR Code 皆會自動帶上 <code>?api=...</code>！
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input type="text" id="globalApiInput" class="cloud-input" placeholder="貼上 https://script.google.com/macros/s/.../exec 網址（各單元亦可至各別管理後台獨立設定）" />
+        <button class="btn teal" id="saveGlobalApiBtn" type="button">✅ 儲存並套用全站</button>
+        <button class="btn outline" id="clearGlobalApiBtn" type="button">✕ 清除</button>
+      </div>
+    </div>
+
+    <!-- 4 Units Main Grid -->
+    <section class="units-grid" id="unitsGrid"></section>
+
+    <!-- Cross-Unit Curriculum & Digital Assessment Matrix -->
+    <section class="section-card">
+      <h2>📊 七上生物四大單元｜四學自主學習與數位診斷總覽對照表</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>章節單元</th>
+              <th>原創漫畫任務單</th>
+              <th>五次實作數據探究</th>
+              <th>4 關路徑排序遊戲</th>
+              <th>8 格解剖填圖（錯題統計）</th>
+              <th>三大核心破解迷思</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--rose);">3-2 人體的循環系統</strong></td>
+              <td>《紅血球特快車：心肺大冒險》</td>
+              <td>運動前後五時段脈搏速率曲線（次/分）</td>
+              <td>體循環、肺循環、靜脈注射追蹤、血管瓣膜陷阱</td>
+              <td>心臟四腔室 × 四大血管（藍缺氧／紅充氧＋左心室壁最厚）</td>
+              <td>肺動脈流缺氧血、解剖圖左右相反、微血管流速最慢</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--cyan);">3-3 人體的防禦作用（免疫反應）</strong></td>
+              <td>《白血球防衛隊：病毒入侵大作戰》</td>
+              <td>初次 vs. 再次免疫五時段抗體濃度（U/mL）</td>
+              <td>發炎吞噬、疫苗免疫記憶、呼吸道纖毛、專一性陷阱</td>
+              <td>第一／二道（皮膜胃酸吞噬發炎）vs. 第三道（Y型抗體＋記憶）</td>
+              <td>發炎具保護作用、抗體專一性（鑰匙配鎖）、白血球可穿出血管</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--green);">4-1 神經系統與反應時間測定</strong></td>
+              <td>《閃電特務：神經反應大作戰》</td>
+              <td>四合一實測：實體接尺 × 視覺 × 聽覺 × 神槍手射擊（ms）</td>
+              <td>視覺接尺、聽覺聲音、神槍手小腦協調、縮手反射陷阱</td>
+              <td>腦部切面（大腦/小腦/腦幹）＋脊髓＋腦/脊神經＋中樞/周圍</td>
+              <td>接尺為大腦意識非反射、腦神經屬周圍神經、數據異常誠實分析</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--teal);">4-2 內分泌系統與血糖恆定</strong></td>
+              <td>《荷爾蒙特攻隊：血糖危機大作戰》</td>
+              <td>餐後五時段血糖波動與回穩紀錄（mg/dL）</td>
+              <td>飯後胰島素降血糖、飢餓升糖素、腎上腺素、無導管陷阱</td>
+              <td>六大內分泌腺體（腦垂/甲狀/副甲/腎上/胰島/性腺）＋內外分泌</td>
+              <td>激素只需微量、胰臟具內外雙重分泌、唯一降血糖為胰島素</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Reusable Skill Download Banner -->
+    <section class="skill-banner">
+      <div>
+        <h3 style="font-size:1.05rem; color:#e9d5ff; margin-bottom:4px;">🧩 給自然科共備夥伴：一鍵產出新單元的「自主學習公開課技能包」</h3>
+        <p style="font-size:0.84rem; color:#cbd5e1;">本網站四大單元皆透過自製 Antigravity 技能 <code>science-srl-lesson-kit</code> 打造，下載 ZIP 即可快速套用到更多自然科學單元！</p>
+      </div>
+      <div class="btn-row" style="margin:0;">
+        <a class="btn purple" href="https://otterlin.github.io/reaction-lesson-hub/downloads/science-srl-lesson-kit.zip" download>⬇️ 下載技能包 ZIP (58 KB)</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Fullscreen QR Modal -->
+  <div class="modal-bg" id="qrModal">
+    <div class="qr-modal">
+      <h2 id="qrModalTitle" style="font-size:1.22rem; color:var(--cyan);"></h2>
+      <p id="qrModalSub" style="font-size:0.84rem; color:var(--muted); margin-top:4px;"></p>
+      <img id="qrModalImg" src="" alt="投影 QR Code" />
+      <div id="qrModalUrl" style="font-size:0.74rem; color:#cbd5e1; word-break:break-all; margin-bottom:14px;"></div>
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn sky" id="copyModalUrlBtn" type="button">🔗 複製網址</button>
+        <button class="btn outline" id="closeQrModalBtn" type="button">✕ 關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GLOBAL_API_KEY = 'bio7_global_gas_api_url';
+    let globalApi = '';
+    let modalCurrentUrl = '';
+
+    const UNITS = [
+      {
+        id: 'circulatory',
+        theme: 'rose',
+        chap: '第 3 章｜3-2 運輸作用',
+        title: '❤️ 人體的循環系統與雙重循環',
+        comic: '🚆 漫畫主題：《紅血球特快車：心肺大冒險》',
+        desc: '運動前後五時段脈搏實測、體／肺循環與靜脈注射路徑排序、高清心臟四腔室與四大血管 8 格解剖填圖（含各題錯題人數統計）。',
+        pills: ['💓 五時段脈搏', '🧠 4關循環排序', '🩻 心臟8格填圖', '📄 雙面彩漫講義'],
+        hubUrl: 'https://otterlin.github.io/circulatory-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/circulatory-lab/',
+        orderParam: 'order',
+        labelParam: 'label',
+        slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/circulatory-lesson-hub/downloads/' + encodeURIComponent('01_人體的循環系統與雙重循環_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/circulatory-lesson-hub/downloads/' + encodeURIComponent('02_人體的循環系統與雙重循環_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/circulatory-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/circulatory-lesson-hub/downloads/' + encodeURIComponent('01_人體的循環系統與雙重循環_圖解教學簡報.pptx')
+      },
+      {
+        id: 'immune',
+        theme: 'sky',
+        chap: '第 3 章｜3-3 人體防禦',
+        title: '🛡️ 人體的三道防線與免疫反應',
+        comic: '🛡️ 漫畫主題：《白血球防衛隊：病毒入侵大作戰》',
+        desc: '初次 vs. 再次免疫抗體濃度記憶曲線、發炎吞噬與疫苗路徑排序、三道防線（專一／非專一性）8 格概念填圖與錯題診斷。',
+        pills: ['📈 抗體記憶曲線', '🧠 4關防線排序', '🩻 免疫8格填圖', '📄 雙面彩漫講義'],
+        hubUrl: 'https://otterlin.github.io/immune-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/immune-lab/',
+        orderParam: 'order',
+        labelParam: 'label',
+        slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/immune-lesson-hub/downloads/' + encodeURIComponent('01_人體的三道防線與免疫反應_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/immune-lesson-hub/downloads/' + encodeURIComponent('02_人體的三道防線與免疫反應_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/immune-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/immune-lesson-hub/downloads/' + encodeURIComponent('01_人體的三道防線與免疫反應_圖解教學簡報.pptx')
+      },
+      {
+        id: 'reaction',
+        theme: 'green',
+        chap: '第 4 章｜4-1 神經系統',
+        title: '⚡ 神經系統與反應時間測定',
+        comic: '⚡ 漫畫主題：《閃電特務：神經反應大作戰》',
+        desc: '六合一旗艦實驗室（實體接尺換算 × 視覺變色 × 聽覺聲音 × 神槍手射擊 × 神經路徑排序 × 中樞周圍解剖填圖）＋ 15 頁互動網頁簡報！',
+        pills: ['⚡ 六合一實驗室', '🖥️ 15頁互動簡報', '🧠 神經路徑排序', '🩻 中樞/周圍填圖'],
+        hubUrl: 'https://otterlin.github.io/reaction-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/reaction-lab/',
+        orderParam: 'pathway',
+        labelParam: 'nervous',
+        slidesUrl: 'https://otterlin.github.io/reaction-slides/',
+        wsPdf: 'https://otterlin.github.io/reaction-lesson-hub/downloads/' + encodeURIComponent('國中自然第一冊_閃電特務神經反應大作戰_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/reaction-lesson-hub/downloads/' + encodeURIComponent('國中自然第一冊_閃電特務神經反應大作戰_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: '',
+        pptxUrl: 'https://otterlin.github.io/reaction-lesson-hub/downloads/' + encodeURIComponent('國中自然_神經傳導與反應時間測定_圖解教學簡報.pptx')
+      },
+      {
+        id: 'endocrine',
+        theme: 'teal',
+        chap: '第 4 章｜4-2 內分泌系統',
+        title: '🧬 內分泌系統與血糖恆定調節',
+        comic: '🧬 漫畫主題：《荷爾蒙特攻隊：血糖危機大作戰》',
+        desc: '餐後五時段血糖波動登錄、胰島素／升糖素／腎上腺素與無導管路徑排序、六大內分泌腺體 8 格解剖向量填圖與錯題人數看板。',
+        pills: ['🩸 餐後血糖曲線', '🧠 4關激素排序', '🩻 腺體8格填圖', '📄 雙面彩漫講義'],
+        hubUrl: 'https://otterlin.github.io/endocrine-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/endocrine-lab/',
+        orderParam: 'order',
+        labelParam: 'label',
+        slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/endocrine-lesson-hub/downloads/' + encodeURIComponent('01_內分泌系統與血糖恆定調節_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/endocrine-lesson-hub/downloads/' + encodeURIComponent('02_內分泌系統與血糖恆定調節_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/endocrine-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/endocrine-lesson-hub/downloads/' + encodeURIComponent('01_內分泌系統與血糖恆定調節_圖解教學簡報.pptx')
+      }
+    ];
+
+    function withApi(baseUrl, mode = '', hash = '') {
+      const p = new URLSearchParams();
+      if (mode) p.set('mode', mode);
+      if (globalApi) p.set('api', globalApi);
+      const qs = p.toString();
+      return baseUrl + (qs ? `?${qs}` : '') + hash;
+    }
+
+    function getMasterUrl() {
+      const base = window.location.protocol === 'file:'
+        ? 'https://otterlin.github.io/bio7-srl-hub/'
+        : (window.location.origin + window.location.pathname);
+      return globalApi ? `${base}?api=${encodeURIComponent(globalApi)}` : base;
+    }
+
+    function openQrModal(title, sub, url) {
+      modalCurrentUrl = url;
+      document.getElementById('qrModalTitle').textContent = title;
+      document.getElementById('qrModalSub').textContent = sub;
+      document.getElementById('qrModalImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(url)}`;
+      document.getElementById('qrModalUrl').textContent = url;
+      document.getElementById('qrModal').classList.add('open');
+    }
+
+    function renderUnits() {
+      const mUrl = getMasterUrl();
+      document.getElementById('masterQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(mUrl)}`;
+
+      const pill = document.getElementById('globalCloudPill');
+      if (globalApi) {
+        pill.className = 'cloud-pill ok';
+        pill.textContent = '🟢 全站已綁定 Google Sheet';
+      } else {
+        pill.className = 'cloud-pill';
+        pill.textContent = '⚪ 雲端試算表：未綁定（可單獨於各單元設定）';
+      }
+
+      const grid = document.getElementById('unitsGrid');
+      grid.innerHTML = UNITS.map((u, idx) => {
+        const labMain = withApi(u.labUrl);
+        const labOrder = withApi(u.labUrl, u.orderParam);
+        const labLabel = withApi(u.labUrl, u.labelParam);
+        const hubMain = withApi(u.hubUrl);
+        const hubAdmin = withApi(u.hubUrl, '', '#admin');
+        const hubFb = withApi(u.hubUrl, '', '#feedback');
+        return `
+          <article class="unit-card ${u.theme}">
+            <div class="unit-head">
+              <div>
+                <span class="unit-chap">${u.chap}</span>
+                <h2>${u.title}</h2>
+                <div class="unit-comic-tag">${u.comic}</div>
+              </div>
+              <button class="btn outline sm" data-unit-qr="${idx}" type="button" title="投影本單元實驗室 QR Code">📱 QR</button>
+            </div>
+
+            <p class="unit-desc">${u.desc}</p>
+
+            <div class="feature-pills">
+              ${u.pills.map(p => `<span class="fpill">${p}</span>`).join('')}
+            </div>
+
+            <!-- Student Quick Launch Buttons -->
+            <div class="btn-row">
+              <a class="btn ${u.theme}" href="${labMain}" target="_blank">🧪 互動實驗室</a>
+              <a class="btn outline" href="${labOrder}" target="_blank" style="border-color:#f472b6; color:#fbcfe8;">🧠 路徑排序</a>
+              <a class="btn outline" href="${labLabel}" target="_blank" style="border-color:#2dd4bf; color:#99f6e4;">🩻 8格填圖</a>
+              ${u.slidesUrl ? `<a class="btn outline" href="${u.slidesUrl}" target="_blank" style="border-color:#38bdf8; color:#7dd3fc;">🖥️ 互動簡報</a>` : ''}
+              <a class="btn outline" href="${u.wsPdf}" target="_blank">📄 漫畫學習單</a>
+            </div>
+
+            <!-- Teacher Public Observation & Admin Panel (Visible in Teacher Mode) -->
+            <div class="teacher-panel">
+              <div class="teacher-panel-title">👨‍🏫 教師公開授課・說觀議課・Google Sheet 管理入口</div>
+              <div class="btn-row" style="margin-top:0;">
+                <a class="btn sky sm" href="${hubMain}" target="_blank">🏫 單元公開課入口網</a>
+                <a class="btn teal sm" href="${hubAdmin}" target="_blank">⚙️ 教師管理後台</a>
+                <a class="btn amber sm" href="${hubFb}" target="_blank">📝 線上議課表</a>
+                <a class="btn outline sm" href="${u.pptxUrl}" download>📊 簡報 PPTX</a>
+                <a class="btn outline sm" href="${u.keyPdf}" target="_blank">✅ 參考答案</a>
+                ${u.signPdf ? `<a class="btn outline sm" href="${u.signPdf}" target="_blank">✍️ 1頁簽到單</a>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-unit-qr]').forEach(btn => {
+        const u = UNITS[Number(btn.dataset.unitQr)];
+        btn.addEventListener('click', () => {
+          const isTeacher = document.body.classList.contains('mode-teacher');
+          const url = isTeacher ? withApi(u.hubUrl) : withApi(u.labUrl);
+          const title = isTeacher ? `🏫 ${u.title}｜公開授課入口網` : `🧪 ${u.title}｜學生互動實驗室`;
+          const sub = isTeacher
+            ? '觀課師長掃碼瀏覽說觀課流程、下載檔案或填寫線上議課建議'
+            : '學生掃碼直接進入實驗室、路徑排序遊戲與 8 格解剖填圖測驗';
+          openQrModal(title, sub, url);
+        });
+      });
+    }
+
+    // Role switch listeners
+    const btnStu = document.getElementById('btnRoleStudent');
+    const btnTch = document.getElementById('btnRoleTeacher');
+    btnStu.addEventListener('click', () => {
+      document.body.classList.remove('mode-teacher');
+      btnStu.className = 'role-btn active-stu';
+      btnTch.className = 'role-btn';
+    });
+    btnTch.addEventListener('click', () => {
+      document.body.classList.add('mode-teacher');
+      btnStu.className = 'role-btn';
+      btnTch.className = 'role-btn active-tch';
+    });
+
+    // Cloud drawer listeners
+    const drawer = document.getElementById('cloudDrawer');
+    document.getElementById('toggleCloudDrawerBtn').addEventListener('click', () => drawer.classList.toggle('open'));
+    document.getElementById('saveGlobalApiBtn').addEventListener('click', () => {
+      globalApi = document.getElementById('globalApiInput').value.trim();
+      if (globalApi) localStorage.setItem(GLOBAL_API_KEY, globalApi);
+      else localStorage.removeItem(GLOBAL_API_KEY);
+      renderUnits();
+      drawer.classList.remove('open');
+    });
+    document.getElementById('clearGlobalApiBtn').addEventListener('click', () => {
+      globalApi = '';
+      localStorage.removeItem(GLOBAL_API_KEY);
+      document.getElementById('globalApiInput').value = '';
+      renderUnits();
+    });
+
+    // Modal listeners
+    document.getElementById('openMasterQrBtn').addEventListener('click', () => {
+      openQrModal(
+        '🏝️ 七上生物自主學習總入口網（四單元合一）',
+        globalApi ? '✅ 已自動綁定 Google Sheet！掃碼即可選擇四大單元開始探究' : '掃碼選擇 3-2 循環、3-3 免疫、4-1 神經或 4-2 內分泌進入學習！',
+        getMasterUrl()
+      );
+    });
+    document.getElementById('closeQrModalBtn').addEventListener('click', () => document.getElementById('qrModal').classList.remove('open'));
+    document.getElementById('qrModal').addEventListener('click', e => { if (e.target.id === 'qrModal') document.getElementById('qrModal').classList.remove('open'); });
+    document.getElementById('copyModalUrlBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(modalCurrentUrl).then(() => alert('✅ 已複製網址！'));
+    });
+
+    // Boot
+    const pApi = new URLSearchParams(window.location.search).get('api');
+    if (pApi && pApi.startsWith('https://script.google.com/')) {
+      globalApi = pApi.trim();
+      localStorage.setItem(GLOBAL_API_KEY, globalApi);
+    } else {
+      globalApi = (localStorage.getItem(GLOBAL_API_KEY) || '').trim();
+    }
+    document.getElementById('globalApiInput').value = globalApi;
+    if (window.location.hash === '#teacher') btnTch.click();
+    renderUnits();
+  </script>
+</body>
+</html>
