@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>國中自然第一冊｜自主學習數位教學島嶼（四大單元整合總入口）</title>
+  <title>國中自然第一冊｜自主學習數位教學島嶼（九大單元完整版總入口）</title>
   <style>
     :root {
       --bg: #070d1a;
@@ -17,20 +17,23 @@
       --purple: #c084fc;
       --rose: #fb7185;
       --teal: #2dd4bf;
+      --orange: #fb923c;
+      --emerald: #34d399;
+      --indigo: #818cf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
       background:
-        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 85% 5%, rgba(192, 132, 252, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 5%, rgba(192, 132, 252, 0.14) 0%, transparent 45%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.55;
       padding-bottom: 56px;
     }
-    .container { max-width: 1180px; margin: 0 auto; padding: 20px 18px 40px; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 20px 18px 40px; }
 
     /* Hero Banner */
     .hero {
@@ -44,7 +47,7 @@
       gap: 20px;
       flex-wrap: wrap;
       box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .hero-tag {
       display: inline-block;
@@ -58,7 +61,7 @@
       margin-bottom: 8px;
     }
     .hero h1 { font-size: 1.72rem; color: #ffffff; margin-bottom: 6px; letter-spacing: 0.4px; }
-    .hero p { font-size: 0.92rem; color: #cbd5e1; max-width: 720px; }
+    .hero p { font-size: 0.91rem; color: #cbd5e1; max-width: 750px; }
 
     .hero-qr {
       display: flex;
@@ -74,7 +77,7 @@
     .hero-qr:hover { transform: translateY(-2px); border-color: var(--amber); }
     .hero-qr img { width: 78px; height: 78px; background: #fff; padding: 4px; border-radius: 10px; }
 
-    /* Top Control Bar: Role Switch + Global Cloud Bind */
+    /* Top Control Bar */
     .control-bar {
       background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--border);
@@ -85,7 +88,7 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
     .role-switch {
       display: inline-flex;
@@ -94,14 +97,15 @@
       border-radius: 999px;
       padding: 4px;
       gap: 4px;
+      flex-wrap: wrap;
     }
     .role-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
       font-family: inherit;
@@ -129,13 +133,41 @@
     }
     .cloud-pill.ok { background: rgba(34, 197, 94, 0.18); border-color: rgba(74, 222, 128, 0.6); color: #86efac; }
 
+    /* Chapter Filter Pill Bar */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .filter-btn {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--cyan); color: #ffffff; }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 2px 12px rgba(56, 189, 248, 0.35);
+    }
+
     .cloud-drawer {
       display: none;
       background: rgba(15, 23, 42, 0.94);
       border: 1px solid rgba(45, 212, 191, 0.45);
       border-radius: 14px;
       padding: 14px 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .cloud-drawer.open { display: block; }
     .cloud-input {
@@ -155,73 +187,78 @@
     /* Unit Cards Grid */
     .units-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
       margin-bottom: 22px;
     }
     .unit-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px 22px;
+      padding: 18px 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
       transition: transform 0.18s, border-color 0.18s;
     }
     .unit-card:hover { transform: translateY(-3px); }
+    .unit-card.indigo { border-top: 5px solid var(--indigo); }
+    .unit-card.emerald { border-top: 5px solid var(--emerald); }
+    .unit-card.orange { border-top: 5px solid var(--orange); }
+    .unit-card.green { border-top: 5px solid var(--green); }
     .unit-card.rose { border-top: 5px solid var(--rose); }
     .unit-card.sky { border-top: 5px solid var(--cyan); }
-    .unit-card.green { border-top: 5px solid var(--green); }
+    .unit-card.amber { border-top: 5px solid var(--amber); }
     .unit-card.teal { border-top: 5px solid var(--teal); }
+    .unit-card.purple { border-top: 5px solid var(--purple); }
 
     .unit-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
     }
     .unit-chap {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       padding: 2px 9px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       color: #e2e8f0;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
-    .unit-card h2 { font-size: 1.24rem; color: #ffffff; line-height: 1.3; }
+    .unit-card h2 { font-size: 1.12rem; color: #ffffff; line-height: 1.3; }
     .unit-comic-tag {
-      font-size: 0.8rem;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--amber);
       margin-top: 3px;
     }
-    .unit-desc { font-size: 0.86rem; color: #cbd5e1; }
+    .unit-desc { font-size: 0.82rem; color: #cbd5e1; }
 
-    .feature-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .feature-pills { display: flex; flex-wrap: wrap; gap: 5px; }
     .fpill {
-      font-size: 0.74rem;
-      padding: 3px 9px;
+      font-size: 0.71rem;
+      padding: 2px 8px;
       border-radius: 999px;
       background: rgba(15, 23, 42, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #e2e8f0;
     }
 
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+    .btn-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: auto; }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 8px 13px;
+      gap: 4px;
+      padding: 7px 11px;
       border-radius: 10px;
       text-decoration: none;
-      font-size: 0.83rem;
+      font-size: 0.79rem;
       font-weight: 700;
       cursor: pointer;
       border: none;
@@ -229,6 +266,9 @@
       transition: transform 0.14s, opacity 0.14s;
     }
     .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn.indigo { background: linear-gradient(135deg, #818cf8, #4f46e5); color: #ffffff; }
+    .btn.emerald { background: linear-gradient(135deg, #34d399, #059669); color: #022c22; }
+    .btn.orange { background: linear-gradient(135deg, #fb923c, #ea580c); color: #ffffff; }
     .btn.rose { background: linear-gradient(135deg, #fb7185, #e11d48); color: #ffffff; }
     .btn.sky { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #ffffff; }
     .btn.green { background: linear-gradient(135deg, #4ade80, #16a34a); color: #052e16; }
@@ -236,20 +276,20 @@
     .btn.amber { background: linear-gradient(135deg, #facc15, #f59e0b); color: #1c1002; }
     .btn.purple { background: linear-gradient(135deg, #c084fc, #7c3aed); color: #ffffff; }
     .btn.outline { background: rgba(255, 255, 255, 0.06); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.18); }
-    .btn.sm { padding: 6px 10px; font-size: 0.78rem; }
+    .btn.sm { padding: 5px 9px; font-size: 0.75rem; }
 
-    /* Teacher Section inside Unit Card */
+    /* Teacher Section */
     .teacher-panel {
       display: none;
       background: rgba(10, 16, 30, 0.72);
       border: 1px dashed rgba(56, 189, 248, 0.4);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 11px;
     }
     body.mode-teacher .teacher-panel { display: block; }
-    .teacher-panel-title { font-size: 0.78rem; font-weight: 800; color: #7dd3fc; margin-bottom: 8px; }
+    .teacher-panel-title { font-size: 0.75rem; font-weight: 800; color: #7dd3fc; margin-bottom: 7px; }
 
-    /* Overview Comparison Matrix */
+    /* Overview Matrix */
     .section-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -259,11 +299,11 @@
     }
     .section-card h2 { font-size: 1.15rem; color: #ffffff; margin-bottom: 12px; }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.08); vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 9px 9px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.08); vertical-align: top; }
     th { background: rgba(15, 23, 42, 0.85); color: #7dd3fc; font-weight: 800; white-space: nowrap; }
 
-    /* Skill Footer Banner */
+    /* Skill Footer */
     .skill-banner {
       background: linear-gradient(135deg, rgba(88, 28, 135, 0.35), rgba(15, 23, 42, 0.92));
       border: 1px solid rgba(192, 132, 252, 0.45);
@@ -276,7 +316,7 @@
       flex-wrap: wrap;
     }
 
-    /* Fullscreen QR Projection Modal */
+    /* Fullscreen QR Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -301,9 +341,12 @@
     }
     .qr-modal img { width: 270px; height: 270px; background: #fff; padding: 10px; border-radius: 14px; margin: 14px 0; }
 
-    @media (max-width: 880px) {
+    @media (max-width: 1060px) {
+      .units-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
       .units-grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 1.4rem; }
+      .hero h1 { font-size: 1.36rem; }
     }
   </style>
 </head>
@@ -313,20 +356,20 @@
     <!-- Hero Banner -->
     <header class="hero">
       <div>
-        <span class="hero-tag">國中自然科學第一冊（七上生物）• 科技輔助自主學習四學模式 • 完整數位教學島嶼</span>
-        <h1>🏝️ 七上生物自主學習總入口網（四大單元整合）</h1>
-        <p>一站串聯 <strong>3-2 循環系統</strong>、<strong>3-3 免疫反應</strong>、<strong>4-1 神經與反應時間</strong>、<strong>4-2 內分泌系統</strong>！內含互動實驗室、路徑排序遊戲、8 格解剖填圖錯題人數統計、漫畫學習單與 Google Sheet 教師管理後台。</p>
+        <span class="hero-tag">國中自然科學第一冊（七上生物）第 1～5 章完整串聯 • 自主學習四學模式數位教學島嶼</span>
+        <h1>🏝️ 七上生物自主學習總入口網（九大核心單元全收錄）</h1>
+        <p>完整涵蓋七上生物五大章節：<strong>1-2 細胞</strong>、<strong>2-2 光合</strong>、<strong>2-3 消化</strong>、<strong>3-1 植物運輸</strong>、<strong>3-2 循環</strong>、<strong>3-3 免疫</strong>、<strong>4-1 神經</strong>、<strong>4-2 內分泌</strong>、<strong>5-1~5-3 恆定性</strong>！每單元皆含互動實驗室、4 關路徑排序、8 格解剖填圖錯題統計、漫畫學習單與 Google Sheet 教師後台。</p>
       </div>
       <div class="hero-qr" id="openMasterQrBtn" title="點擊放大投影總入口 QR Code">
         <img id="masterQrImg" src="" alt="總入口 QR Code" />
         <div>
-          <strong style="display:block; font-size:0.9rem; color:var(--cyan);">📱 一碼通四單元</strong>
+          <strong style="display:block; font-size:0.9rem; color:var(--cyan);">📱 一碼通全冊 9 單元</strong>
           <span style="font-size:0.74rem; color:var(--muted);">點擊放大全螢幕投影</span>
         </div>
       </div>
     </header>
 
-    <!-- Role Switcher & Global Google Sheet Connection Bar -->
+    <!-- Role Switcher & Global Cloud Bar -->
     <div class="control-bar">
       <div class="role-switch" role="tablist">
         <button class="role-btn active-stu" id="btnRoleStudent" type="button">👩‍🎓 學生學習模式（選單元進入）</button>
@@ -342,21 +385,31 @@
     <!-- Collapsible Global Apps Script Binder -->
     <div class="cloud-drawer" id="cloudDrawer">
       <div style="font-size:0.86rem; font-weight:700; color:#99f6e4; margin-bottom:8px;">
-        🔗 選用進階：貼上您的 Google Apps Script 網址（<code>/exec</code>），下方所有單元的實驗室、測驗與總入口 QR Code 皆會自動帶上 <code>?api=...</code>！
+        🔗 選用進階：貼上您的 Google Apps Script 網址（<code>/exec</code>），全冊 9 個單元的實驗室、測驗與總入口 QR Code 皆會自動帶上 <code>?api=...</code>！
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <input type="text" id="globalApiInput" class="cloud-input" placeholder="貼上 https://script.google.com/macros/s/.../exec 網址（各單元亦可至各別管理後台獨立設定）" />
+        <input type="text" id="globalApiInput" class="cloud-input" placeholder="貼上 https://script.google.com/macros/s/.../exec 網址（各單元亦可獨立綁定）" />
         <button class="btn teal" id="saveGlobalApiBtn" type="button">✅ 儲存並套用全站</button>
         <button class="btn outline" id="clearGlobalApiBtn" type="button">✕ 清除</button>
       </div>
     </div>
 
-    <!-- 4 Units Main Grid -->
+    <!-- Chapter Filter Bar -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-ch="all" type="button">🏝️ 全部 9 單元</button>
+      <button class="filter-btn" data-ch="ch1" type="button">🔬 第 1 章 細胞</button>
+      <button class="filter-btn" data-ch="ch2" type="button">☀️ 第 2 章 營養（光合・消化）</button>
+      <button class="filter-btn" data-ch="ch3" type="button">❤️ 第 3 章 運輸與防禦（植物・循環・免疫）</button>
+      <button class="filter-btn" data-ch="ch4" type="button">⚡ 第 4 章 協調（神經・內分泌）</button>
+      <button class="filter-btn" data-ch="ch5" type="button">🌡️ 第 5 章 恆定性</button>
+    </div>
+
+    <!-- 9 Units Main Grid -->
     <section class="units-grid" id="unitsGrid"></section>
 
-    <!-- Cross-Unit Curriculum & Digital Assessment Matrix -->
+    <!-- Cross-Unit Curriculum Matrix -->
     <section class="section-card">
-      <h2>📊 七上生物四大單元｜四學自主學習與數位診斷總覽對照表</h2>
+      <h2>📊 七上生物九大單元｜四學自主學習與數位診斷總覽對照表</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -366,10 +419,42 @@
               <th>五次實作數據探究</th>
               <th>4 關路徑排序遊戲</th>
               <th>8 格解剖填圖（錯題統計）</th>
-              <th>三大核心破解迷思</th>
+              <th>核心必考破迷思</th>
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <td><strong style="color:var(--indigo);">1-2 細胞構造與細胞學說</strong></td>
+              <td>《顯微鏡特攻隊：細胞基地大解密》</td>
+              <td>顯微鏡五組視野細胞數觀測（個/視野）</td>
+              <td>顯微鏡對焦、細胞學說史、玻片製作、動物無壁陷阱</td>
+              <td>動植物細胞雙圖對照（膜/質/核/粒線體＋壁/葉綠體/大液胞）</td>
+              <td>洋蔥表皮無葉綠體、高倍視野變暗且只轉細調節輪</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--emerald);">2-2 光合作用與澱粉測定</strong></td>
+              <td>《葉綠體太陽能工廠：澱粉大作戰》</td>
+              <td>水蘊草五距離產氧氣泡速率（顆/分）</td>
+              <td>澱粉測定、光暗反應、原料進出、酒精安全陷阱</td>
+              <td>葉片橫切面（角質/表皮/葉肉/葉脈/氣孔）＋光暗反應＋碘液</td>
+              <td>酒精必隔水加熱、暗反應白天同時進行、表皮僅保衛細胞有葉綠體</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--orange);">2-3 人體的消化系統與酵素</strong></td>
+              <td>《消化特攻隊：營養分解大冒險》</td>
+              <td>五溫度唾液澱粉酶活性曲線（0~80°C）</td>
+              <td>消化道 7 站、澱粉分解、脂質乳化、膽汁酵素陷阱</td>
+              <td>人體消化道與消化腺解剖圖（口/食道/胃/肝/膽/胰/小腸/大腸）</td>
+              <td>肝造膽汁膽囊存且無酵素、食物不進肝胰、高溫變性不可逆</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--green);">3-1 植物的運輸作用</strong></td>
+              <td>《維管束雙向高鐵：蒸散拉水大作戰》</td>
+              <td>芹菜葉柄五時段蒸散吸水量（mL）</td>
+              <td>水分蒸散、養分雙向、年輪形成、環狀剝皮陷阱</td>
+              <td>雙／單子葉莖維管束（木質/韌皮/形成層）＋根毛/蒸散/年輪</td>
+              <td>環狀剝皮先斷韌皮部根先餓死、內木單向運水上、外韌雙向運糖</td>
+            </tr>
             <tr>
               <td><strong style="color:var(--rose);">3-2 人體的循環系統</strong></td>
               <td>《紅血球特快車：心肺大冒險》</td>
@@ -379,7 +464,7 @@
               <td>肺動脈流缺氧血、解剖圖左右相反、微血管流速最慢</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--cyan);">3-3 人體的防禦作用（免疫反應）</strong></td>
+              <td><strong style="color:var(--sky);">3-3 人體的防禦作用（免疫）</strong></td>
               <td>《白血球防衛隊：病毒入侵大作戰》</td>
               <td>初次 vs. 再次免疫五時段抗體濃度（U/mL）</td>
               <td>發炎吞噬、疫苗免疫記憶、呼吸道纖毛、專一性陷阱</td>
@@ -387,9 +472,9 @@
               <td>發炎具保護作用、抗體專一性（鑰匙配鎖）、白血球可穿出血管</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--green);">4-1 神經系統與反應時間測定</strong></td>
+              <td><strong style="color:var(--amber);">4-1 神經系統與反應時間</strong></td>
               <td>《閃電特務：神經反應大作戰》</td>
-              <td>四合一實測：實體接尺 × 視覺 × 聽覺 × 神槍手射擊（ms）</td>
+              <td>四合一實測：實體接尺 × 視覺 × 聽覺 × 神槍手（ms）</td>
               <td>視覺接尺、聽覺聲音、神槍手小腦協調、縮手反射陷阱</td>
               <td>腦部切面（大腦/小腦/腦幹）＋脊髓＋腦/脊神經＋中樞/周圍</td>
               <td>接尺為大腦意識非反射、腦神經屬周圍神經、數據異常誠實分析</td>
@@ -402,16 +487,24 @@
               <td>六大內分泌腺體（腦垂/甲狀/副甲/腎上/胰島/性腺）＋內外分泌</td>
               <td>激素只需微量、胰臟具內外雙重分泌、唯一降血糖為胰島素</td>
             </tr>
+            <tr>
+              <td><strong style="color:var(--purple);">5-1～5-3 生物的恆定性</strong></td>
+              <td>《恆定守護神：體溫呼吸排泄平衡戰》</td>
+              <td>運動前後五時段呼吸頻率量測（次/分）</td>
+              <td>吸氣力學、天熱散熱、肝腎含氮排泄、排泄排遺陷阱</td>
+              <td>橫膈/腦幹＋肝轉尿素/腎製尿液＋冷熱皮膚血管＋植物水分三寶</td>
+              <td>肺無肌肉靠肋膈壓差、CO₂刺激腦幹、排便屬排遺、肝造尿素腎造尿</td>
+            </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Reusable Skill Download Banner -->
+    <!-- Skill Banner -->
     <section class="skill-banner">
       <div>
         <h3 style="font-size:1.05rem; color:#e9d5ff; margin-bottom:4px;">🧩 給自然科共備夥伴：一鍵產出新單元的「自主學習公開課技能包」</h3>
-        <p style="font-size:0.84rem; color:#cbd5e1;">本網站四大單元皆透過自製 Antigravity 技能 <code>science-srl-lesson-kit</code> 打造，下載 ZIP 即可快速套用到更多自然科學單元！</p>
+        <p style="font-size:0.84rem; color:#cbd5e1;">本教學島嶼九大單元皆透過自製 Antigravity 技能 <code>science-srl-lesson-kit</code> 打造，下載 ZIP 即可快速擴充七下、八九年級自然科單元！</p>
       </div>
       <div class="btn-row" style="margin:0;">
         <a class="btn purple" href="https://otterlin.github.io/reaction-lesson-hub/downloads/science-srl-lesson-kit.zip" download>⬇️ 下載技能包 ZIP (58 KB)</a>
@@ -437,57 +530,110 @@
   <script>
     const GLOBAL_API_KEY = 'bio7_global_gas_api_url';
     let globalApi = '';
+    let activeChapter = 'all';
     let modalCurrentUrl = '';
 
     const UNITS = [
       {
-        id: 'circulatory',
-        theme: 'rose',
-        chap: '第 3 章｜3-2 運輸作用',
+        id: 'cell', ch: 'ch1', theme: 'indigo',
+        chap: '第 1 章｜1-2 細胞構造',
+        title: '🔬 細胞構造與細胞學說',
+        comic: '🔬 漫畫主題：《顯微鏡特攻隊：細胞基地大解密》',
+        desc: '顯微鏡低高倍視野細胞數實測、顯微對焦與細胞學說排序、動植物細胞雙圖 8 格解剖填圖（含各題錯題人數統計）。',
+        pills: ['🔬 視野細胞數', '🧠 4關顯微排序', '🩻 細胞8格填圖', '📄 雙面漫畫單'],
+        hubUrl: 'https://otterlin.github.io/cell-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/cell-lab/',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/cell-lesson-hub/downloads/' + encodeURIComponent('01_細胞構造與細胞學說_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/cell-lesson-hub/downloads/' + encodeURIComponent('02_細胞構造與細胞學說_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/cell-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/cell-lesson-hub/downloads/' + encodeURIComponent('01_細胞構造與細胞學說_圖解教學簡報.pptx')
+      },
+      {
+        id: 'photo', ch: 'ch2', theme: 'emerald',
+        chap: '第 2 章｜2-2 光合作用',
+        title: '☀️ 光合作用與葉片澱粉測定',
+        comic: '☀️ 漫畫主題：《葉綠體太陽能工廠：澱粉大作戰》',
+        desc: '水蘊草五距離產氧氣泡速率探究、澱粉測定與隔水加熱安全排序、葉片橫切面與光暗反應 8 格填圖錯題診斷。',
+        pills: ['🫧 五距離氣泡', '🧠 4關實驗排序', '🩻 葉片8格填圖', '📄 雙面漫畫單'],
+        hubUrl: 'https://otterlin.github.io/photo-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/photo-lab/',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/photo-lesson-hub/downloads/' + encodeURIComponent('01_光合作用與葉片澱粉測定_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/photo-lesson-hub/downloads/' + encodeURIComponent('02_光合作用與葉片澱粉測定_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/photo-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/photo-lesson-hub/downloads/' + encodeURIComponent('01_光合作用與葉片澱粉測定_圖解教學簡報.pptx')
+      },
+      {
+        id: 'digest', ch: 'ch2', theme: 'orange',
+        chap: '第 2 章｜2-3 消化系統',
+        title: '🍔 人體的消化系統與酵素作用',
+        comic: '🍔 漫畫主題：《消化特攻隊：營養分解大冒險》',
+        desc: '五溫度唾液澱粉酶鐘形活性曲線、消化道 7 站與膽汁乳化路徑排序、人體消化器官 8 格解剖填圖與錯題看板。',
+        pills: ['🌡️ 酵素溫度曲線', '🧠 4關消化排序', '🩻 器官8格填圖', '📄 雙面漫畫單'],
+        hubUrl: 'https://otterlin.github.io/digest-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/digest-lab/',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/digest-lesson-hub/downloads/' + encodeURIComponent('01_人體的消化系統與酵素作用_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/digest-lesson-hub/downloads/' + encodeURIComponent('02_人體的消化系統與酵素作用_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/digest-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/digest-lesson-hub/downloads/' + encodeURIComponent('01_人體的消化系統與酵素作用_圖解教學簡報.pptx')
+      },
+      {
+        id: 'plant', ch: 'ch3', theme: 'green',
+        chap: '第 3 章｜3-1 植物運輸',
+        title: '🌿 植物的運輸作用與維管束',
+        comic: '🌿 漫畫主題：《維管束雙向高鐵：蒸散拉水大作戰》',
+        desc: '芹菜五時段蒸散吸水量實測、木質部／韌皮部與環狀剝皮陷阱排序、單雙子葉莖切面與年輪 8 格填圖測驗。',
+        pills: ['💧 芹菜蒸散量', '🧠 4關運輸排序', '🩻 維管束8格填圖', '📄 雙面漫畫單'],
+        hubUrl: 'https://otterlin.github.io/plant-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/plant-lab/',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/plant-lesson-hub/downloads/' + encodeURIComponent('01_植物的運輸作用與維管束構造_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/plant-lesson-hub/downloads/' + encodeURIComponent('02_植物的運輸作用與維管束構造_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/plant-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/plant-lesson-hub/downloads/' + encodeURIComponent('01_植物的運輸作用與維管束構造_圖解教學簡報.pptx')
+      },
+      {
+        id: 'circulatory', ch: 'ch3', theme: 'rose',
+        chap: '第 3 章｜3-2 循環系統',
         title: '❤️ 人體的循環系統與雙重循環',
         comic: '🚆 漫畫主題：《紅血球特快車：心肺大冒險》',
-        desc: '運動前後五時段脈搏實測、體／肺循環與靜脈注射路徑排序、高清心臟四腔室與四大血管 8 格解剖填圖（含各題錯題人數統計）。',
-        pills: ['💓 五時段脈搏', '🧠 4關循環排序', '🩻 心臟8格填圖', '📄 雙面彩漫講義'],
+        desc: '運動前後五時段脈搏實測、體／肺循環與靜脈注射路徑排序、心臟四腔室與四大血管 8 格解剖填圖與錯題統計。',
+        pills: ['💓 五時段脈搏', '🧠 4關循環排序', '🩻 心臟8格填圖', '📄 雙面彩漫單'],
         hubUrl: 'https://otterlin.github.io/circulatory-lesson-hub/',
         labUrl: 'https://otterlin.github.io/circulatory-lab/',
-        orderParam: 'order',
-        labelParam: 'label',
-        slidesUrl: '',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
         wsPdf: 'https://otterlin.github.io/circulatory-lesson-hub/downloads/' + encodeURIComponent('01_人體的循環系統與雙重循環_漫畫任務自主學習單.pdf'),
         keyPdf: 'https://otterlin.github.io/circulatory-lesson-hub/downloads/' + encodeURIComponent('02_人體的循環系統與雙重循環_漫畫任務自主學習單_教師參考答案版.pdf'),
         signPdf: 'https://otterlin.github.io/circulatory-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
         pptxUrl: 'https://otterlin.github.io/circulatory-lesson-hub/downloads/' + encodeURIComponent('01_人體的循環系統與雙重循環_圖解教學簡報.pptx')
       },
       {
-        id: 'immune',
-        theme: 'sky',
-        chap: '第 3 章｜3-3 人體防禦',
+        id: 'immune', ch: 'ch3', theme: 'sky',
+        chap: '第 3 章｜3-3 免疫反應',
         title: '🛡️ 人體的三道防線與免疫反應',
         comic: '🛡️ 漫畫主題：《白血球防衛隊：病毒入侵大作戰》',
-        desc: '初次 vs. 再次免疫抗體濃度記憶曲線、發炎吞噬與疫苗路徑排序、三道防線（專一／非專一性）8 格概念填圖與錯題診斷。',
-        pills: ['📈 抗體記憶曲線', '🧠 4關防線排序', '🩻 免疫8格填圖', '📄 雙面彩漫講義'],
+        desc: '初次 vs. 再次免疫抗體濃度記憶曲線、發炎吞噬與疫苗路徑排序、三道防線 8 格概念填圖與錯題人數看板。',
+        pills: ['📈 抗體記憶曲線', '🧠 4關防線排序', '🩻 免疫8格填圖', '📄 雙面彩漫單'],
         hubUrl: 'https://otterlin.github.io/immune-lesson-hub/',
         labUrl: 'https://otterlin.github.io/immune-lab/',
-        orderParam: 'order',
-        labelParam: 'label',
-        slidesUrl: '',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
         wsPdf: 'https://otterlin.github.io/immune-lesson-hub/downloads/' + encodeURIComponent('01_人體的三道防線與免疫反應_漫畫任務自主學習單.pdf'),
         keyPdf: 'https://otterlin.github.io/immune-lesson-hub/downloads/' + encodeURIComponent('02_人體的三道防線與免疫反應_漫畫任務自主學習單_教師參考答案版.pdf'),
         signPdf: 'https://otterlin.github.io/immune-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
         pptxUrl: 'https://otterlin.github.io/immune-lesson-hub/downloads/' + encodeURIComponent('01_人體的三道防線與免疫反應_圖解教學簡報.pptx')
       },
       {
-        id: 'reaction',
-        theme: 'green',
+        id: 'reaction', ch: 'ch4', theme: 'amber',
         chap: '第 4 章｜4-1 神經系統',
         title: '⚡ 神經系統與反應時間測定',
         comic: '⚡ 漫畫主題：《閃電特務：神經反應大作戰》',
-        desc: '六合一旗艦實驗室（實體接尺換算 × 視覺變色 × 聽覺聲音 × 神槍手射擊 × 神經路徑排序 × 中樞周圍解剖填圖）＋ 15 頁互動網頁簡報！',
-        pills: ['⚡ 六合一實驗室', '🖥️ 15頁互動簡報', '🧠 神經路徑排序', '🩻 中樞/周圍填圖'],
+        desc: '六合一旗艦實驗室（實體接尺 × 視覺 × 聽覺 × 神槍手射擊 × 神經排序 × 中樞周圍填圖）＋ 15 頁互動網頁簡報！',
+        pills: ['⚡ 六合一實驗室', '🖥️ 15頁互動簡報', '🧠 神經路徑排序', '🩻 中樞周圍填圖'],
         hubUrl: 'https://otterlin.github.io/reaction-lesson-hub/',
         labUrl: 'https://otterlin.github.io/reaction-lab/',
-        orderParam: 'pathway',
-        labelParam: 'nervous',
+        orderParam: 'pathway', labelParam: 'nervous',
         slidesUrl: 'https://otterlin.github.io/reaction-slides/',
         wsPdf: 'https://otterlin.github.io/reaction-lesson-hub/downloads/' + encodeURIComponent('國中自然第一冊_閃電特務神經反應大作戰_漫畫任務自主學習單.pdf'),
         keyPdf: 'https://otterlin.github.io/reaction-lesson-hub/downloads/' + encodeURIComponent('國中自然第一冊_閃電特務神經反應大作戰_漫畫任務自主學習單_教師參考答案版.pdf'),
@@ -495,22 +641,34 @@
         pptxUrl: 'https://otterlin.github.io/reaction-lesson-hub/downloads/' + encodeURIComponent('國中自然_神經傳導與反應時間測定_圖解教學簡報.pptx')
       },
       {
-        id: 'endocrine',
-        theme: 'teal',
+        id: 'endocrine', ch: 'ch4', theme: 'teal',
         chap: '第 4 章｜4-2 內分泌系統',
         title: '🧬 內分泌系統與血糖恆定調節',
         comic: '🧬 漫畫主題：《荷爾蒙特攻隊：血糖危機大作戰》',
-        desc: '餐後五時段血糖波動登錄、胰島素／升糖素／腎上腺素與無導管路徑排序、六大內分泌腺體 8 格解剖向量填圖與錯題人數看板。',
-        pills: ['🩸 餐後血糖曲線', '🧠 4關激素排序', '🩻 腺體8格填圖', '📄 雙面彩漫講義'],
+        desc: '餐後五時段血糖波動登錄、胰島素／升糖素／腎上腺素路徑排序、六大內分泌腺體 8 格解剖填圖與錯題看板。',
+        pills: ['🩸 餐後血糖曲線', '🧠 4關激素排序', '🩻 腺體8格填圖', '📄 雙面彩漫單'],
         hubUrl: 'https://otterlin.github.io/endocrine-lesson-hub/',
         labUrl: 'https://otterlin.github.io/endocrine-lab/',
-        orderParam: 'order',
-        labelParam: 'label',
-        slidesUrl: '',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
         wsPdf: 'https://otterlin.github.io/endocrine-lesson-hub/downloads/' + encodeURIComponent('01_內分泌系統與血糖恆定調節_漫畫任務自主學習單.pdf'),
         keyPdf: 'https://otterlin.github.io/endocrine-lesson-hub/downloads/' + encodeURIComponent('02_內分泌系統與血糖恆定調節_漫畫任務自主學習單_教師參考答案版.pdf'),
         signPdf: 'https://otterlin.github.io/endocrine-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
         pptxUrl: 'https://otterlin.github.io/endocrine-lesson-hub/downloads/' + encodeURIComponent('01_內分泌系統與血糖恆定調節_圖解教學簡報.pptx')
+      },
+      {
+        id: 'homeo', ch: 'ch5', theme: 'purple',
+        chap: '第 5 章｜5-1～5-3 恆定性',
+        title: '🌡️ 生物的恆定性（呼吸・體溫・排泄）',
+        comic: '🌡️ 漫畫主題：《恆定守護神：體溫呼吸排泄平衡戰》',
+        desc: '運動前後五時段呼吸頻率曲線、吸氣力學與肝腎解毒排泄排序、呼吸／泌尿／體溫與水分恆定 8 格總複習填圖！',
+        pills: ['🫁 五時段呼吸', '🧠 4關恆定排序', '🩻 恆定8格填圖', '📄 雙面漫畫單'],
+        hubUrl: 'https://otterlin.github.io/homeo-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/homeo-lab/',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/homeo-lesson-hub/downloads/' + encodeURIComponent('01_生物的恆定性（呼吸・體溫・排泄）_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/homeo-lesson-hub/downloads/' + encodeURIComponent('02_生物的恆定性（呼吸・體溫・排泄）_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/homeo-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/homeo-lesson-hub/downloads/' + encodeURIComponent('01_生物的恆定性（呼吸・體溫・排泄）_圖解教學簡報.pptx')
       }
     ];
 
@@ -551,8 +709,10 @@
         pill.textContent = '⚪ 雲端試算表：未綁定（可單獨於各單元設定）';
       }
 
+      const shown = activeChapter === 'all' ? UNITS : UNITS.filter(u => u.ch === activeChapter);
       const grid = document.getElementById('unitsGrid');
-      grid.innerHTML = UNITS.map((u, idx) => {
+      grid.innerHTML = shown.map(u => {
+        const idx = UNITS.indexOf(u);
         const labMain = withApi(u.labUrl);
         const labOrder = withApi(u.labUrl, u.orderParam);
         const labLabel = withApi(u.labUrl, u.labelParam);
@@ -567,7 +727,7 @@
                 <h2>${u.title}</h2>
                 <div class="unit-comic-tag">${u.comic}</div>
               </div>
-              <button class="btn outline sm" data-unit-qr="${idx}" type="button" title="投影本單元實驗室 QR Code">📱 QR</button>
+              <button class="btn outline sm" data-unit-qr="${idx}" type="button" title="投影本單元 QR Code">📱 QR</button>
             </div>
 
             <p class="unit-desc">${u.desc}</p>
@@ -576,25 +736,23 @@
               ${u.pills.map(p => `<span class="fpill">${p}</span>`).join('')}
             </div>
 
-            <!-- Student Quick Launch Buttons -->
             <div class="btn-row">
-              <a class="btn ${u.theme}" href="${labMain}" target="_blank">🧪 互動實驗室</a>
-              <a class="btn outline" href="${labOrder}" target="_blank" style="border-color:#f472b6; color:#fbcfe8;">🧠 路徑排序</a>
-              <a class="btn outline" href="${labLabel}" target="_blank" style="border-color:#2dd4bf; color:#99f6e4;">🩻 8格填圖</a>
-              ${u.slidesUrl ? `<a class="btn outline" href="${u.slidesUrl}" target="_blank" style="border-color:#38bdf8; color:#7dd3fc;">🖥️ 互動簡報</a>` : ''}
-              <a class="btn outline" href="${u.wsPdf}" target="_blank">📄 漫畫學習單</a>
+              <a class="btn ${u.theme}" href="${labMain}" target="_blank">🧪 實驗室</a>
+              <a class="btn outline" href="${labOrder}" target="_blank" style="border-color:#f472b6; color:#fbcfe8;">🧠 排序</a>
+              <a class="btn outline" href="${labLabel}" target="_blank" style="border-color:#2dd4bf; color:#99f6e4;">🩻 填圖</a>
+              ${u.slidesUrl ? `<a class="btn outline" href="${u.slidesUrl}" target="_blank" style="border-color:#38bdf8; color:#7dd3fc;">🖥️ 簡報</a>` : ''}
+              <a class="btn outline" href="${u.wsPdf}" target="_blank">📄 學習單</a>
             </div>
 
-            <!-- Teacher Public Observation & Admin Panel (Visible in Teacher Mode) -->
             <div class="teacher-panel">
               <div class="teacher-panel-title">👨‍🏫 教師公開授課・說觀議課・Google Sheet 管理入口</div>
               <div class="btn-row" style="margin-top:0;">
-                <a class="btn sky sm" href="${hubMain}" target="_blank">🏫 單元公開課入口網</a>
-                <a class="btn teal sm" href="${hubAdmin}" target="_blank">⚙️ 教師管理後台</a>
-                <a class="btn amber sm" href="${hubFb}" target="_blank">📝 線上議課表</a>
-                <a class="btn outline sm" href="${u.pptxUrl}" download>📊 簡報 PPTX</a>
+                <a class="btn sky sm" href="${hubMain}" target="_blank">🏫 單元入口網</a>
+                <a class="btn teal sm" href="${hubAdmin}" target="_blank">⚙️ 管理後台</a>
+                <a class="btn amber sm" href="${hubFb}" target="_blank">📝 線上議課</a>
+                <a class="btn outline sm" href="${u.pptxUrl}" download>📊 PPTX</a>
                 <a class="btn outline sm" href="${u.keyPdf}" target="_blank">✅ 參考答案</a>
-                ${u.signPdf ? `<a class="btn outline sm" href="${u.signPdf}" target="_blank">✍️ 1頁簽到單</a>` : ''}
+                ${u.signPdf ? `<a class="btn outline sm" href="${u.signPdf}" target="_blank">✍️ 簽到單</a>` : ''}
               </div>
             </div>
           </article>
@@ -615,7 +773,16 @@
       });
     }
 
-    // Role switch listeners
+    // Chapter filter
+    document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeChapter = btn.dataset.ch;
+        document.querySelectorAll('#filterBar .filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderUnits();
+      });
+    });
+
+    // Role switch
     const btnStu = document.getElementById('btnRoleStudent');
     const btnTch = document.getElementById('btnRoleTeacher');
     btnStu.addEventListener('click', () => {
@@ -629,7 +796,7 @@
       btnTch.className = 'role-btn active-tch';
     });
 
-    // Cloud drawer listeners
+    // Cloud drawer
     const drawer = document.getElementById('cloudDrawer');
     document.getElementById('toggleCloudDrawerBtn').addEventListener('click', () => drawer.classList.toggle('open'));
     document.getElementById('saveGlobalApiBtn').addEventListener('click', () => {
@@ -646,11 +813,11 @@
       renderUnits();
     });
 
-    // Modal listeners
+    // Modal
     document.getElementById('openMasterQrBtn').addEventListener('click', () => {
       openQrModal(
-        '🏝️ 七上生物自主學習總入口網（四單元合一）',
-        globalApi ? '✅ 已自動綁定 Google Sheet！掃碼即可選擇四大單元開始探究' : '掃碼選擇 3-2 循環、3-3 免疫、4-1 神經或 4-2 內分泌進入學習！',
+        '🏝️ 七上生物自主學習總入口網（九大單元全收錄）',
+        globalApi ? '✅ 已自動綁定 Google Sheet！掃碼即可選擇第 1～5 章任一單元開始探究' : '掃碼選擇第 1～5 章九大核心單元進入自主學習！',
         getMasterUrl()
       );
     });
