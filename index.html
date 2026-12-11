@@ -35,6 +35,13 @@
     }
     .container { max-width: 1220px; margin: 0 auto; padding: 20px 18px 40px; }
 
+    /* Island Top Cross-Nav */
+    .island-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .island-tabs { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+    .island-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; text-decoration: none; font-size: 0.84rem; font-weight: 800; border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; background: rgba(15, 23, 42, 0.8); transition: all 0.16s; }
+    .island-link:hover { border-color: var(--cyan); color: #ffffff; transform: translateY(-1px); }
+    .island-link.active { background: linear-gradient(135deg, #16a34a, #0284c7); border-color: transparent; color: #ffffff; box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35); }
+
     /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(23, 37, 84, 0.9) 55%, rgba(17, 46, 56, 0.92) 100%);
@@ -352,6 +359,15 @@
 </head>
 <body>
   <div class="container">
+
+    <!-- Cross-Island Navigation -->
+    <nav class="island-nav" aria-label="自然科教學島嶼切換">
+      <div class="island-tabs">
+        <a class="island-link active" href="https://otterlin.github.io/bio7-srl-hub/">🧬 七上生物總入口（9 單元）</a>
+        <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/">⚛️ 國中理化總入口（光學等八～九年級）</a>
+      </div>
+      <span style="font-size:0.78rem; color:var(--muted);">🏝️ 國中自然科自主學習四學模式數位教學島嶼</span>
+    </nav>
 
     <!-- Hero Banner -->
     <header class="hero">
