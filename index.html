@@ -365,6 +365,7 @@
       <div class="island-tabs">
         <a class="island-link active" href="https://otterlin.github.io/bio7-srl-hub/">🧬 國中生物總入口（18 單元全學年）</a>
         <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/">⚛️ 國中理化總入口（光學等八～九年級）</a>
+        <a class="island-link" href="https://otterlin.github.io/bio7-srl-hub/omr-scanner/" style="border-color:#34d399; color:#86efac;">📷 10分測驗卷 & OMR讀卡系統</a>
       </div>
       <span style="font-size:0.78rem; color:var(--muted);">🏝️ 國中自然科自主學習四學模式數位教學島嶼</span>
     </nav>
@@ -946,6 +947,10 @@
         const hubMain = withApi(u.hubUrl);
         const hubAdmin = withApi(u.hubUrl, '', '#admin');
         const hubFb = withApi(u.hubUrl, '', '#feedback');
+        const omrId2 = String(idx + 1).padStart(2, '0');
+        const quizPdf = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/quizzes/${omrId2}_${u.id}_quiz.pdf`;
+        const quizKeyPdf = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/quizzes/${omrId2}_${u.id}_key.pdf`;
+        const omrScanUrl = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/?unit=${u.id}` + (globalApi ? `&api=${encodeURIComponent(globalApi)}` : '');
         return `
           <article class="unit-card ${u.theme}">
             <div class="unit-head">
@@ -969,16 +974,19 @@
               <a class="btn outline" href="${labLabel}" target="_blank" style="border-color:#2dd4bf; color:#99f6e4;">🩻 填圖</a>
               ${u.slidesUrl ? `<a class="btn outline" href="${u.slidesUrl}" target="_blank" style="border-color:#38bdf8; color:#7dd3fc;">🖥️ 簡報</a>` : ''}
               <a class="btn outline" href="${u.wsPdf}" target="_blank">📄 學習單</a>
+              <a class="btn outline" href="${quizPdf}" target="_blank" style="border-color:#facc15; color:#fde047;">📝 10分測驗</a>
             </div>
 
             <div class="teacher-panel">
-              <div class="teacher-panel-title">👨‍🏫 教師公開授課・說觀議課・Google Sheet 管理入口</div>
+              <div class="teacher-panel-title">👨‍🏫 教師公開授課・說觀議課・OMR 讀卡與 Google Sheet 管理入口</div>
               <div class="btn-row" style="margin-top:0;">
                 <a class="btn sky sm" href="${hubMain}" target="_blank">🏫 單元入口網</a>
+                <a class="btn emerald sm" href="${omrScanUrl}" target="_blank">📷 OMR 讀卡</a>
                 <a class="btn teal sm" href="${hubAdmin}" target="_blank">⚙️ 管理後台</a>
                 <a class="btn amber sm" href="${hubFb}" target="_blank">📝 線上議課</a>
                 <a class="btn outline sm" href="${u.pptxUrl}" download>📊 PPTX</a>
-                <a class="btn outline sm" href="${u.keyPdf}" target="_blank">✅ 參考答案</a>
+                <a class="btn outline sm" href="${u.keyPdf}" target="_blank">✅ 學習單解答</a>
+                <a class="btn outline sm" href="${quizKeyPdf}" target="_blank" style="border-color:#34d399; color:#86efac;">✅ 測驗卷解答</a>
                 ${u.signPdf ? `<a class="btn outline sm" href="${u.signPdf}" target="_blank">✍️ 簽到單</a>` : ''}
               </div>
             </div>

@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📷 十分鐘測驗卷 OMR 智慧讀卡與雲端統計系統｜國中自然自主學習島嶼</title>
+  <style>
+    :root {
+      --bg: #070d1b;
+      --card: rgba(17, 26, 46, 0.94);
+      --card2: rgba(12, 19, 36, 0.92);
+      --border: rgba(148, 163, 184, 0.24);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --green: #4ade80;
+      --emerald: #10b981;
+      --amber: #facc15;
+      --rose: #fb7185;
+      --purple: #c084fc;
+      --indigo: #818cf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 50px;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 16px 16px 40px; }
+
+    /* Top Nav */
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; border-radius: 999px; text-decoration: none;
+      font-size: 0.82rem; font-weight: 800; color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+    .pill-link:hover { border-color: var(--cyan); color: #fff; }
+    .pill-link.active {
+      background: linear-gradient(135deg, #059669, #0284c7);
+      border-color: transparent; color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(13, 27, 50, 0.96), rgba(9, 46, 52, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 20px; padding: 20px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 14px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+    }
+    .hero h1 { font-size: 1.55rem; color: #fff; margin-bottom: 4px; }
+    .hero p { font-size: 0.88rem; color: #cbd5e1; max-width: 780px; }
+    .badge-tag {
+      display: inline-block; padding: 3px 11px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 800; margin-bottom: 6px;
+      background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(74, 222, 128, 0.45); color: #86efac;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+      background: rgba(15, 23, 42, 0.86); border: 1px solid var(--border);
+      border-radius: 14px; padding: 8px 10px; align-items: center; justify-content: space-between;
+    }
+    .tab-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 15px; border-radius: 10px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 0.86rem; font-weight: 800;
+      cursor: pointer; font-family: inherit; transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff; box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+    }
+    .tab-btn:hover:not(.active) { color: #fff; border-color: var(--border); }
+
+    .cloud-status {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .status-dot {
+      font-size: 0.78rem; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14); border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .status-dot.ok { background: rgba(16, 185, 129, 0.2); border-color: rgba(74, 222, 128, 0.5); color: #86efac; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px; border: none; font-family: inherit;
+      font-size: 0.84rem; font-weight: 800; cursor: pointer; text-decoration: none;
+      transition: transform 0.12s, opacity 0.12s;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn.primary { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; }
+    .btn.emerald { background: linear-gradient(135deg, #34d399, #059669); color: #022c22; }
+    .btn.amber { background: linear-gradient(135deg, #facc15, #d97706); color: #1c1002; }
+    .btn.rose { background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; }
+    .btn.purple { background: linear-gradient(135deg, #c084fc, #7c3aed); color: #fff; }
+    .btn.outline { background: rgba(255, 255, 255, 0.06); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .btn.sm { padding: 5px 10px; font-size: 0.77rem; }
+
+    select, input[type="text"], input[type="number"] {
+      background: rgba(7, 13, 27, 0.95); color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 9px;
+      padding: 7px 11px; font-size: 0.86rem; font-family: inherit;
+    }
+    select:focus, input:focus { outline: none; border-color: var(--cyan); }
+
+    /* Cards & Grid */
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .card h2 { font-size: 1.05rem; color: #fff; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .card h3 { font-size: 0.92rem; color: #7dd3fc; margin-bottom: 8px; }
+
+    /* Scanner Viewport */
+    .viewport-wrap {
+      position: relative; width: 100%; background: #020617;
+      border: 2px solid rgba(56, 189, 248, 0.45); border-radius: 14px;
+      overflow: hidden; min-height: 280px; display: flex; align-items: center; justify-content: center;
+    }
+    #camVideo { width: 100%; display: none; max-height: 430px; object-fit: cover; }
+    #sourceCanvas { width: 100%; display: block; cursor: crosshair; touch-action: none; }
+    .cam-guide {
+      position: absolute; inset: 12% 6%; border: 2px dashed rgba(74, 222, 128, 0.85);
+      border-radius: 10px; pointer-events: none; display: none;
+      box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.32);
+    }
+    .cam-guide span {
+      position: absolute; top: -28px; left: 50%; transform: translateX(-50%);
+      background: rgba(6, 95, 70, 0.92); color: #ecfdf5; font-size: 0.78rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .rectified-wrap {
+      margin-top: 10px; background: #020617; border: 1px solid rgba(74, 222, 128, 0.4);
+      border-radius: 12px; padding: 8px; text-align: center;
+    }
+    #rectifiedCanvas { width: 100%; height: auto; border-radius: 8px; display: block; }
+
+    /* Interactive Result Chips */
+    .form-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .q-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; border-radius: 10px; margin-bottom: 6px;
+      background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .q-row.ok { border-color: rgba(74, 222, 128, 0.45); background: rgba(6, 78, 59, 0.25); }
+    .q-row.bad { border-color: rgba(251, 113, 133, 0.5); background: rgba(136, 19, 55, 0.25); }
+    .opt-btns { display: flex; gap: 5px; }
+    .opt-chip {
+      width: 34px; height: 30px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.8); color: #cbd5e1; font-weight: 800; font-size: 0.84rem;
+      cursor: pointer; font-family: inherit;
+    }
+    .opt-chip.selected { background: #38bdf8; color: #020617; border-color: #38bdf8; }
+    .opt-chip.selected.correct { background: #22c55e; color: #022c22; border-color: #22c55e; }
+    .opt-chip.selected.wrong { background: #f43f5e; color: #fff; border-color: #f43f5e; }
+    .opt-chip.answer-hint { box-shadow: 0 0 0 2px #4ade80 inset; }
+
+    .p2-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .p2-chip {
+      padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.8); color: #e2e8f0; font-size: 0.8rem; font-weight: 800;
+      cursor: pointer; font-family: inherit;
+    }
+    .p2-chip.active { background: #facc15; color: #1c1002; border-color: #facc15; }
+
+    /* KPI & Bars */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--card2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; text-align: center;
+    }
+    .kpi .val { font-size: 1.65rem; font-weight: 900; color: var(--cyan); }
+    .kpi .lbl { font-size: 0.78rem; color: var(--muted); }
+
+    .bar-row { margin-bottom: 12px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; }
+    .bar-track { height: 14px; background: rgba(148, 163, 184, 0.16); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 8px 9px; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.15); }
+    th { background: rgba(15, 23, 42, 0.9); color: #7dd3fc; font-weight: 800; white-space: nowrap; }
+    .tag-ok { color: #4ade80; font-weight: 800; }
+    .tag-bad { color: #fb7185; font-weight: 800; }
+
+    /* Code Box */
+    pre.code-box {
+      background: #020617; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; max-height: 360px; overflow: auto; font-size: 0.76rem;
+      color: #a5f3fc; line-height: 1.45; font-family: Consolas, monospace;
+    }
+
+    /* Quiz Grid */
+    .quiz-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 780px) { .quiz-grid { grid-template-columns: 1fr; } }
+    .quiz-item {
+      background: var(--card2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* Batch Queue */
+    .batch-list { display: flex; flex-direction: column; gap: 7px; max-height: 290px; overflow-y: auto; }
+    .batch-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 7px 10px; border-radius: 10px; background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 99;
+      background: #065f46; color: #ecfdf5; border: 1px solid #34d399;
+      padding: 10px 16px; border-radius: 12px; font-weight: 800; font-size: 0.86rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <div class="nav-links">
+        <a class="pill-link" href="https://otterlin.github.io/bio7-srl-hub/">🧬 國中生物總入口（18 單元）</a>
+        <a class="pill-link" href="https://otterlin.github.io/phychem-srl-hub/">⚛️ 國中理化總入口（2 單元）</a>
+        <a class="pill-link active" href="./">📷 十分鐘測驗卷 OMR 讀卡系統</a>
+      </div>
+      <span style="font-size:0.78rem; color:var(--muted);">四黑點自動透視校正 × 單元碼自動辨識 × Google Sheet 雲端統計</span>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <span class="badge-tag">全學年 20 單元隨堂 10 分鐘測驗卷 × 零安裝瀏覽器 OMR 讀卡機 × Apps Script 統計後台</span>
+        <h1>📷 十分鐘測驗卷 OMR 智慧讀卡與學生表現統計系統</h1>
+        <p>手機或筆電對準測驗卷上方畫卡區四個黑方塊即可自動透視校正、辨識<strong>單元碼（#01～#20）</strong>、<strong>學生座號</strong>與<strong>第 1～5 題單選作答</strong>，立即批改並一鍵上傳至 Google Sheet 產生「各題錯題誘答分析」與「學生跨單元表現總表」！</p>
+      </div>
+    </header>
+
+    <div class="tab-bar">
+      <div class="tab-group" role="tablist">
+        <button class="tab-btn active" data-tab="scan" type="button">📷 讀卡掃描／批次照片</button>
+        <button class="tab-btn" data-tab="stats" type="button">📊 全班錯題與表現統計</button>
+        <button class="tab-btn" data-tab="quizzes" type="button">🖨️ 20 單元十分鐘測驗卷下載</button>
+        <button class="tab-btn" data-tab="gas" type="button">☁️ Google Apps Script 串接</button>
+      </div>
+      <div class="cloud-status">
+        <span class="status-dot" id="cloudDot">⚪ 本機模式（未綁定 Google Sheet）</span>
+        <button class="btn outline sm" id="jumpGasBtn" type="button">⚙️ 設定雲端</button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: SCANNER ==================== -->
+    <section class="panel active" id="panel-scan">
+      <div class="grid-2">
+        <!-- Left: Camera / Photo Viewport -->
+        <div>
+          <div class="card">
+            <h2>🎯 步驟一：鏡頭即時讀卡 或 上傳測驗卷照片</h2>
+            <div class="form-row">
+              <button class="btn primary" id="btnStartCam" type="button">📷 開啟鏡頭掃描</button>
+              <button class="btn emerald" id="btnSnapCam" type="button" disabled>📸 拍照並辨識</button>
+              <button class="btn outline" id="btnStopCam" type="button" disabled>⏹ 關閉鏡頭</button>
+              <label class="btn amber" style="cursor:pointer;">
+                🖼️ 上傳照片（可多選批次）
+                <input type="file" id="fileInput" accept="image/*" multiple style="display:none;" />
+              </label>
+              <button class="btn purple" id="btnSimDemo" type="button" title="即時產生一張帶傾斜陰影的模擬填塗卡並跑真實視覺辨識">🧪 模擬讀卡測試</button>
+            </div>
+
+            <div class="viewport-wrap" id="viewportWrap">
+              <video id="camVideo" playsinline autoplay muted></video>
+              <canvas id="sourceCanvas" width="840" height="420"></canvas>
+              <div class="cam-guide" id="camGuide"><span>請將上方畫卡區「四個黑方塊」置於綠框內</span></div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
+              <span id="visionMsg" style="font-size:0.81rem; color:#7dd3fc;">
+                💡 提示：點擊「🧪 模擬讀卡測試」可立即體驗傾斜校正辨識；實拍時若四黑點未對準，可直接拖曳畫面上 4 個青色角點後點「重新判讀」！
+              </span>
+              <button class="btn outline sm" id="btnRedecode" type="button" disabled>🔄 依手動四角重新判讀</button>
+            </div>
+
+            <div class="rectified-wrap" id="rectifiedWrap" style="display:none;">
+              <div style="font-size:0.77rem; color:#86efac; margin-bottom:4px; font-weight:800;">
+                ✨ 透視校正後讀卡檢視（藍圈＝辨識單元碼／座號｜綠圈＝答對｜紅圈＝答錯｜虛線綠＝標準答案）
+              </div>
+              <canvas id="rectifiedCanvas" width="978" height="228"></canvas>
+            </div>
+          </div>
+
+          <!-- Batch Queue Card -->
+          <div class="card" id="batchCard" style="display:none;">
+            <h2>📚 批次照片判讀佇列（<span id="batchCount">0</span> 張）</h2>
+            <div class="form-row">
+              <button class="btn emerald" id="btnUploadBatch" type="button">☁️ 全部確認並儲存／上傳至 Google Sheet</button>
+              <button class="btn outline sm" id="btnClearBatch" type="button">🗑️ 清空佇列</button>
+            </div>
+            <div class="batch-list" id="batchList"></div>
+          </div>
+        </div>
+
+        <!-- Right: Verification & Score Submission -->
+        <div>
+          <div class="card">
+            <h2>✅ 步驟二：確認辨識結果並登錄成績</h2>
+            <div class="form-row">
+              <label style="font-size:0.8rem; color:var(--muted);">班級</label>
+              <input type="text" id="inpClass" value="701" style="width:76px;" placeholder="例：701" />
+              <label style="font-size:0.8rem; color:var(--muted);">座號</label>
+              <input type="text" id="inpSeat" value="01" style="width:62px; text-align:center; font-weight:900; color:#38bdf8;" maxlength="2" />
+              <label style="font-size:0.8rem; color:var(--muted);">姓名(選填)</label>
+              <input type="text" id="inpName" value="" style="width:110px;" placeholder="可留空" />
+            </div>
+
+            <div class="form-row">
+              <label style="font-size:0.8rem; color:var(--muted);">測驗單元</label>
+              <select id="selUnit" style="flex:1; min-width:210px;"></select>
+              <label style="font-size:0.78rem; color:#cbd5e1; display:inline-flex; align-items:center; gap:4px;">
+                <input type="checkbox" id="chkLockUnit" /> 鎖定單元
+              </label>
+            </div>
+
+            <div id="mcqResultRows" style="margin:10px 0;"></div>
+
+            <div style="background:rgba(15,23,42,0.85); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
+                <span style="font-size:0.82rem; font-weight:800; color:#fde047;">第二大題（排序／填圖，滿分 40 分）選填：</span>
+                <span id="p2AnsHint" style="font-size:0.75rem; color:#86efac;"></span>
+              </div>
+              <div class="p2-chips" id="p2Chips">
+                <button class="p2-chip active" data-p2="" type="button">僅計選擇</button>
+                <button class="p2-chip" data-p2="0" type="button">0 分</button>
+                <button class="p2-chip" data-p2="10" type="button">+10</button>
+                <button class="p2-chip" data-p2="20" type="button">+20</button>
+                <button class="p2-chip" data-p2="30" type="button">+30</button>
+                <button class="p2-chip" data-p2="40" type="button">+40 全對</button>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(6,78,59,0.28); border:1px solid rgba(52,211,153,0.45); border-radius:12px; padding:10px 14px; margin-bottom:12px;">
+              <div>
+                <div style="font-size:0.76rem; color:#a7f3d0;">選擇題得分（自動判讀）</div>
+                <div style="font-size:1.35rem; font-weight:900; color:#4ade80;" id="dispMcqScore">0 / 60</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.76rem; color:#fde68a;">總分（含第二大題）</div>
+                <div style="font-size:1.45rem; font-weight:900; color:#facc15;" id="dispTotalScore">0 分</div>
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-bottom:0;">
+              <button class="btn emerald" id="btnSaveRecord" type="button" style="flex:1; padding:11px;">
+                💾 儲存成績（並同步至 Google Sheet）
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: STATS ==================== -->
+    <section class="panel" id="panel-stats">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <h2 style="margin:0;">📊 全班十分鐘測驗錯題診斷與學生表現看板</h2>
+          <div class="form-row" style="margin:0;">
+            <select id="statUnitFilter"></select>
+            <select id="statClassFilter"><option value="ALL">全部班級</option></select>
+            <button class="btn primary sm" id="btnRefreshCloud" type="button">🔄 同步雲端 Google Sheet</button>
+            <button class="btn outline sm" id="btnExportCsv" type="button">📥 匯出 CSV</button>
+            <button class="btn rose sm" id="btnClearLocal" type="button">🗑️ 清空本機紀錄</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="val" id="kpiCount">0</div><div class="lbl">已掃描人數</div></div>
+          <div class="kpi"><div class="val" id="kpiAvgMcq" style="color:#4ade80;">0</div><div class="lbl">選擇題平均（滿分 60）</div></div>
+          <div class="kpi"><div class="val" id="kpiAvgTot" style="color:#facc15;">0</div><div class="lbl">總分平均</div></div>
+          <div class="kpi"><div class="val" id="kpiPass" style="color:#c084fc;">0%</div><div class="lbl">選擇題及格率（≥36分）</div></div>
+        </div>
+
+        <h3>🎯 第 1～5 題逐題正答率與誘答選項分析（自動標紅 &lt; 60% 高錯題）</h3>
+        <div id="itemAnalysisBox" style="margin-bottom:18px;"></div>
+
+        <h3>📋 學生讀卡成績明細表（依座號排序）</h3>
+        <div class="table-wrap" style="margin-bottom:18px;">
+          <table>
+            <thead>
+              <tr>
+                <th>單元</th><th>班級</th><th>座號</th><th>姓名</th>
+                <th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Q5</th>
+                <th>選擇(60)</th><th>排序/填圖</th><th>總分</th><th>錯題</th><th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTbody"></tbody>
+          </table>
+        </div>
+
+        <h3>📈 學生跨單元縱向表現總表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>班級</th><th>座號</th><th>姓名</th><th>已測單元數</th>
+                <th>選擇平均(60)</th><th>總分平均</th><th>滿分次數</th><th>待加強單元（選擇&lt;36分）</th>
+              </tr>
+            </thead>
+            <tbody id="studentSummaryTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 20 QUIZZES ==================== -->
+    <section class="panel" id="panel-quizzes">
+      <div class="card">
+        <h2>🖨️ 全學年 20 單元十分鐘測驗卷（單面 A4 含 OMR 畫卡格＋教師詳解版）</h2>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
+          每份測驗卷皆為<strong>標準單面 A4 1 頁</strong>（上方內建四角定位黑方塊＋自動單元碼條碼＋座號與 5 題單選畫卡格，下方為 5 題會考核心單選＋1 題科學排序或填圖挑戰）。建議列印比例設為「100% 實際大小」或「符合頁面」皆可正常讀卡！
+        </p>
+        <div class="quiz-grid" id="quizDownloadGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: APPS SCRIPT ==================== -->
+    <section class="panel" id="panel-gas">
+      <div class="card">
+        <h2>☁️ Google Sheet × Apps Script 雲端讀卡統計設定</h2>
+        <div class="form-row">
+          <input type="text" id="gasUrlInput" style="flex:1; min-width:280px;" placeholder="貼上您的 Google Apps Script 網址（https://script.google.com/macros/s/.../exec）" />
+          <button class="btn emerald" id="btnSaveGasUrl" type="button">✅ 儲存並測試連線</button>
+          <button class="btn primary" id="btnInitGasSheets" type="button">🛠️ 遠端初始化三張統計工作表</button>
+          <button class="btn outline" id="btnClearGasUrl" type="button">✕ 解除綁定</button>
+        </div>
+        <p id="gasTestMsg" style="font-size:0.82rem; color:#7dd3fc; margin-bottom:14px;">
+          📌 部署後會自動在您的 Google 試算表建立三張工作表：<strong>① OMR讀卡明細</strong>、<strong>② 各題錯題與誘答統計</strong>、<strong>③ 學生表現總表</strong>。
+        </p>
+
+        <h3>📝 3 步驟快速建立雲端統計後台</h3>
+        <ol style="font-size:0.84rem; color:#cbd5e1; padding-left:20px; margin-bottom:12px; line-height:1.7;">
+          <li>開啟一份 Google 試算表 → 點擊上方選單「<strong>擴充功能</strong>」→「<strong>Apps Script</strong>」。</li>
+          <li>點擊下方「📋 一鍵複製完整 Code.gs」覆蓋貼入編輯器並存檔（<code>Ctrl+S</code>）。</li>
+          <li>點右上角「<strong>部署</strong>」→「<strong>新增部署作業</strong>」→ 類型選「<strong>網頁應用程式</strong>」（執行身分：我、誰可以存取：<strong>所有人</strong>），複製 <code>/exec</code> 網址貼入上方欄位即可！</li>
+        </ol>
+
+        <div class="form-row">
+          <button class="btn amber" id="btnCopyGas" type="button">📋 一鍵複製完整 Code.gs</button>
+          <a class="btn outline" href="./Code.gs" download="OMR讀卡統計_Code.gs">⬇️ 下載 Code.gs 檔案</a>
+        </div>
+        <pre class="code-box" id="gasCodePre"></pre>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Embedded canonical geometry & 20-unit answer bank (single source of truth)
+    const OMR_SPEC = {"img_w": 2100, "img_h": 600, "fiducials": {"TL": [72, 72], "TR": [2028, 72], "BL": [72, 528], "BR": [2028, 528]}, "bubble_r_norm": [0.01278, 0.04605], "unit_bits": [{"bit": 16, "uv": [0.068, 0.20395]}, {"bit": 8, "uv": [0.068, 0.35746]}, {"bit": 4, "uv": [0.068, 0.51096]}, {"bit": 2, "uv": [0.068, 0.66447]}, {"bit": 1, "uv": [0.068, 0.81798]}], "seat_tens": [{"digit": 0, "uv": [0.17536, 0.35746]}, {"digit": 1, "uv": [0.21421, 0.35746]}, {"digit": 2, "uv": [0.25307, 0.35746]}, {"digit": 3, "uv": [0.29192, 0.35746]}, {"digit": 4, "uv": [0.33078, 0.35746]}], "seat_ones": [{"digit": 0, "uv": [0.17536, 0.69737]}, {"digit": 1, "uv": [0.21421, 0.69737]}, {"digit": 2, "uv": [0.25307, 0.69737]}, {"digit": 3, "uv": [0.29192, 0.69737]}, {"digit": 4, "uv": [0.33078, 0.69737]}, {"digit": 5, "uv": [0.36963, 0.69737]}, {"digit": 6, "uv": [0.40849, 0.69737]}, {"digit": 7, "uv": [0.44734, 0.69737]}, {"digit": 8, "uv": [0.4862, 0.69737]}, {"digit": 9, "uv": [0.52505, 0.69737]}], "mcqs": [{"q": 1, "options": [{"opt": "A", "uv": [0.65593, 0.18202]}, {"opt": "B", "uv": [0.73517, 0.18202]}, {"opt": "C", "uv": [0.81442, 0.18202]}, {"opt": "D", "uv": [0.89366, 0.18202]}]}, {"q": 2, "options": [{"opt": "A", "uv": [0.65593, 0.35746]}, {"opt": "B", "uv": [0.73517, 0.35746]}, {"opt": "C", "uv": [0.81442, 0.35746]}, {"opt": "D", "uv": [0.89366, 0.35746]}]}, {"q": 3, "options": [{"opt": "A", "uv": [0.65593, 0.53289]}, {"opt": "B", "uv": [0.73517, 0.53289]}, {"opt": "C", "uv": [0.81442, 0.53289]}, {"opt": "D", "uv": [0.89366, 0.53289]}]}, {"q": 4, "options": [{"opt": "A", "uv": [0.65593, 0.70833]}, {"opt": "B", "uv": [0.73517, 0.70833]}, {"opt": "C", "uv": [0.81442, 0.70833]}, {"opt": "D", "uv": [0.89366, 0.70833]}]}, {"q": 5, "options": [{"opt": "A", "uv": [0.65593, 0.88377]}, {"opt": "B", "uv": [0.73517, 0.88377]}, {"opt": "C", "uv": [0.81442, 0.88377]}, {"opt": "D", "uv": [0.89366, 0.88377]}]}], "units": [{"id": 1, "slug": "cell", "subject": "bio", "chapter": "七上第 1 章｜1-2～1-3 細胞構造與顯微鏡", "title": "細胞構造與細胞學說", "answers": ["A", "C", "A", "C", "B"], "questions": ["關於複式顯微鏡的操作，若在低倍鏡下發現目標位於視野的「右上方」，欲將其移至視野中央，應將玻片往哪個方向移動？", "下列哪一項構造同時存在於植物葉肉細胞與人類口腔皮膜細胞中，且被稱為細胞的「能量工廠」？", "將低倍物鏡（10×）轉換成高倍物鏡（40×）觀察洋蔥表皮細胞時，視野會發生何種變化？", "細胞膜具有「選擇通透性」，下列哪一種物質最容易直接以擴散作用通過細胞膜？", "將人類紅血球置於「清水（低張溶液）」中一段時間後，紅血球會發生何種現象？"], "explains": ["複式顯微鏡成倒立相反虛像，目標偏哪裡，玻片就往同方向（右上方）移動。", "動植物細胞皆有粒線體行呼吸作用產生能量；細胞壁與葉綠體為植物特有。", "放大倍率升高時，看到的細胞變大、視野範圍縮小故數目變少、進光量減少而變暗。", "氧氣、二氧化碳等小分子氣體可直接擴散進出細胞膜；澱粉與蛋白質為大分子無法直接通過。", "紅血球無細胞壁，置於清水中水分滲透進入細胞，會吸水膨脹而破裂。"], "part2_type": "order", "part2_answer": "(丙) → (甲) → (乙) → (丁)", "part2_explain": "口訣「移中央→換高倍→調亮度→細調焦」，高倍鏡絕對不可轉動粗調節輪以免壓破玻片。"}, {"id": 2, "slug": "photo", "subject": "bio", "chapter": "七上第 2 章｜2-2 光合作用", "title": "光合作用", "answers": ["B", "A", "C", "B", "B"], "questions": ["進行「葉片光合作用產物檢測」實驗時，將葉片放入酒精中「隔水加熱」的主要目的為何？", "光合作用的「光反應」與「碳反應（暗反應）」皆在葉綠體中進行，請問「氧氣」是在哪一階段、由何種原料分解產生？", "下列哪一項是光合作用「碳反應」所直接吸收並固定轉化為葡萄糖的氣體原料？", "將天竺葵葉片一部分以鋁箔紙包覆照光數小時後，經酒精脫色再滴加碘液，包覆鋁箔處與未包覆處分別呈何種顏色？", "植物行光合作用製造的葡萄糖，在葉片中常暫時轉變成何種大分子儲存，夜間再轉回小分子運走？"], "explains": ["酒精可溶出葉綠素使葉片漂白利於觀察碘液變藍黑，隔水加熱是因酒精易燃。", "光反應利用光能分解水（H2O）釋出氧氣並產生能量供碳反應使用。", "二氧化碳經氣孔進入葉肉細胞，在碳反應中轉化合成葡萄糖。", "未包覆處照光行光合作用合成澱粉遇碘液變藍黑；包覆處無法照光無澱粉仍維持碘液黃褐色。", "葡萄糖暫存為不溶於水的澱粉，因此實驗常用碘液檢驗澱粉來證實光合作用。"], "part2_type": "label", "part2_answer": "① 水　② 氧氣　③ 二氧化碳　④ 葡萄糖", "part2_explain": "光反應「進水出氧」，碳反應「進二氧化碳出葡萄糖」，兩階段均在葉綠體內進行。"}, {"id": 3, "slug": "digest", "subject": "bio", "chapter": "七上第 2 章｜2-3 消化作用", "title": "消化系統", "answers": ["D", "B", "B", "A", "B"], "questions": ["關於人體各消化液與主要分解養分的配對，下列何者「正確」？", "膽汁由哪一個器官分泌製造，並暫時儲存在哪裡？", "小腸內壁具有大量皺褶與指狀的「絨毛」，此構造最主要的生理功能為何？", "在「唾液對澱粉分解作用」實驗中，試管甲（澱粉＋唾液，37°C）與試管乙（澱粉＋煮沸唾液，37°C）各加本氏液隔水加熱後，何者會變色？", "食物通過人體消化道的正確先後順序為何？"], "explains": ["唾液分解澱粉、胃液分解蛋白質、膽汁不含消化酵素僅乳化脂質；胰液含多種酵素可分解三大養分。", "會考超高頻陷阱！膽汁由「肝臟」製造分泌、「膽囊」僅負責濃縮儲存。", "小腸絨毛大幅增加表面積，是人體消化與吸收養分最主要的場所。", "高溫煮沸會破壞唾液澱粉酶活性，僅甲能將澱粉分解為麥芽糖，使本氏液由藍轉綠/黃/橘紅。", "肝臟、胰臟為消化腺，食物本身不進入其中；消化道為口腔→咽→食道→胃→小腸→大腸→肛門。"], "part2_type": "order", "part2_answer": "(丙) → (甲) → (乙) → (丁)", "part2_explain": "起始分解順序：澱粉(口腔) → 蛋白質(胃) → 脂質(小腸)，最終在小腸絨毛吸收。"}, {"id": 4, "slug": "plant", "subject": "bio", "chapter": "七上第 3 章｜3-1 植物的運輸構造", "title": "植物的運輸作用", "answers": ["C", "C", "A", "D", "B"], "questions": ["關於植物維管束中「木質部」與「韌皮部」的比較，下列敘述何者「正確」？", "將芹菜葉柄下端插入滴有紅墨水的燒杯中照光一小時後橫切觀察，變紅的部位是下列何者？", "植物體內水分能從數十公尺高的樹根一路上升到樹冠頂端，最主要的動力來源為何？", "多年生木本雙子葉植物莖的年輪，主要是由哪一種組織隨季節生長速率不同而形成？", "果農將果樹樹幹進行「環狀剝皮（剝除樹皮含韌皮部）」後，若剝皮過深傷及整圈韌皮部，最終會導致果樹死亡的最主要原因為何？"], "explains": ["木質部單向由下往上運水與礦物質；韌皮部可雙向（向上或向下）運輸葉片製造的有機養分。", "紅墨水隨水分由木質部向上輸送，因此僅木質部細胞會染成紅色。", "蒸散作用造成葉片失水，藉水分子間內聚力形成連續水柱拉力，為水分上升最主要動力。", "春夏氣候溫暖雨量多，形成層向內產生的木質部細胞大而淺色；秋冬小而深色，交界即年輪。", "環狀剝皮截斷韌皮部，葉片養分送不到根部→根部餓死→無法吸水→全株死亡。"], "part2_type": "label", "part2_answer": "① 木質部　② 形成層　③ 韌皮部　④ 樹皮", "part2_explain": "雙子葉木本莖由內而外口訣：「內木、中形、外韌、最外樹皮」。"}, {"id": 5, "slug": "circulatory", "subject": "bio", "chapter": "七上第 3 章｜3-2～3-3 人體的循環系統", "title": "循環系統", "answers": ["B", "C", "C", "D", "B"], "questions": ["關於動脈、靜脈與微血管的比較，下列何者「正確」？", "心臟四個腔室中，肌肉壁最厚、收縮時將充氧血壓送至全身主動脈的是哪一個腔室？", "下列哪一條血管中流動的血液「含氧量最高、呈現鮮紅色」？", "關於人體三種血球的功能配對，下列何者「錯誤」？", "醫師於病人手臂靜脈注射藥物治療腳部發炎，藥物進入上大靜脈後，最快必須經過心臟幾次才能到達腳部微血管？"], "explains": ["肺動脈流缺氧血、肺靜脈流充氧血；微血管僅一層細胞厚且流速最慢利於物質交換；靜脈才有瓣膜。", "左心室負責體循環，必須將血液推送到全身最遠端，因此心肌壁最厚。", "血液在肺部微血管完成氣體交換變成鮮紅充氧血，經「肺靜脈」流回左心房。", "大部分養分、廢物、激素與二氧化碳主要由「血漿」運送；紅血球主要專職運送氧氣。", "上大靜脈→右心房→右心室(第1次經心)→肺循環→左心房→左心室(第2次經心)→主動脈→腳部。"], "part2_type": "order", "part2_answer": "(丙) → (乙) → (甲) → (丁)", "part2_explain": "肺微血管→肺靜脈→左心→主動脈→全身微血管→大靜脈→右心→肺動脈→肺微血管。"}, {"id": 6, "slug": "immune", "subject": "bio", "chapter": "七上第 3 章｜3-4 人體的防禦作用", "title": "免疫反應", "answers": ["B", "B", "B", "B", "A"], "questions": ["人體防禦系統分為三道防線，下列哪一項屬於「第一道防線（皮膜屏障）」？", "手部不慎被鐵釘割傷後，傷口周圍出現「紅、腫、熱、痛」的發炎反應，其主要生理意義為何？", "關於「專一性免疫（第三道防線）」的敘述，下列何者「正確」？", "接種流感疫苗能預防重症，請問疫苗在人體內扮演的角色相當於下列何者？", "「抗生素」主要用來治療由哪一類病原體引起的感染，對一般感冒病毒是否有效？"], "explains": ["皮膚、黏膜、胃酸、淚液屬第一道物理化學屏障；吞噬與發炎屬第二道；抗體屬第三道。", "發炎反應使局部血流量增加、白血球更易穿出微血管抵達傷口清除入侵病原體。", "第三道防線（淋巴球）具「高度專一性」與「免疫記憶性」，一種抗體只對應特定抗原。", "疫苗提供安全抗原誘發主動免疫與記憶細胞，未來真病毒入侵時可迅速大量產出抗體。", "抗生素破壞細菌細胞壁或抑制其繁殖，對無細胞構造的病毒完全無效，切勿濫用以免產生抗藥性。"], "part2_type": "order", "part2_answer": "(乙) → (丁) → (甲) → (丙)", "part2_explain": "第一道皮膜屏障→第二道發炎吞噬→第三道專一抗體與記憶→二次免疫極速反擊。"}, {"id": 7, "slug": "reaction", "subject": "bio", "chapter": "七上第 4 章｜4-1 神經系統與反應時間", "title": "神經系統與反應時間", "answers": ["B", "C", "C", "A", "B"], "questions": ["進行「接尺實驗」測定反應時間時，尺掉落距離越短，代表受測者的反應時間越如何？", "下列哪一種生理反應的「神經中樞」位於「腦幹」，而非大腦或脊髓？", "小華不小心踩到圖釘立刻縮腳，接著才大喊「好痛！」。請問「縮腳」與「感覺痛」的神經中樞分別為何？", "關於「中樞神經系統」與「周圍神經系統」的組成，下列配對何者「正確」？", "在「視覺接尺」實驗中，訊息從眼睛傳到手指肌肉的過程中，哪一段路徑「一定會經過脊髓」？"], "explains": ["尺受重力自由落下，掉落距離越短表示接住耗時越少、反應時間越短；且接尺屬於大腦意識反應！", "腦幹負責生命中樞（呼吸心跳吞嚥）及頭部反射（瞳孔縮小、眨眼、打噴嚏）；小腦管平衡；脊髓管四肢反射。", "縮腳為脊髓控制的保護性反射（路徑短故較快），痛覺則是訊號續傳至大腦才產生。", "腦＋脊髓＝中樞神經；由腦發出的 12 對腦神經與脊髓發出的 31 對脊神經＝周圍神經。", "眼球訊號經腦神經進大腦，但控制手部肌肉的運動指令必須由大腦經「脊髓」再由脊神經下達動器！"], "part2_type": "order", "part2_answer": "(乙) → (丁) → (甲) → (丙)", "part2_explain": "視覺接尺必經「受器(眼)→感覺神經→大腦→脊髓→運動神經→動器(手)」，絕非反射！"}, {"id": 8, "slug": "endocrine", "subject": "bio", "chapter": "七上第 4 章｜4-2 內分泌系統", "title": "內分泌系統", "answers": ["C", "B", "C", "B", "A"], "questions": ["內分泌腺所分泌的激素（荷爾蒙）是透過下列哪一種途徑運送到全身的目標器官？", "下列哪一個內分泌腺體被稱為「內分泌系統的總指揮」，能分泌多種激素調控其他內分泌腺？", "關於「神經系統」與「內分泌系統」的比較，下列敘述何者「正確」？", "面對火災緊急逃生或劇烈運動時，體內哪一種激素會大量分泌，促使心跳加速、血壓上升、肝糖分解使血糖快速升高？", "胰島同時具有內分泌功能，可分泌「胰島素」與「升糖素」。飯後血糖升高時，何種激素分泌增加並促進肝臟進行何種作用？"], "explains": ["內分泌腺無導管，分泌之激素直接進入血液循環，運送至具特定受體之目標細胞。", "腦垂腺除分泌生長激素外，亦分泌促甲狀腺素、促性腺素等調控其他內分泌腺體。", "神經「快、窄、短」；內分泌「慢、廣、長」。", "腎上腺素應付緊急危機，使心跳呼吸加快、血糖升高、腸胃蠕動減慢以集中能量應變。", "飯後血糖高→胰島素分泌↑→促進細胞利用葡萄糖及肝臟合成肝糖→血糖下降回穩。"], "part2_type": "label", "part2_answer": "① 腦垂腺　② 甲狀腺　③ 副甲狀腺　④ 腎上腺", "part2_explain": "腦垂腺(生長/總指揮)、甲狀腺(代謝)、副甲狀腺(血鈣)、腎上腺(緊急應變)。"}, {"id": 9, "slug": "homeo", "subject": "bio", "chapter": "七上第 5 章｜5-1～5-4 生物的恆定性", "title": "生物的恆定性", "answers": ["B", "B", "B", "B", "C"], "questions": ["人體劇烈運動時呼吸頻率明顯加快，最主要的原因是血液中哪一種物質濃度升高，刺激「腦幹」呼吸中樞？", "天氣炎熱時，人體維持體溫恆定的正常生理反應為何？", "關於人體排泄含氮廢物的途徑，蛋白質代謝產生的有毒「氨」會在哪裡轉化為毒性較低的「尿素」，最後由哪個器官過濾排出？", "下列哪一項生理現象屬於「排泄作用」（排出細胞代謝廢物），而非「排遺作用」？", "體內水分過少（如大量流汗又沒喝水）時，大腦產生口渴感並促使腎臟如何調節尿量？"], "explains": ["會考超經典題！刺激腦幹加快呼吸的訊號是血液中「二氧化碳（CO2）」濃度升高，而非缺氧！", "天熱重「散熱」：微血管擴張增加血流量散熱＋排汗蒸發帶走熱量。天冷則相反（收縮、顫抖產熱）。", "肝臟將高毒性的氨合成毒性較低的尿素，再經血液送至腎臟過濾形成尿液排出。", "排便排出未經細胞代謝的食物殘渣稱為「排遺」；尿液、汗液與呼出CO2才屬於「排泄」。", "缺水時腎臟增加水分回收，排尿減少且尿色較深濃，同時大腦引發口渴感提醒補水。"], "part2_type": "order", "part2_answer": "(丙) → (甲) → (丁) → (乙)", "part2_explain": "血糖升高→胰島素分泌→促進細胞利用與肝糖合成→血糖回穩（負回饋）。"}, {"id": 10, "slug": "division", "subject": "bio", "chapter": "七下第 1 章｜1-1 細胞分裂與減數分裂", "title": "細胞分裂與減數分裂", "answers": ["B", "A", "C", "C", "B"], "questions": ["人類體細胞具有 23 對（46 條）染色體，經過一次完整的「減數分裂」後，所產生的精子或卵細胞內含有多少染色體？", "比較「細胞分裂」與「減數分裂」過程中，染色體「複製次數」與細胞「分裂次數」各為幾次？", "下列哪一個生理過程是以「細胞分裂（有絲分裂）」進行，而非減數分裂？", "某生物體細胞染色體數為 2n＝8，經過「減數分裂」後，一個母細胞最終可產生幾個子細胞？每個子細胞含幾條染色體？", "受精作用將精子的單套染色體（n）與卵的單套染色體（n）結合，其對物種繁衍最關鍵的意義為何？"], "explains": ["減數分裂使同源染色體分離，子細胞染色體數目減半為單套 23 條（不成對）。", "超級會考魔王題！減數分裂染色體「只複製 1 次」，但連續分裂 2 次，才能讓染色體減半！", "生長、修補傷口、無性生殖與受精卵發育皆靠細胞分裂；產生配子（精子／卵）才是減數分裂。", "減數分裂連續分裂兩次，1 個母細胞產生 4 個單套（n＝4）子細胞。", "減數分裂（2n→n）搭配受精作用（n＋n→2n），確保世代間染色體數目恆定且基因重組增加變異。"], "part2_type": "order", "part2_answer": "(乙) → (丙) → (甲) → (丁)", "part2_explain": "口訣「先複製(1次)→同源分(第1次分裂)→姊妹分(第2次分裂)→受精恢復2n」。"}, {"id": 11, "slug": "repro", "subject": "bio", "chapter": "七下第 1 章｜1-2～1-3 有性生殖與無性生殖", "title": "有性生殖與無性生殖", "answers": ["B", "D", "A", "B", "B"], "questions": ["農夫利用「馬鈴薯塊莖切塊」或「落地生根葉緣長出新芽」大量繁殖作物，這類繁殖方式有何特性？", "比較生物繁殖方式，下列哪一組配對「錯誤」？", "一顆西瓜剖開後裡面有 120 顆種子，請問這朵西瓜花的子房內原本至少有幾個「胚珠」，且受精時至少需要幾粒花粉管送入精細胞？", "觀察生雞蛋構造時，將來真正能發育成小雞胚胎的是哪一個部位？繫帶的功能又為何？", "動物從水生演化到完全適應陸地生活，生殖方式演變為「體內受精」與「產羊膜卵或胎生」，最主要克服了哪項陸地難題？"], "explains": ["營養器官繁殖屬無性生殖，僅經細胞分裂，繁殖快且完全保留優良性狀，但缺乏遺傳變異。", "種子是開花植物經「精卵受精」由胚珠發育而成，屬於標準的「有性生殖」！", "1 個子房發育為 1 顆果實（西瓜），1 個受精胚珠發育為 1 顆種子，故 120 顆種子來自 120 個胚珠。", "受精雞蛋的「小白點（胚盤）」發育成胚胎；卵黃卵白供養分；繫帶固定卵黃；氣室供氣體交換。", "體內受精免除水分媒介限制，卵殼或母體子宮胎盤保護胚胎免於乾燥與外力傷害。"], "part2_type": "label", "part2_answer": "① 果實　② 種子　③ 胚　④ 胎盤與臍帶", "part2_explain": "口訣「子房變果實、胚珠變種子、受精卵變胚」；胎生哺乳類靠胎盤與臍帶進行物質交換。"}, {"id": 12, "slug": "genetics", "subject": "bio", "chapter": "七下第 2 章｜2-1～2-2 遺傳法則與人類遺傳", "title": "遺傳法則（孟德爾・棋盤方格・血型與性別）", "answers": ["B", "C", "C", "B", "C"], "questions": ["已知豌豆高莖（T）對矮莖（t）為顯性。若將兩株基因型皆為 Tt 的高莖豌豆進行雜交，其子代出現「矮莖（tt）」的機率為何？", "一對夫妻皆為「雙眼皮（顯性）」，卻生下一個「單眼皮（隱性 aa）」的小孩。請問這對夫妻的基因型必為下列何者？", "關於人類 ABO 血型遺傳，若父親是 A 型、母親是 B 型，兩人所生小孩的血型「可能」包含哪些？", "關於人類胎兒的性別決定，下列敘述何者「正確」？", "下列哪一項人類性狀屬於「多基因遺傳」，表現型在族群中呈現連續鐘形常態分布？"], "explains": ["Tt × Tt 棋盤方格結果為 TT : Tt : tt ＝ 1 : 2 : 1，故顯性高莖 3/4（75%）、隱性矮莖 1/4（25%）。", "小孩基因型為 aa，必須由父、母各遺傳一個隱性 a，故雙親皆必為異基因型 Aa × Aa。", "若父母基因型為 IAi × IBi，棋盤方格可組合出 IAIB(AB)、IAi(A)、IBi(B)、ii(O) 四種血型！", "母親卵子皆含 X；父親精子一半含 X、一半含 Y，每次懷孕生男生女獨立機率皆為 1/2（50%）。", "身高、體重、膚色由多對基因共同影響（加上環境），呈連續性變異；其餘選項為單基因遺傳。"], "part2_type": "label", "part2_answer": "① 1:1（各50%）　② ii　③ XY　④ 3/8（37.5%）", "part2_explain": "Tt×tt→Tt:tt=1:1；O型為隱性純合 ii；男性為 44+XY；顯性(3/4)×女孩(1/2)=3/8。"}, {"id": 13, "slug": "biotech", "subject": "bio", "chapter": "七下第 2 章｜2-3～2-4 突變、遺傳諮詢與生物科技", "title": "突變、遺傳諮詢與生物科技", "answers": ["B", "B", "B", "B", "B"], "questions": ["關於「基因突變」與遺傳的敘述，下列何者「正確」？", "科學家將「人類胰島素基因」植入「大腸桿菌」體內大量生產胰島素造福糖尿病患者，這是應用了哪一項生物科技？", "複製羊「桃莉（Dolly）」的誕生涉及三隻母羊：甲羊提供去核卵細胞、乙羊提供乳腺細胞核、丙羊當代理孕母。請問桃莉羊的遺傳特徵最像哪一隻羊？", "下列哪一項措施屬於預防嚴重遺傳疾病、最有效且符合醫學倫理的「遺傳諮詢」作為？", "「紅綠色盲」與「血友病」皆為位於 X 染色體上的隱性遺傳疾病，為何男性患病機率明顯高於女性？"], "explains": ["體細胞突變僅影響個體本身（如皮膚癌）；生殖細胞突變才可能傳給後代。多數突變有害或中性。", "跨物種將人類基因切入細菌質體進行表現，稱為基因轉殖（重組 DNA）技術。", "控制遺傳特徵的 DNA 主要位於「細胞核」中，故桃莉羊的遺傳性狀幾乎完全與提供細胞核的乙羊相同！", "近親通婚會大幅提高雙方攜帶相同隱性致病基因而結合的風險；應以產前篩檢與專業遺傳諮詢預防。", "女性為 XX，需兩條 X 皆帶隱性基因才發病；男性為 XY，僅一條 X 帶病基因就無顯性等位基因可遮蓋。"], "part2_type": "order", "part2_answer": "(乙) → (丁) → (甲) → (丙)", "part2_explain": "口訣「切取基因與質體→接合重組→送入細菌→大量培養純化」。"}, {"id": 14, "slug": "taxonomy", "subject": "bio", "chapter": "七下第 4 章｜4-1 生物的命名與分類階層", "title": "生物的命名與分類階層", "answers": ["B", "B", "C", "B", "B"], "questions": ["瑞典學者林奈創立的「二名法」用來幫全球生物取學名，關於學名書寫與結構何者「正確」？", "生物學上判定甲、乙兩個個體是否屬於「同一個物種（同種）」，最關鍵的標準為何？", "已知三種貓科動物學名：家貓 Felis catus、野貓 Felis silvestris、獅子 Panthera leo。下列哪兩者親緣關係最近？", "在生物分類七大階層中，若甲、乙兩種生物屬於「同科」，則牠們必定也屬於相同的哪些階層？", "分類學上，「病毒（如流感病毒、新冠病毒）」為何未被歸類在五界生物（原核、原生、真菌、植物、動物）之中？"], "explains": ["學名＝屬名（名詞、首字大寫）＋種小名（形容詞、全小寫），以拉丁文書寫斜體或畫底線。", "例如馬與驢雖能交配生下騾，但騾不具生殖能力，故馬與驢為不同物種；吉娃娃與黃金獵犬則為同種！", "學名第一個字是「屬名」；同屬（Felis）代表同界、同門、同綱、同目、同科、同屬，親緣最近！", "由大到小為「界＞門＞綱＞目＞科＞屬＞種」；低階層相同（同科），比它更大的階層必定全部相同！", "病毒僅由蛋白質外殼與內部遺傳物質組成，非完整細胞，介於生物與非生物之間，不屬五界。"], "part2_type": "order", "part2_answer": "(甲) → (丙) → (乙) → (丁)", "part2_explain": "七階層由大到小口訣「界、門、綱、目、科、屬、種」，越往下階層越小、生物種類越少、親緣越近。"}, {"id": 15, "slug": "pop-est", "subject": "bio", "chapter": "七下第 5 章｜5-1 族群的估算", "title": "族群的估算：抓放法與樣區採樣法", "answers": ["B", "A", "C", "C", "B"], "questions": ["研究員估算池塘內吳郭魚族群數量，第一次捉取 40 隻做標記後放回；數日後再捉取 50 隻，發現其中有 10 隻帶有標記。請估算池塘內吳郭魚總數約為多少隻？", "接上題，若在兩次捕捉之間，有部分魚身上的「標記顏料脫落」了，這會導致最後估算出的族群總數 N 發生何種誤差？", "下列哪一種生物最「不適合」使用捉放法，而應改用「樣區採樣法」來估算族群大小？", "使用「樣區採樣法」調查 100 平方公尺草地上的咸豐草數量，隨機取 5 個 1 平方公尺樣區，測得株數分別為 8、12、10、9、11 株。請問整片草地約有多少株咸豐草？", "當某自然棲地內的族群數量增長到「環境負荷量」並維持動態平衡時，下列哪一項關係式成立？"], "explains": ["捉放法公式 N ＝ (M × n) ÷ m ＝ (40 × 50) ÷ 10 ＝ 200 隻。", "會考大魔王！標記脫落 → 再捕中帶標記數 m（分母）變小 → N＝(M×n)/m 算出結果反而「偏大」！", "捉放法適合活動力強的動物；植物或活動力極低的生物（如草本植物、藤壺）適用樣區採樣法。", "5 個樣區平均密度＝(8+12+10+9+11)÷5＝10 株/m²，乘上總面積 100 m² ＝ 1000 株。", "族群數量動態平衡（達環境負荷量）時，增加數（出生＋遷入）約等於減少數（死亡＋遷出）。"], "part2_type": "order", "part2_answer": "(丙) → (甲) → (乙) → (丁)", "part2_explain": "口訣「初捕標記(M) → 放回混勻 → 再捕計數(n, m) → 公式推算 N=(M×n)/m」。"}, {"id": 16, "slug": "eco-levels", "subject": "bio", "chapter": "七下第 5 章｜5-1～5-2 族群、群集、生態系與生物圈", "title": "族群、群集、生態系與生物圈", "answers": ["C", "D", "B", "B", "C"], "questions": ["下列哪一個敘述在生態學上符合「族群（Population）」的嚴格定義（同時間、同地點、同物種）？", "將「校園生態池裡所有生物（水草、錦鯉、青蛙、細菌）」再加上「陽光、池水、溫度、池底泥土」，整體合稱為下列何者？", "關於「生物圈（Biosphere）」的範圍描述，下列何者「正確」？", "生態系中有三大生物角色，請問「禿鷹、螃蟹、蚯蚓」這類以動植物屍體或腐植質為食的食腐動物，應歸類為哪一角色？", "若要製作一個密封不透氣、僅能透光的「自給自足微型生態瓶」，瓶內「絕對不可或缺」的兩種生物角色為何？"], "explains": ["會考必殺陷阱！「所有的魚」、「所有的樹」均含多種物種，屬於「群集」；僅單一物種（清白招潮蟹）才是族群！", "群集（所有生物）＋ 非生物環境因子（陽光、水、空氣、土壤）＝ 完整的「生態系」。", "生物圈是地球表面有生物生存的薄層，約海平面上下各 10 公里（共約 20 公里厚）。", "超重要觀念！禿鷹、蚯蚓是將腐肉或腐植質「吃進消化道內消化」，屬「消費者」；體外分泌酵素分解遺體的細菌與真菌才是「分解者」！", "生產者（水草）負責吸收光能製造養分與氧氣；分解者（細菌）負責分解枯葉歸還無機養分，兩者缺一不可！"], "part2_type": "order", "part2_answer": "(乙) → (丁) → (甲) → (丙)", "part2_explain": "生態五大層次由小到大：個體 → 族群（同種） → 群集（多種生物） → 生態系（＋非生物） → 生物圈。"}, {"id": 17, "slug": "foodweb", "subject": "bio", "chapter": "七下第 5 章｜5-2 食物鏈、食物網與交互作用", "title": "食物鏈與食物網（交互作用與生物放大）", "answers": ["B", "A", "B", "D", "B"], "questions": ["一條標準食物鏈寫成「草 → 蝗蟲 → 青蛙 → 蛇 → 鷹」，箭頭（→）所代表的最正確科學意義為何？", "下列生物間交互作用的實例配對，何者屬於「互利共生（＋, ＋）」？", "在「稻米 → 鼠 → 蛇 → 鷹」且「鷹也直接吃鼠」的食物網中，請問「鷹」與「蛇」之間同時存在哪兩種交互作用？", "若農田遭受不易分解的重金屬（如汞）或殺蟲劑 DDT 污染，依「生物放大效應」，在食物鏈「藻類 → 小蝦 → 小魚 → 大魚 → 魚鷹」中，哪一種生物體內毒素濃度最高？", "某草原生態系原本食物網結構極為複雜，若其中一種初級消費者因病絕跡，與食物鏈單純的農田相比，草原生態系為何較不容易全面崩潰？"], "explains": ["食物鏈箭頭一律代表「能量與物質傳遞方向」，即「被吃者 → 掠食者」。", "小丑魚與海葵、根瘤菌與豆科皆互利共生；兔羊為競爭；菟絲子為寄生；附生蘭為片利共生。", "鷹會吃蛇（捕食），同時鷹和蛇又搶食共同獵物「鼠」（競爭），是會考最愛的雙重關係題！", "不易分解與排出的脂溶性毒素會隨食性階層逐級累積放大，最高級消費者（魚鷹）體內濃度最高！", "物種多樣性高、食物網交錯複雜時，具有多重替代食源與緩衝力，生態系穩定度最高。"], "part2_type": "label", "part2_answer": "① 草　② 鷹　③ 競爭　④ 劇增", "part2_explain": "草為生產者；鷹處於最高階層（生物放大最高）；狐與鷹搶食兔子為競爭；天敵消失則獵物短期劇增。"}, {"id": 18, "slug": "energy-cycle", "subject": "bio", "chapter": "七下第 5 章｜5-2 能量塔、能量流動與物質循環", "title": "能量塔：能量流動與物質循環（碳・氮・水）", "answers": ["C", "B", "D", "A", "B"], "questions": ["依據生態學「十分之一定律」，若草地生產者共固定了 10,000 大卡的太陽能，傳遞到「次級消費者（第三營養階層：草→兔→狐）」時，約只剩多少能量？", "關於生態系中「能量流動」與「物質循環（碳、氮、水）」的最根本差異，下列敘述何者「正確」？", "在「碳循環」過程中，下列哪一種作用是將大氣中的二氧化碳（CO2）「移除並固定」進入生物體的唯一主要途徑？", "地球大氣中約含有 78% 的氮氣（N2），但動植物無法直接吸收利用，必須依賴土壤或豆科根瘤中的哪類生物將其轉化為含氮化合物？", "為什麼自然界中的食物鏈很少超過 4～5 個營養階層（金字塔頂端很少有更高級的掠食者）？"], "explains": ["每往上一階層約只傳遞 10%（90%以熱能散失）：草 10,000 → 兔(初級) 1,000 → 狐(次級) 100 大卡。", "必考核心！太陽能單向流入生態系並逐層化為熱能散失不可循環；碳氮水等元素則透過生產者與分解者循環再利用。", "呼吸、分解、燃燒都是「釋放 CO2」回大氣；只有生產者行「光合作用」把大氣 CO2 固定為有機物！", "空氣中 N2 須靠固氮細菌（如豆科根瘤菌）或閃電固氮轉成硝酸鹽／銨鹽，植物根部才能吸收合成蛋白質。", "十分之一遞減使能量快速耗盡，因此食物鏈長度受限，且高級消費者族群個體數通常遠少於底層生產者。"], "part2_type": "label", "part2_answer": "① 500　② 熱能　③ 分解者（細菌與真菌）　④ 根瘤菌（固氮細菌）", "part2_explain": "50000×10%×10%=500 kcal；90%化為熱能散失；分解者完成物質歸還；根瘤菌行固氮作用。"}, {"id": 19, "slug": "density", "subject": "phychem", "chapter": "八上理化第 1～2 章｜測量、密度與水溶液濃度", "title": "測量、密度與水溶液濃度", "answers": ["C", "B", "C", "A", "B"], "questions": ["使用最小刻度為 0.1 cm（1 mm）的直尺測量鉛筆長度，下列哪一個紀錄結果最符合「準確值＋一位估計值」的科學測量規範？", "一塊實心鋁塊質量為 54 g、體積為 20 cm³。若將這塊鋁塊從正中央切掉一半，剩餘那一半鋁塊的「密度」會變為多少？", "量筒內原裝有 30.0 mL 清水，投入一顆質量 40.0 g 的不規則金屬球完全沉入水中後，水面刻度升至 35.0 mL。請問金屬球密度為多少？", "將 20 g 食鹽完全溶解在 80 g 水中，所配製成的食鹽水溶液「重量百分濃度（%）」為多少？", "在 25°C 時，100 g 水最多可溶解 36 g 食鹽。若小豪將 45 g 食鹽倒入 100 g、25°C 的水中充分攪拌，下列敘述何者「正確」？"], "explains": ["最小刻度為 0.1 cm，必須多估計一位到 0.01 cm（百分位），故 15.20 cm（含尾數 0）最規範。", "原密度 D＝54÷20＝2.7 g/cm³；同種純物質切半後質量與體積同時減半，密度為物質特性「維持不變」！", "金屬球體積 V＝35.0－30.0＝5.0 cm³，密度 D＝M÷V＝40.0÷5.0＝8.0 g/cm³。", "重量百分濃度＝溶質÷(溶質＋溶劑)×100%＝20÷(20＋80)×100%＝20%（切忌只除以水重 80 g！）。", "最多溶 36 g，故殘留 45－36＝9 g 成飽和溶液；攪拌只能加快溶解「速率」，無法增加「溶解度」！"], "part2_type": "order", "part2_answer": "(乙) → (甲) → (丁) → (丙)", "part2_explain": "關鍵原則：一定要「先測乾質量 M，再下水測體積 V」，若先測體積石頭沾水會讓質量偏大！"}, {"id": 20, "slug": "optics", "subject": "phychem", "chapter": "八上理化第 4 章｜4-1～4-3 光的反射、折射與透鏡成像", "title": "光學（反射・折射・透鏡成像）", "answers": ["B", "B", "C", "B", "B"], "questions": ["一束雷射光射向平面鏡，若入射光與「鏡面」的夾角為 30°，請問「入射角」與「反射角」分別為幾度？", "站在泳池邊往水底看，會覺得池水比實際深度來得「淺」，這是因為光線如何折射所造成？", "焦距 f＝10 cm 的凸透鏡，當蠟燭擺放在距離鏡心 15 cm 處（位於 f 與 2f 之間）時，在紙屏上可承接到何種成像？", "承上題，若將蠟燭移到距離該凸透鏡（f＝10 cm）僅 6 cm 處（焦點以內），此時應如何觀察成像？成像性質為何？", "小傑看遠處黑板字跡模糊，看近處書本清楚，醫師診斷為「近視眼」（遠方物體成像落在視網膜前方）。請問他應配戴哪一種鏡片矯正？"], "explains": ["會考必考陷阱！入射角是入射光與「法線」的夾角＝90°－30°＝60°，反射角＝入射角＝60°。", "人眼看池底是接收「水底→水→空氣→眼睛」的光線，由慢介質進入快介質偏離法線，逆推延長線使像變淺！", "物距介於 1f 與 2f 之間（10＜15＜20 cm），凸透鏡成「倒立放大實像」，實像可投影在紙屏上。", "物距＜f 時凸透鏡成正立放大「虛像」，無法投影於紙屏，須透過透鏡直接觀看（即放大鏡）。", "近視成像在視網膜「前」，須戴「凹透鏡」先稍微發散光線，使焦點後移精準落在視網膜上。"], "part2_type": "label", "part2_answer": "① 倒立縮小實像　② 倒立等大實像　③ 正立縮小虛像　④ 凸透鏡", "part2_explain": "凸透鏡＞2f縮實、＝2f等實、f~2f放實、＜f正放虛；凹透鏡永遠正縮虛；近視戴凹、遠視戴凸。"}]};
+    const GAS_SOURCE = "/**\n * ============================================================\n * 國中自然自主學習島嶼｜十分鐘測驗卷 OMR 讀卡統計 Google Apps Script\n * 搭配線上讀卡系統：https://otterlin.github.io/bio7-srl-hub/omr-scanner/\n * 涵蓋全部 20 個單元（生物 18 單元＋理化 2 單元）\n * ============================================================\n * 【3 步驟快速部署】\n * 1. 開啟一份 Google 試算表 → 上方選單「擴充功能」→「Apps Script」。\n * 2. 將本檔案程式碼完整覆蓋貼上並儲存（Ctrl+S）。\n * 3. 點右上角「部署」→「新增部署作業」→ 類型選「網頁應用程式」：\n *    - 執行身分：我\n *    - 誰可以存取：所有人\n * 4. 複製產生的 /exec 網址，貼到 OMR 讀卡系統右上角「☁️ 綁定 Google Sheet」即可即時寫入與統計！\n */\n\nconst SHEET_RECORDS = 'OMR讀卡明細';\nconst SHEET_ITEMS   = '各題錯題與誘答統計';\nconst SHEET_STUDENT = '學生表現總表';\n\nconst RECORD_HEADERS = [\n  '掃描時間', '單元碼', '單元名稱', '班級', '座號', '學生姓名',\n  'Q1作答', 'Q2作答', 'Q3作答', 'Q4作答', 'Q5作答',\n  'Q1正誤', 'Q2正誤', 'Q3正誤', 'Q4正誤', 'Q5正誤',\n  '答對題數(5)', '選擇得分(60)', '排序填圖得分(40)', '總分(100)', '錯題題號'\n];\n\nconst ITEM_HEADERS = [\n  '單元碼', '單元名稱', '班級', '應試人數', '選擇平均(60)', '總分平均(100)',\n  '題號', '標準答案', '答對人數', '錯題人數', '正答率(%)',\n  '選A', '選B', '選C', '選D', '未答/複選', '迷思預警'\n];\n\nconst STUDENT_HEADERS = [\n  '班級', '座號', '學生姓名', '已測驗單元數', '選擇題總平均(60)',\n  '總分平均(100)', '選擇滿分次數', '最高分', '最低分', '待加強單元（選擇<36分）'\n];\n\nfunction onOpen() {\n  SpreadsheetApp.getUi()\n    .createMenu('📷 OMR 讀卡統計系統')\n    .addItem('1. 初始化三張統計工作表', 'setupOmrSheets')\n    .addItem('2. 重新彙總各題錯題與學生表現', 'rebuildSummarySheets')\n    .addItem('3. 清空所有讀卡紀錄（保留標題）', 'clearAllOmrRecords')\n    .addToUi();\n}\n\nfunction getOrCreateSheet(name, headers, bgHex) {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n  let sh = ss.getSheetByName(name);\n  if (!sh) sh = ss.insertSheet(name);\n  if (sh.getLastRow() === 0) {\n    sh.appendRow(headers);\n    sh.getRange(1, 1, 1, headers.length)\n      .setBackground(bgHex)\n      .setFontColor('#FFFFFF')\n      .setFontWeight('bold')\n      .setHorizontalAlignment('center');\n    sh.setFrozenRows(1);\n  }\n  return sh;\n}\n\nfunction setupOmrSheets() {\n  getOrCreateSheet(SHEET_RECORDS, RECORD_HEADERS, '#0F172A');\n  getOrCreateSheet(SHEET_ITEMS,   ITEM_HEADERS,   '#065F46');\n  getOrCreateSheet(SHEET_STUDENT, STUDENT_HEADERS,'#1E3A8A');\n  rebuildSummarySheets();\n}\n\nfunction clearAllOmrRecords() {\n  const sh = getOrCreateSheet(SHEET_RECORDS, RECORD_HEADERS, '#0F172A');\n  if (sh.getLastRow() > 1) {\n    sh.deleteRows(2, sh.getLastRow() - 1);\n  }\n  rebuildSummarySheets();\n}\n\nfunction jsonOut(obj) {\n  return ContentService\n    .createTextOutput(JSON.stringify(obj))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction normalizeRowObj(rec, timestamp) {\n  const choices = Array.isArray(rec.choices) ? rec.choices : ['', '', '', '', ''];\n  const keys    = Array.isArray(rec.answer_key) ? rec.answer_key : ['', '', '', '', ''];\n  const checks  = [];\n  const wrongs  = [];\n  let correctCnt = 0;\n\n  for (let i = 0; i < 5; i++) {\n    const c = String(choices[i] || '-').toUpperCase();\n    const k = String(keys[i] || '').toUpperCase();\n    const ok = (k && c === k);\n    if (ok) correctCnt++;\n    else wrongs.push('Q' + (i + 1));\n    checks.push(ok ? '✔' : ('✘(' + k + ')'));\n  }\n\n  const mcqScore = correctCnt * 12;\n  const p2Raw = (rec.part2_score === '' || rec.part2_score === null || rec.part2_score === undefined)\n    ? '' : Number(rec.part2_score);\n  const totalScore = (p2Raw === '' || isNaN(p2Raw)) ? mcqScore : (mcqScore + p2Raw);\n  const seatStr = String(rec.seat_no || '00').padStart(2, '0');\n\n  return [\n    timestamp,\n    Number(rec.unit_id || 0),\n    String(rec.unit_title || ''),\n    String(rec.class_name || '未分班').trim() || '未分班',\n    seatStr,\n    String(rec.student_name || '').trim(),\n    String(choices[0] || '-'),\n    String(choices[1] || '-'),\n    String(choices[2] || '-'),\n    String(choices[3] || '-'),\n    String(choices[4] || '-'),\n    checks[0], checks[1], checks[2], checks[3], checks[4],\n    correctCnt,\n    mcqScore,\n    p2Raw === '' ? '' : p2Raw,\n    totalScore,\n    wrongs.length ? wrongs.join(', ') : '全對'\n  ];\n}\n\nfunction upsertRecord(sheet, rowArr) {\n  const lastRow = sheet.getLastRow();\n  const targetUnit = String(rowArr[1]);\n  const targetClass = String(rowArr[3]);\n  const targetSeat = String(rowArr[4]);\n\n  if (lastRow > 1) {\n    const vals = sheet.getRange(2, 1, lastRow - 1, 5).getValues();\n    for (let i = 0; i < vals.length; i++) {\n      if (\n        String(vals[i][1]) === targetUnit &&\n        String(vals[i][3]) === targetClass &&\n        String(vals[i][4]).padStart(2, '0') === targetSeat\n      ) {\n        sheet.getRange(i + 2, 1, 1, rowArr.length).setValues([rowArr]);\n        return 'updated';\n      }\n    }\n  }\n  sheet.appendRow(rowArr);\n  return 'inserted';\n}\n\nfunction rebuildSummarySheets() {\n  const shRec = getOrCreateSheet(SHEET_RECORDS, RECORD_HEADERS, '#0F172A');\n  const shItm = getOrCreateSheet(SHEET_ITEMS,   ITEM_HEADERS,   '#065F46');\n  const shStu = getOrCreateSheet(SHEET_STUDENT, STUDENT_HEADERS,'#1E3A8A');\n\n  const lastRow = shRec.getLastRow();\n  if (shItm.getLastRow() > 1) shItm.deleteRows(2, shItm.getLastRow() - 1);\n  if (shStu.getLastRow() > 1) shStu.deleteRows(2, shStu.getLastRow() - 1);\n  if (lastRow <= 1) return;\n\n  const rows = shRec.getRange(2, 1, lastRow - 1, RECORD_HEADERS.length).getValues();\n\n  // 1. Group by (unit_id + class_name) for Item Analysis\n  const grpMap = {};\n  // 2. Group by (class_name + seat_no) for Student Longitudinal Summary\n  const stuMap = {};\n\n  rows.forEach(r => {\n    const unitId = Number(r[1]);\n    const unitTitle = String(r[2]);\n    const cls = String(r[3]);\n    const seat = String(r[4]).padStart(2, '0');\n    const name = String(r[5] || '');\n    const mcqScore = Number(r[17] || 0);\n    const totalScore = Number(r[19] || 0);\n\n    const gKey = unitId + '||' + cls;\n    if (!grpMap[gKey]) {\n      grpMap[gKey] = {\n        unitId, unitTitle, cls, n: 0, sumMcq: 0, sumTotal: 0,\n        q: Array.from({ length: 5 }, () => ({ key: '', ok: 0, err: 0, A: 0, B: 0, C: 0, D: 0, other: 0 }))\n      };\n    }\n    const g = grpMap[gKey];\n    g.n++;\n    g.sumMcq += mcqScore;\n    g.sumTotal += totalScore;\n    for (let i = 0; i < 5; i++) {\n      const ch = String(r[6 + i] || '-').toUpperCase();\n      const chk = String(r[11 + i] || '');\n      const qi = g.q[i];\n      if (ch === 'A' || ch === 'B' || ch === 'C' || ch === 'D') qi[ch]++;\n      else qi.other++;\n\n      if (chk.indexOf('✔') === 0) {\n        qi.ok++;\n        if (!qi.key && ch.length === 1) qi.key = ch;\n      } else {\n        qi.err++;\n        const m = chk.match(/\\(([A-D])\\)/);\n        if (m && !qi.key) qi.key = m[1];\n      }\n    }\n\n    const sKey = cls + '||' + seat;\n    if (!stuMap[sKey]) {\n      stuMap[sKey] = { cls, seat, name, count: 0, sumMcq: 0, sumTotal: 0, perfect: 0, maxT: -1, minT: 999, weak: [] };\n    }\n    const s = stuMap[sKey];\n    if (name && !s.name) s.name = name;\n    s.count++;\n    s.sumMcq += mcqScore;\n    s.sumTotal += totalScore;\n    if (mcqScore >= 60) s.perfect++;\n    if (totalScore > s.maxT) s.maxT = totalScore;\n    if (totalScore < s.minT) s.minT = totalScore;\n    if (mcqScore < 36) s.weak.push('#' + String(unitId).padStart(2, '0') + unitTitle.slice(0, 6) + '(' + mcqScore + ')');\n  });\n\n  // Write Item Analysis rows\n  const itemRows = [];\n  Object.keys(grpMap).sort().forEach(k => {\n    const g = grpMap[k];\n    const avgMcq = Math.round((g.sumMcq / g.n) * 10) / 10;\n    const avgTot = Math.round((g.sumTotal / g.n) * 10) / 10;\n    for (let i = 0; i < 5; i++) {\n      const qi = g.q[i];\n      const rate = Math.round((qi.ok / g.n) * 1000) / 10;\n      const warn = rate < 60 ? '🚨 高錯題（建議導學檢討）' : (rate < 80 ? '⚠️ 留意誘答' : '✅ 穩定');\n      itemRows.push([\n        g.unitId, g.unitTitle, g.cls, g.n, avgMcq, avgTot,\n        'Q' + (i + 1), qi.key || '-', qi.ok, qi.err, rate,\n        qi.A, qi.B, qi.C, qi.D, qi.other, warn\n      ]);\n    }\n  });\n  if (itemRows.length) {\n    shItm.getRange(2, 1, itemRows.length, ITEM_HEADERS.length).setValues(itemRows);\n  }\n\n  // Write Student Longitudinal rows\n  const stuRows = [];\n  Object.keys(stuMap).sort().forEach(k => {\n    const s = stuMap[k];\n    stuRows.push([\n      s.cls, s.seat, s.name, s.count,\n      Math.round((s.sumMcq / s.count) * 10) / 10,\n      Math.round((s.sumTotal / s.count) * 10) / 10,\n      s.perfect,\n      s.maxT,\n      s.minT,\n      s.weak.length ? s.weak.join('、') : '表現優良'\n    ]);\n  });\n  if (stuRows.length) {\n    shStu.getRange(2, 1, stuRows.length, STUDENT_HEADERS.length).setValues(stuRows);\n  }\n}\n\nfunction buildStatsResponse(unitFilter, classFilter) {\n  const shRec = getOrCreateSheet(SHEET_RECORDS, RECORD_HEADERS, '#0F172A');\n  const lastRow = shRec.getLastRow();\n  if (lastRow <= 1) {\n    return {\n      ok: true,\n      records: [],\n      units_seen: [],\n      classes_seen: [],\n      summary: { count: 0, avg_mcq: 0, avg_total: 0, pass_rate: 0, perfect_count: 0 },\n      item_stats: [],\n      student_summary: []\n    };\n  }\n\n  const allRows = shRec.getRange(2, 1, lastRow - 1, RECORD_HEADERS.length).getValues();\n  const unitsSet = {};\n  const classesSet = {};\n  const records = [];\n\n  allRows.forEach(r => {\n    const uid = Number(r[1]);\n    const utitle = String(r[2]);\n    const cls = String(r[3]);\n    unitsSet[uid] = utitle;\n    classesSet[cls] = true;\n\n    if (unitFilter && String(uid) !== String(unitFilter)) return;\n    if (classFilter && classFilter !== 'ALL' && cls !== classFilter) return;\n\n    records.push({\n      timestamp: String(r[0]),\n      unit_id: uid,\n      unit_title: utitle,\n      class_name: cls,\n      seat_no: String(r[4]).padStart(2, '0'),\n      student_name: String(r[5] || ''),\n      choices: [String(r[6]), String(r[7]), String(r[8]), String(r[9]), String(r[10])],\n      checks:  [String(r[11]), String(r[12]), String(r[13]), String(r[14]), String(r[15])],\n      correct_count: Number(r[16] || 0),\n      mcq_score: Number(r[17] || 0),\n      part2_score: r[18] === '' ? null : Number(r[18]),\n      total_score: Number(r[19] || 0),\n      wrongs: String(r[20] || '')\n    });\n  });\n\n  records.sort((a, b) => (a.class_name.localeCompare(b.class_name) || a.seat_no.localeCompare(b.seat_no)));\n\n  const n = records.length;\n  let sumMcq = 0, sumTot = 0, passCnt = 0, perfectCnt = 0;\n  const itemStats = Array.from({ length: 5 }, (_, idx) => ({\n    q: idx + 1, ok: 0, err: 0, A: 0, B: 0, C: 0, D: 0, other: 0, rate: 0\n  }));\n\n  records.forEach(rec => {\n    sumMcq += rec.mcq_score;\n    sumTot += rec.total_score;\n    if (rec.mcq_score >= 36) passCnt++;\n    if (rec.mcq_score >= 60) perfectCnt++;\n    for (let i = 0; i < 5; i++) {\n      const ch = rec.choices[i];\n      if (ch === 'A' || ch === 'B' || ch === 'C' || ch === 'D') itemStats[i][ch]++;\n      else itemStats[i].other++;\n      if (rec.checks[i].indexOf('✔') === 0) itemStats[i].ok++;\n      else itemStats[i].err++;\n    }\n  });\n  itemStats.forEach(it => { it.rate = n ? Math.round((it.ok / n) * 1000) / 10 : 0; });\n\n  // Also return longitudinal student summary from sheet\n  const shStu = getOrCreateSheet(SHEET_STUDENT, STUDENT_HEADERS, '#1E3A8A');\n  const stuSummary = [];\n  if (shStu.getLastRow() > 1) {\n    const sRows = shStu.getRange(2, 1, shStu.getLastRow() - 1, STUDENT_HEADERS.length).getValues();\n    sRows.forEach(sr => {\n      if (classFilter && classFilter !== 'ALL' && String(sr[0]) !== classFilter) return;\n      stuSummary.push({\n        class_name: String(sr[0]),\n        seat_no: String(sr[1]).padStart(2, '0'),\n        student_name: String(sr[2] || ''),\n        unit_count: Number(sr[3] || 0),\n        avg_mcq: Number(sr[4] || 0),\n        avg_total: Number(sr[5] || 0),\n        perfect: Number(sr[6] || 0),\n        weak_units: String(sr[9] || '')\n      });\n    });\n  }\n\n  return {\n    ok: true,\n    records,\n    units_seen: Object.keys(unitsSet).map(k => ({ id: Number(k), title: unitsSet[k] })).sort((a, b) => a.id - b.id),\n    classes_seen: Object.keys(classesSet).sort(),\n    summary: {\n      count: n,\n      avg_mcq: n ? Math.round((sumMcq / n) * 10) / 10 : 0,\n      avg_total: n ? Math.round((sumTot / n) * 10) / 10 : 0,\n      pass_rate: n ? Math.round((passCnt / n) * 1000) / 10 : 0,\n      perfect_count: perfectCnt\n    },\n    item_stats: itemStats,\n    student_summary: stuSummary\n  };\n}\n\nfunction doGet(e) {\n  try {\n    const p = (e && e.parameter) ? e.parameter : {};\n    const action = p.action || 'stats';\n    if (action === 'ping') {\n      return jsonOut({ ok: true, service: 'OMR-Quiz-Stats', version: '1.0' });\n    }\n    return jsonOut(buildStatsResponse(p.unit_id || '', p.class_name || 'ALL'));\n  } catch (err) {\n    return jsonOut({ ok: false, error: String(err) });\n  }\n}\n\nfunction doPost(e) {\n  const lock = LockService.getScriptLock();\n  try {\n    lock.waitLock(15000);\n    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';\n    const data = JSON.parse(raw);\n    const tz = Session.getScriptTimeZone() || 'Asia/Taipei';\n    const ts = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm:ss');\n    const action = data.action || 'submit_omr';\n\n    if (action === 'admin_init') {\n      setupOmrSheets();\n      return jsonOut({ ok: true, message: '三張 OMR 統計工作表已初始化完成！' });\n    }\n\n    if (action === 'clear_omr') {\n      clearAllOmrRecords();\n      return jsonOut({ ok: true, message: '已清空所有 OMR 讀卡紀錄。' });\n    }\n\n    const shRec = getOrCreateSheet(SHEET_RECORDS, RECORD_HEADERS, '#0F172A');\n\n    if (action === 'delete_omr') {\n      const lastRow = shRec.getLastRow();\n      if (lastRow > 1) {\n        const vals = shRec.getRange(2, 1, lastRow - 1, 5).getValues();\n        for (let i = vals.length - 1; i >= 0; i--) {\n          if (\n            String(vals[i][1]) === String(data.unit_id) &&\n            String(vals[i][3]) === String(data.class_name) &&\n            String(vals[i][4]).padStart(2, '0') === String(data.seat_no).padStart(2, '0')\n          ) {\n            shRec.deleteRow(i + 2);\n          }\n        }\n        rebuildSummarySheets();\n      }\n      return jsonOut(buildStatsResponse(data.unit_id || '', data.class_name || 'ALL'));\n    }\n\n    if (action === 'batch_submit_omr' && Array.isArray(data.records)) {\n      let inserted = 0, updated = 0;\n      data.records.forEach(rec => {\n        const rowArr = normalizeRowObj(rec, ts);\n        const st = upsertRecord(shRec, rowArr);\n        if (st === 'inserted') inserted++; else updated++;\n      });\n      rebuildSummarySheets();\n      const resp = buildStatsResponse(data.unit_id || '', data.class_name || 'ALL');\n      resp.inserted = inserted;\n      resp.updated = updated;\n      return jsonOut(resp);\n    }\n\n    // Default: submit_omr (single card)\n    const rowArr = normalizeRowObj(data, ts);\n    const status = upsertRecord(shRec, rowArr);\n    rebuildSummarySheets();\n    const resp = buildStatsResponse(data.unit_id || '', data.class_name || 'ALL');\n    resp.status = status;\n    return jsonOut(resp);\n  } catch (err) {\n    return jsonOut({ ok: false, error: String(err) });\n  } finally {\n    try { lock.releaseLock(); } catch (_) {}\n  }\n}\n";
+
+    const STORAGE_RECORDS_KEY = 'bio_omr_records_v1';
+    const STORAGE_GAS_KEY = 'bio_omr_gas_url_v1';
+
+    let records = [];
+    let gasUrl = '';
+    let currentChoices = ['-', '-', '-', '-', '-'];
+    let currentPart2 = '';
+    let batchQueue = [];
+
+    // Vision state
+    let camStream = null;
+    let sourceImgCanvas = document.createElement('canvas');
+    let hasSourceImage = false;
+    let corners = null; // [{x,y}, ...] TL, TR, BL, BR in sourceCanvas display coordinates
+    let draggingCorner = -1;
+
+    const RECT_W = 978;
+    const RECT_H = 228;
+
+    function showToast(msg, isErr = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.background = isErr ? '#9f1239' : '#065f46';
+      el.style.borderColor = isErr ? '#fb7185' : '#34d399';
+      el.style.display = 'block';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = 'none'; }, 3200);
+    }
+
+    function getUnitById(id) {
+      return OMR_SPEC.units.find(u => u.id === Number(id)) || OMR_SPEC.units[0];
+    }
+
+    // =========================================================================
+    // 1. PURE-JS OMR COMPUTER VISION ENGINE
+    //    Adaptive threshold + 4-corner solid black fiducial finder +
+    //    8-point DLT Homography Warp + Inner-bubble local-contrast decoder
+    // =========================================================================
+
+    function solveLinearSystem8(A, b) {
+      const n = 8;
+      const M = A.map((row, i) => [...row, b[i]]);
+      for (let col = 0; col < n; col++) {
+        let pivot = col;
+        for (let r = col + 1; r < n; r++) {
+          if (Math.abs(M[r][col]) > Math.abs(M[pivot][col])) pivot = r;
+        }
+        if (Math.abs(M[pivot][col]) < 1e-10) return null;
+        [M[col], M[pivot]] = [M[pivot], M[col]];
+        const div = M[col][col];
+        for (let c = col; c <= n; c++) M[col][c] /= div;
+        for (let r = 0; r < n; r++) {
+          if (r === col) continue;
+          const factor = M[r][col];
+          for (let c = col; c <= n; c++) M[r][c] -= factor * M[col][c];
+        }
+      }
+      return M.map(row => row[n]);
+    }
+
+    // Homography mapping canonical rectified (x', y') -> source image (x, y)
+    function computeHomography(dstPts, srcPts) {
+      const A = [];
+      const b = [];
+      for (let i = 0; i < 4; i++) {
+        const xd = dstPts[i].x, yd = dstPts[i].y;
+        const xs = srcPts[i].x, ys = srcPts[i].y;
+        A.push([xd, yd, 1, 0, 0, 0, -xd * xs, -yd * xs]);
+        b.push(xs);
+        A.push([0, 0, 0, xd, yd, 1, -xd * ys, -yd * ys]);
+        b.push(ys);
+      }
+      const h = solveLinearSystem8(A, b);
+      if (!h) return null;
+      return [h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], 1];
+    }
+
+    function buildGrayAndIntegral(imgData) {
+      const w = imgData.width, h = imgData.height, d = imgData.data;
+      const gray = new Uint8Array(w * h);
+      const integ = new Float64Array((w + 1) * (h + 1));
+      for (let y = 0; y < h; y++) {
+        let rowSum = 0;
+        const yOff = y * w;
+        const iRow = (y + 1) * (w + 1);
+        const iPrev = y * (w + 1);
+        for (let x = 0; x < w; x++) {
+          const p = (yOff + x) * 4;
+          const g = (d[p] * 77 + d[p + 1] * 150 + d[p + 2] * 29) >> 8;
+          gray[yOff + x] = g;
+          rowSum += g;
+          integ[iRow + x + 1] = integ[iPrev + x + 1] + rowSum;
+        }
+      }
+      return { gray, integ, w, h };
+    }
+
+    function boxMean(integ, w, h, x0, y0, x1, y1) {
+      x0 = Math.max(0, Math.min(w - 1, x0 | 0));
+      y0 = Math.max(0, Math.min(h - 1, y0 | 0));
+      x1 = Math.max(x0 + 1, Math.min(w, x1 | 0));
+      y1 = Math.max(y0 + 1, Math.min(h, y1 | 0));
+      const stride = w + 1;
+      const sum = integ[y1 * stride + x1] - integ[y0 * stride + x1] - integ[y1 * stride + x0] + integ[y0 * stride + x0];
+      return sum / ((x1 - x0) * (y1 - y0));
+    }
+
+    function detectFourFiducials(canvas) {
+      const MAX_W = 840;
+      const scale = canvas.width > MAX_W ? (MAX_W / canvas.width) : 1;
+      const dw = Math.round(canvas.width * scale);
+      const dh = Math.round(canvas.height * scale);
+
+      const tmp = document.createElement('canvas');
+      tmp.width = dw; tmp.height = dh;
+      const tctx = tmp.getContext('2d');
+      tctx.drawImage(canvas, 0, 0, dw, dh);
+      const imgData = tctx.getImageData(0, 0, dw, dh);
+      const { gray, integ } = buildGrayAndIntegral(imgData);
+
+      const rad = Math.max(18, Math.round(dw * 0.04));
+      const mask = new Uint8Array(dw * dh);
+      for (let y = 0; y < dh; y++) {
+        for (let x = 0; x < dw; x++) {
+          const g = gray[y * dw + x];
+          const lm = boxMean(integ, dw, dh, x - rad, y - rad, x + rad, y + rad);
+          if (g < lm - 24 && g < 150) mask[y * dw + x] = 1;
+        }
+      }
+
+      // BFS connected components for solid square markers
+      const visited = new Uint8Array(dw * dh);
+      const qx = new Int32Array(dw * dh);
+      const qy = new Int32Array(dw * dh);
+      const minArea = Math.max(36, dw * dh * 0.00022);
+      const maxArea = dw * dh * 0.032;
+      const cands = [];
+
+      for (let y = 2; y < dh - 2; y++) {
+        for (let x = 2; x < dw - 2; x++) {
+          const idx = y * dw + x;
+          if (!mask[idx] || visited[idx]) continue;
+          let head = 0, tail = 0;
+          qx[tail] = x; qy[tail] = y; tail++;
+          visited[idx] = 1;
+          let minX = x, maxX = x, minY = y, maxY = y, sumX = 0, sumY = 0, area = 0;
+
+          while (head < tail) {
+            const cx = qx[head], cy = qy[head]; head++;
+            area++; sumX += cx; sumY += cy;
+            if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
+            if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
+
+            const nbs = [[cx + 1, cy], [cx - 1, cy], [cx, cy + 1], [cx, cy - 1]];
+            for (let k = 0; k < 4; k++) {
+              const nx = nbs[k][0], ny = nbs[k][1];
+              if (nx >= 0 && nx < dw && ny >= 0 && ny < dh) {
+                const ni = ny * dw + nx;
+                if (mask[ni] && !visited[ni]) {
+                  visited[ni] = 1;
+                  qx[tail] = nx; qy[tail] = ny; tail++;
+                }
+              }
+            }
+          }
+
+          if (area < minArea || area > maxArea) continue;
+          const bw = maxX - minX + 1, bh = maxY - minY + 1;
+          const aspect = bw / bh;
+          if (aspect < 0.58 || aspect > 1.72) continue;
+          const fill = area / (bw * bh);
+          if (fill < 0.62) continue;
+
+          // Check bright quiet zone around the square
+          const pad = Math.max(4, Math.round(Math.max(bw, bh) * 0.45));
+          const outerMean = boxMean(integ, dw, dh, minX - pad, minY - pad, maxX + pad, maxY + pad);
+          const innerMean = boxMean(integ, dw, dh, minX + 1, minY + 1, maxX, maxY);
+          if (outerMean - innerMean < 35) continue;
+
+          cands.push({
+            x: (sumX / area) / scale,
+            y: (sumY / area) / scale,
+            size: Math.sqrt(area) / scale,
+            fill,
+            contrast: outerMean - innerMean
+          });
+        }
+      }
+
+      if (cands.length < 4) return null;
+
+      // Sort by size & keep top 24 strongest solid square candidates
+      cands.sort((a, b) => (b.fill * b.contrast * Math.sqrt(b.size)) - (a.fill * a.contrast * Math.sqrt(a.size)));
+      const top = cands.slice(0, 22);
+
+      // Find best rectangle of 4 similar-sized squares with aspect ratio near 1956/456 = 4.289
+      const TARGET_AR = 1956 / 456;
+      let bestQuad = null;
+      let bestScore = -1e9;
+
+      for (let i = 0; i < top.length; i++) {
+        for (let j = i + 1; j < top.length; j++) {
+          for (let k = j + 1; k < top.length; k++) {
+            for (let m = k + 1; m < top.length; m++) {
+              const pts = [top[i], top[j], top[k], top[m]];
+              // Check marker size consistency (all 4 squares should be similar size)
+              const sizes = pts.map(p => p.size);
+              const maxS = Math.max(...sizes), minS = Math.min(...sizes);
+              if (maxS / minS > 1.9) continue;
+
+              // Order as TL, TR, BL, BR
+              const byY = [...pts].sort((a, b) => a.y - b.y);
+              const topTwo = byY.slice(0, 2).sort((a, b) => a.x - b.x);
+              const botTwo = byY.slice(2, 4).sort((a, b) => a.x - b.x);
+              const [TL, TR] = topTwo;
+              const [BL, BR] = botTwo;
+
+              const wTop = Math.hypot(TR.x - TL.x, TR.y - TL.y);
+              const wBot = Math.hypot(BR.x - BL.x, BR.y - BL.y);
+              const hLeft = Math.hypot(BL.x - TL.x, BL.y - TL.y);
+              const hRight = Math.hypot(BR.x - TR.x, BR.y - TR.y);
+              if (wTop < canvas.width * 0.25 || hLeft < 24) continue;
+
+              const wRatio = Math.max(wTop, wBot) / Math.max(1, Math.min(wTop, wBot));
+              const hRatio = Math.max(hLeft, hRight) / Math.max(1, Math.min(hLeft, hRight));
+              if (wRatio > 1.28 || hRatio > 1.32) continue;
+
+              const avgW = (wTop + wBot) / 2;
+              const avgH = (hLeft + hRight) / 2;
+              const ar = avgW / avgH;
+              if (ar < 2.5 || ar > 6.8) continue;
+
+              // Check diagonals roughly equal (reject twisted shapes)
+              const d1 = Math.hypot(BR.x - TL.x, BR.y - TL.y);
+              const d2 = Math.hypot(BL.x - TR.x, BL.y - TR.y);
+              const dRatio = Math.max(d1, d2) / Math.max(1, Math.min(d1, d2));
+              if (dRatio > 1.25) continue;
+
+              // Marker size vs card height should be around 68 / 456 = 0.149
+              const avgS = (sizes[0] + sizes[1] + sizes[2] + sizes[3]) / 4;
+              const sizeRatio = avgS / avgH;
+              if (sizeRatio < 0.06 || sizeRatio > 0.28) continue;
+
+              const arErr = Math.abs(ar - TARGET_AR) / TARGET_AR;
+              const sizeErr = Math.abs(sizeRatio - 0.149) / 0.149;
+              const score = (avgW / canvas.width) * 4.0 - arErr * 6.0 - sizeErr * 2.5 - (wRatio - 1) * 3.0 - (hRatio - 1) * 3.0;
+              if (score > bestScore) {
+                bestScore = score;
+                bestQuad = [
+                  { x: TL.x, y: TL.y },
+                  { x: TR.x, y: TR.y },
+                  { x: BL.x, y: BL.y },
+                  { x: BR.x, y: BR.y }
+                ];
+              }
+            }
+          }
+        }
+      }
+      return bestQuad;
+    }
+
+    function warpAndDecode(srcCanvas, quad) {
+      const dstPts = [
+        { x: 0, y: 0 },
+        { x: RECT_W - 1, y: 0 },
+        { x: 0, y: RECT_H - 1 },
+        { x: RECT_W - 1, y: RECT_H - 1 }
+      ];
+      const H = computeHomography(dstPts, quad);
+      if (!H) return null;
+
+      const sctx = srcCanvas.getContext('2d');
+      const sData = sctx.getImageData(0, 0, srcCanvas.width, srcCanvas.height);
+      const sw = sData.width, sh = sData.height, sd = sData.data;
+
+      const rCanvas = document.createElement('canvas');
+      rCanvas.width = RECT_W; rCanvas.height = RECT_H;
+      const rctx = rCanvas.getContext('2d');
+      const rImg = rctx.createImageData(RECT_W, RECT_H);
+      const rd = rImg.data;
+      const rGray = new Uint8Array(RECT_W * RECT_H);
+
+      for (let y = 0; y < RECT_H; y++) {
+        for (let x = 0; x < RECT_W; x++) {
+          const denom = H[6] * x + H[7] * y + H[8];
+          const sx = (H[0] * x + H[1] * y + H[2]) / denom;
+          const sy = (H[3] * x + H[4] * y + H[5]) / denom;
+          const di = (y * RECT_W + x) * 4;
+          if (sx >= 0 && sx < sw - 1 && sy >= 0 && sy < sh - 1) {
+            const x0 = sx | 0, y0 = sy | 0;
+            const fx = sx - x0, fy = sy - y0;
+            const i00 = (y0 * sw + x0) * 4;
+            const i10 = i00 + 4;
+            const i01 = i00 + sw * 4;
+            const i11 = i01 + 4;
+            const w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
+            const r = sd[i00] * w00 + sd[i10] * w10 + sd[i01] * w01 + sd[i11] * w11;
+            const g = sd[i00 + 1] * w00 + sd[i10 + 1] * w10 + sd[i01 + 1] * w01 + sd[i11 + 1] * w11;
+            const b = sd[i00 + 2] * w00 + sd[i10 + 2] * w10 + sd[i01 + 2] * w01 + sd[i11 + 2] * w11;
+            rd[di] = r; rd[di + 1] = g; rd[di + 2] = b; rd[di + 3] = 255;
+            rGray[y * RECT_W + x] = (r * 0.299 + g * 0.587 + b * 0.114) | 0;
+          } else {
+            rd[di] = 255; rd[di + 1] = 255; rd[di + 2] = 255; rd[di + 3] = 255;
+            rGray[y * RECT_W + x] = 255;
+          }
+        }
+      }
+      rctx.putImageData(rImg, 0, 0);
+
+      // Measure darkness of a bubble at normalized (u, v)
+      const rx = OMR_SPEC.bubble_r_norm[0] * RECT_W;
+      const ry = OMR_SPEC.bubble_r_norm[1] * RECT_H;
+      function sampleBubbleDarkness(uv) {
+        const cx = uv[0] * RECT_W;
+        const cy = uv[1] * RECT_H;
+        const irx = rx * 0.68, iry = ry * 0.68;
+        let sumIn = 0, cntIn = 0;
+        const ringVals = [];
+        const padX = Math.ceil(rx * 1.45), padY = Math.ceil(ry * 1.45);
+        for (let dy = -padY; dy <= padY; dy++) {
+          const py = Math.round(cy + dy);
+          if (py < 0 || py >= RECT_H) continue;
+          for (let dx = -padX; dx <= padX; dx++) {
+            const px = Math.round(cx + dx);
+            if (px < 0 || px >= RECT_W) continue;
+            const normIn = (dx * dx) / (irx * irx) + (dy * dy) / (iry * iry);
+            const normOut = (dx * dx) / (rx * rx) + (dy * dy) / (ry * ry);
+            const val = rGray[py * RECT_W + px];
+            if (normIn <= 1.0) {
+              sumIn += val; cntIn++;
+            } else if (normOut >= 1.25 && normOut <= 2.1) {
+              ringVals.push(val);
+            }
+          }
+        }
+        ringVals.sort((a, b) => a - b);
+        const refWhite = ringVals.length ? ringVals[Math.floor(ringVals.length * 0.85)] : 240;
+        const meanIn = cntIn ? (sumIn / cntIn) : 255;
+        return Math.max(0, (refWhite - meanIn) / Math.max(refWhite, 90));
+      }
+
+      // 1. Decode 5-bit Unit ID Barcode
+      let detectedUnitId = 0;
+      const unitBitScores = [];
+      OMR_SPEC.unit_bits.forEach(b => {
+        const d = sampleBubbleDarkness(b.uv);
+        const on = d > 0.34;
+        if (on) detectedUnitId |= b.bit;
+        unitBitScores.push({ ...b, d, on });
+      });
+
+      // Helper to pick marked bubble in a row
+      function decodeRow(items, labels) {
+        const scores = items.map((it, idx) => ({ label: labels[idx], uv: it.uv, d: sampleBubbleDarkness(it.uv) }));
+        const sorted = [...scores].sort((a, b) => b.d - a.d);
+        const median = sorted[Math.floor(sorted.length / 2)].d;
+        const top = sorted[0], second = sorted[1] || { d: 0 };
+
+        const marked = scores.filter(s => s.d > 0.22 && (s.d - median) > 0.13);
+        let picked = '-';
+        if (marked.length === 1) {
+          picked = marked[0].label;
+        } else if (marked.length >= 2) {
+          if (top.d - second.d > 0.16) picked = top.label;
+          else picked = '複選';
+        }
+        return { picked, scores };
+      }
+
+      // 2. Decode Seat Number
+      const tensRes = decodeRow(OMR_SPEC.seat_tens, ['0', '1', '2', '3', '4']);
+      const onesRes = decodeRow(OMR_SPEC.seat_ones, ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
+      const tensDigit = (tensRes.picked >= '0' && tensRes.picked <= '4') ? tensRes.picked : '0';
+      const onesDigit = (onesRes.picked >= '0' && onesRes.picked <= '9') ? onesRes.picked : '0';
+      const seatNo = tensDigit + onesDigit;
+
+      // 3. Decode Q1..Q5
+      const mcqResults = OMR_SPEC.mcqs.map(qObj => decodeRow(qObj.options, ['A', 'B', 'C', 'D']));
+      const choices = mcqResults.map(r => r.picked);
+
+      return {
+        rectifiedCanvas: rCanvas,
+        detectedUnitId: (detectedUnitId >= 1 && detectedUnitId <= 20) ? detectedUnitId : null,
+        unitBitScores,
+        seatNo,
+        tensRes,
+        onesRes,
+        mcqResults,
+        choices
+      };
+    }
+
+    function drawOverlayOnRectified(res, unit) {
+      const target = document.getElementById('rectifiedCanvas');
+      const ctx = target.getContext('2d');
+      ctx.clearRect(0, 0, RECT_W, RECT_H);
+      ctx.drawImage(res.rectifiedCanvas, 0, 0);
+
+      const rx = OMR_SPEC.bubble_r_norm[0] * RECT_W + 2;
+      const ry = OMR_SPEC.bubble_r_norm[1] * RECT_H + 2;
+
+      function ring(uv, color, dashed = false) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 3;
+        if (dashed) ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.ellipse(uv[0] * RECT_W, uv[1] * RECT_H, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      res.unitBitScores.forEach(b => { if (b.on) ring(b.uv, '#38bdf8'); });
+      res.tensRes.scores.forEach(s => { if (s.label === res.tensRes.picked) ring(s.uv, '#38bdf8'); });
+      res.onesRes.scores.forEach(s => { if (s.label === res.onesRes.picked) ring(s.uv, '#38bdf8'); });
+
+      res.mcqResults.forEach((qr, qi) => {
+        const key = unit.answers[qi];
+        qr.scores.forEach(s => {
+          if (s.label === qr.picked) {
+            ring(s.uv, s.label === key ? '#22c55e' : '#f43f5e');
+          }
+          if (s.label === key && qr.picked !== key) {
+            ring(s.uv, '#4ade80', true);
+          }
+        });
+      });
+      document.getElementById('rectifiedWrap').style.display = 'block';
+    }
+
+    // =========================================================================
+    // 2. SOURCE VIEWPORT RENDERING + DRAGGABLE 4 CORNERS
+    // =========================================================================
+
+    function redrawSourceViewport() {
+      const sc = document.getElementById('sourceCanvas');
+      const ctx = sc.getContext('2d');
+      if (!hasSourceImage) {
+        ctx.fillStyle = '#0b1224';
+        ctx.fillRect(0, 0, sc.width, sc.height);
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 20px "Microsoft JhengHei", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('請開啟鏡頭掃描、上傳測驗卷照片，或點上方「🧪 模擬讀卡測試」', sc.width / 2, sc.height / 2);
+        return;
+      }
+      sc.width = sourceImgCanvas.width;
+      sc.height = sourceImgCanvas.height;
+      ctx.drawImage(sourceImgCanvas, 0, 0);
+
+      if (corners && corners.length === 4) {
+        ctx.save();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = Math.max(2, sc.width / 320);
+        ctx.beginPath();
+        ctx.moveTo(corners[0].x, corners[0].y);
+        ctx.lineTo(corners[1].x, corners[1].y);
+        ctx.lineTo(corners[3].x, corners[3].y);
+        ctx.lineTo(corners[2].x, corners[2].y);
+        ctx.closePath();
+        ctx.stroke();
+
+        const labels = ['TL', 'TR', 'BL', 'BR'];
+        const r = Math.max(10, sc.width / 65);
+        corners.forEach((c, idx) => {
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fff';
+          ctx.font = `bold ${Math.round(r * 0.9)}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText(labels[idx], c.x, c.y - r - 4);
+        });
+        ctx.restore();
+      }
+    }
+
+    function runVisionOnSource(autoDetect = true) {
+      if (!hasSourceImage) return null;
+      if (autoDetect || !corners) {
+        const found = detectFourFiducials(sourceImgCanvas);
+        if (found) {
+          corners = found;
+          document.getElementById('visionMsg').textContent = '✅ 已自動鎖定四角定位黑方塊並完成透視校正判讀！';
+          document.getElementById('visionMsg').style.color = '#4ade80';
+        } else {
+          // Default fallback box near top so teacher can drag corners easily
+          const w = sourceImgCanvas.width, h = sourceImgCanvas.height;
+          corners = [
+            { x: w * 0.06, y: h * 0.14 },
+            { x: w * 0.94, y: h * 0.14 },
+            { x: w * 0.06, y: h * 0.44 },
+            { x: w * 0.94, y: h * 0.44 }
+          ];
+          document.getElementById('visionMsg').textContent = '⚠️ 未自動偵測到全部 4 個黑方塊，請拖曳畫面上 4 個青色角點對準四黑方塊後點「🔄 重新判讀」！';
+          document.getElementById('visionMsg').style.color = '#facc15';
+        }
+      }
+      document.getElementById('btnRedecode').disabled = false;
+      redrawSourceViewport();
+
+      const res = warpAndDecode(sourceImgCanvas, corners);
+      if (!res) return null;
+
+      // Apply decoded unit (unless locked)
+      const lockUnit = document.getElementById('chkLockUnit').checked;
+      if (res.detectedUnitId && !lockUnit) {
+        document.getElementById('selUnit').value = String(res.detectedUnitId);
+      }
+      const unit = getUnitById(document.getElementById('selUnit').value);
+      document.getElementById('inpSeat').value = res.seatNo;
+      currentChoices = [...res.choices];
+      drawOverlayOnRectified(res, unit);
+      renderMcqVerificationUI();
+      return { res, unit };
+    }
+
+    // Draggable corners interaction
+    (function setupCornerDrag() {
+      const sc = document.getElementById('sourceCanvas');
+      function getCanvasPt(evt) {
+        const rect = sc.getBoundingClientRect();
+        const t = evt.touches ? evt.touches[0] : evt;
+        return {
+          x: (t.clientX - rect.left) * (sc.width / rect.width),
+          y: (t.clientY - rect.top) * (sc.height / rect.height)
+        };
+      }
+      function onDown(evt) {
+        if (!corners) return;
+        const p = getCanvasPt(evt);
+        const hitR = Math.max(24, sc.width / 26);
+        let best = -1, bestD = hitR;
+        corners.forEach((c, idx) => {
+          const d = Math.hypot(c.x - p.x, c.y - p.y);
+          if (d < bestD) { bestD = d; best = idx; }
+        });
+        if (best >= 0) { draggingCorner = best; evt.preventDefault(); }
+      }
+      function onMove(evt) {
+        if (draggingCorner < 0) return;
+        const p = getCanvasPt(evt);
+        corners[draggingCorner] = {
+          x: Math.max(0, Math.min(sc.width, p.x)),
+          y: Math.max(0, Math.min(sc.height, p.y))
+        };
+        redrawSourceViewport();
+        evt.preventDefault();
+      }
+      function onUp() {
+        if (draggingCorner >= 0) {
+          draggingCorner = -1;
+          runVisionOnSource(false);
+        }
+      }
+      sc.addEventListener('mousedown', onDown);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      sc.addEventListener('touchstart', onDown, { passive: false });
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onUp);
+    })();
+
+    // =========================================================================
+    // 3. SYNTHETIC TILTED/SHADOWED DEMO CARD GENERATOR (FOR INSTANT VERIFICATION)
+    // =========================================================================
+
+    function generateSimulatedCardPhoto(unit, seatNo, choices) {
+      // Draw a crisp canonical card onto offscreen canvas, then apply realistic tilt + shadow
+      const cw = 1050, ch = 300;
+      const off = document.createElement('canvas');
+      off.width = cw; off.height = ch;
+      const ctx = off.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cw, ch);
+
+      const scaleX = cw / OMR_SPEC.img_w;
+      const scaleY = ch / OMR_SPEC.img_h;
+      const fxL = OMR_SPEC.fiducials.TL[0] * scaleX;
+      const fxR = OMR_SPEC.fiducials.TR[0] * scaleX;
+      const fyT = OMR_SPEC.fiducials.TL[1] * scaleY;
+      const fyB = OMR_SPEC.fiducials.BL[1] * scaleY;
+      const spanW = fxR - fxL, spanH = fyB - fyT;
+
+      // 4 black fiducial squares
+      ctx.fillStyle = '#000000';
+      [[fxL, fyT], [fxR, fyT], [fxL, fyB], [fxR, fyB]].forEach(([x, y]) => {
+        ctx.fillRect(x - 17, y - 17, 34, 34);
+      });
+
+      // Inner subtle frame
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(72, 22, cw - 144, ch - 44);
+
+      const rx = OMR_SPEC.bubble_r_norm[0] * spanW;
+      const ry = OMR_SPEC.bubble_r_norm[1] * spanH;
+      function drawB(uv, filled, txt = '') {
+        const cx = fxL + uv[0] * spanW;
+        const cy = fyT + uv[1] * spanH;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        if (filled) {
+          ctx.fillStyle = '#1e293b';
+          ctx.fill();
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.strokeStyle = '#64748b';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          if (txt) {
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'bold 11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(txt, cx, cy);
+          }
+        }
+      }
+
+      // Unit 5-bit barcode
+      OMR_SPEC.unit_bits.forEach(b => drawB(b.uv, (unit.id & b.bit) !== 0));
+      // Seat
+      const tDig = Math.floor(seatNo / 10), oDig = seatNo % 10;
+      OMR_SPEC.seat_tens.forEach(s => drawB(s.uv, s.digit === tDig, String(s.digit)));
+      OMR_SPEC.seat_ones.forEach(s => drawB(s.uv, s.digit === oDig, String(s.digit)));
+      // MCQs
+      OMR_SPEC.mcqs.forEach((q, qi) => {
+        q.options.forEach(o => drawB(o.uv, choices[qi] === o.opt, o.opt));
+      });
+
+      // Place onto a wooden desk background with slight rotation (-3.5° to +3.5°) + uneven lighting
+      const outW = 1160, outH = 460;
+      sourceImgCanvas.width = outW;
+      sourceImgCanvas.height = outH;
+      const octx = sourceImgCanvas.getContext('2d');
+      octx.fillStyle = '#334155';
+      octx.fillRect(0, 0, outW, outH);
+
+      octx.save();
+      octx.translate(outW / 2, outH / 2);
+      const angle = (Math.random() * 6 - 3) * Math.PI / 180;
+      octx.rotate(angle);
+      octx.fillStyle = '#f8fafc';
+      octx.fillRect(-cw / 2 - 14, -ch / 2 - 42, cw + 28, ch + 84);
+      octx.drawImage(off, -cw / 2, -ch / 2);
+      octx.fillStyle = '#0f172a';
+      octx.font = 'bold 16px "Microsoft JhengHei", sans-serif';
+      octx.fillText(`模擬測驗卷照片｜單元 #${String(unit.id).padStart(2,'0')} ${unit.title}｜座號 ${String(seatNo).padStart(2,'0')}`, -cw / 2 + 16, -ch / 2 - 14);
+      octx.restore();
+
+      // Subtle classroom lighting gradient overlay
+      const grad = octx.createLinearGradient(0, 0, outW, outH);
+      grad.addColorStop(0, 'rgba(255,255,255,0.06)');
+      grad.addColorStop(1, 'rgba(15,23,42,0.18)');
+      octx.fillStyle = grad;
+      octx.fillRect(0, 0, outW, outH);
+
+      hasSourceImage = true;
+    }
+
+    // =========================================================================
+    // 4. VERIFICATION UI & RECORD MANAGEMENT
+    // =========================================================================
+
+    function renderMcqVerificationUI() {
+      const unit = getUnitById(document.getElementById('selUnit').value);
+      document.getElementById('p2AnsHint').textContent = `解答：${unit.part2_answer}`;
+
+      const box = document.getElementById('mcqResultRows');
+      let correctCnt = 0;
+      box.innerHTML = unit.answers.map((ansKey, qi) => {
+        const picked = currentChoices[qi] || '-';
+        const isOk = picked === ansKey;
+        if (isOk) correctCnt++;
+        const optsHtml = ['A', 'B', 'C', 'D'].map(opt => {
+          const isSel = picked === opt;
+          const cls = [
+            'opt-chip',
+            isSel ? 'selected' : '',
+            isSel ? (opt === ansKey ? 'correct' : 'wrong') : '',
+            (!isSel && opt === ansKey) ? 'answer-hint' : ''
+          ].filter(Boolean).join(' ');
+          return `<button type="button" class="${cls}" data-q="${qi}" data-opt="${opt}">${opt}</button>`;
+        }).join('');
+
+        return `
+          <div class="q-row ${picked === '-' ? '' : (isOk ? 'ok' : 'bad')}">
+            <div style="font-size:0.84rem; font-weight:800;">
+              第 ${qi + 1} 題
+              <span style="font-size:0.74rem; color:${isOk ? '#4ade80' : '#fb7185'}; margin-left:4px;">
+                ${picked === '-' ? '未作答' : (isOk ? '✔ 答對' : `✘ 應選 ${ansKey}`)}
+              </span>
+            </div>
+            <div class="opt-btns">${optsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      box.querySelectorAll('.opt-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = Number(btn.dataset.q);
+          const o = btn.dataset.opt;
+          currentChoices[q] = (currentChoices[q] === o) ? '-' : o;
+          renderMcqVerificationUI();
+        });
+      });
+
+      const mcqScore = correctCnt * 12;
+      const total = currentPart2 === '' ? mcqScore : (mcqScore + Number(currentPart2));
+      document.getElementById('dispMcqScore').textContent = `${mcqScore} / 60（對 ${correctCnt} 題）`;
+      document.getElementById('dispTotalScore').textContent = `${total} 分`;
+    }
+
+    function buildCurrentRecord() {
+      const unit = getUnitById(document.getElementById('selUnit').value);
+      const seat = String(document.getElementById('inpSeat').value || '00').replace(/\D/g, '').padStart(2, '0');
+      const cls = String(document.getElementById('inpClass').value || '701').trim() || '701';
+      const name = String(document.getElementById('inpName').value || '').trim();
+      let correctCnt = 0;
+      const checks = [];
+      const wrongs = [];
+      for (let i = 0; i < 5; i++) {
+        const ok = currentChoices[i] === unit.answers[i];
+        if (ok) correctCnt++;
+        else wrongs.push('Q' + (i + 1));
+        checks.push(ok ? '✔' : `✘(${unit.answers[i]})`);
+      }
+      const mcqScore = correctCnt * 12;
+      const p2 = currentPart2 === '' ? null : Number(currentPart2);
+      const total = p2 === null ? mcqScore : (mcqScore + p2);
+      return {
+        timestamp: new Date().toLocaleString('zh-TW', { hour12: false }),
+        unit_id: unit.id,
+        unit_title: unit.title,
+        class_name: cls,
+        seat_no: seat,
+        student_name: name,
+        choices: [...currentChoices],
+        answer_key: [...unit.answers],
+        checks,
+        correct_count: correctCnt,
+        mcq_score: mcqScore,
+        part2_score: p2,
+        total_score: total,
+        wrongs: wrongs.length ? wrongs.join(', ') : '全對'
+      };
+    }
+
+    function upsertLocalRecord(rec) {
+      const idx = records.findIndex(r =>
+        Number(r.unit_id) === Number(rec.unit_id) &&
+        r.class_name === rec.class_name &&
+        String(r.seat_no).padStart(2, '0') === String(rec.seat_no).padStart(2, '0')
+      );
+      if (idx >= 0) records[idx] = rec;
+      else records.push(rec);
+      localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(records));
+    }
+
+    async function pushToGas(payload) {
+      if (!gasUrl) return { ok: false, localOnly: true };
+      const resp = await fetch(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await resp.json();
+    }
+
+    async function fetchStatsFromGas() {
+      if (!gasUrl) return null;
+      const resp = await fetch(`${gasUrl}?action=stats`);
+      return await resp.json();
+    }
+
+    // =========================================================================
+    // 5. STATS DASHBOARD RENDERING
+    // =========================================================================
+
+    function renderStatsDashboard() {
+      const unitFilter = document.getElementById('statUnitFilter').value;
+      const clsFilter = document.getElementById('statClassFilter').value;
+
+      // Update class filter options dynamically
+      const clsSet = Array.from(new Set(records.map(r => r.class_name))).sort();
+      const clsSel = document.getElementById('statClassFilter');
+      const prevCls = clsSel.value;
+      clsSel.innerHTML = '<option value="ALL">全部班級</option>' +
+        clsSet.map(c => `<option value="${c}">${c} 班</option>`).join('');
+      if (clsSet.includes(prevCls)) clsSel.value = prevCls;
+
+      const filtered = records.filter(r => {
+        if (unitFilter !== 'ALL' && String(r.unit_id) !== String(unitFilter)) return false;
+        if (clsFilter !== 'ALL' && r.class_name !== clsFilter) return false;
+        return true;
+      }).sort((a, b) => a.class_name.localeCompare(b.class_name) || a.seat_no.localeCompare(b.seat_no));
+
+      const n = filtered.length;
+      let sumMcq = 0, sumTot = 0, pass = 0;
+      const qStats = Array.from({ length: 5 }, (_, i) => ({ q: i + 1, ok: 0, err: 0, A: 0, B: 0, C: 0, D: 0, other: 0 }));
+
+      filtered.forEach(r => {
+        sumMcq += Number(r.mcq_score || 0);
+        sumTot += Number(r.total_score || 0);
+        if (Number(r.mcq_score || 0) >= 36) pass++;
+        for (let i = 0; i < 5; i++) {
+          const c = r.choices[i] || '-';
+          if (['A', 'B', 'C', 'D'].includes(c)) qStats[i][c]++;
+          else qStats[i].other++;
+          if ((r.checks && r.checks[i] && r.checks[i].startsWith('✔')) || (r.answer_key && c === r.answer_key[i])) {
+            qStats[i].ok++;
+          } else {
+            qStats[i].err++;
+          }
+        }
+      });
+
+      document.getElementById('kpiCount').textContent = n;
+      document.getElementById('kpiAvgMcq').textContent = n ? (sumMcq / n).toFixed(1) : '0';
+      document.getElementById('kpiAvgTot').textContent = n ? (sumTot / n).toFixed(1) : '0';
+      document.getElementById('kpiPass').textContent = n ? `${Math.round(pass * 100 / n)}%` : '0%';
+
+      const unitObj = unitFilter !== 'ALL' ? getUnitById(unitFilter) : null;
+      document.getElementById('itemAnalysisBox').innerHTML = qStats.map((qs, idx) => {
+        const rate = n ? Math.round((qs.ok / n) * 100) : 0;
+        const color = rate < 60 ? '#f43f5e' : (rate < 80 ? '#facc15' : '#22c55e');
+        const keyHint = unitObj ? `（正解：${unitObj.answers[idx]}）` : '';
+        const expHint = unitObj ? `<div style="font-size:0.75rem; color:#94a3b8; margin-top:2px;">💡 ${unitObj.explains[idx]}</div>` : '';
+        return `
+          <div class="bar-row">
+            <div class="bar-head">
+              <strong>第 ${qs.q} 題 ${keyHint} ${rate < 60 && n > 0 ? '<span style="color:#fb7185;">🚨 高錯題</span>' : ''}</strong>
+              <span>正答率 <strong style="color:${color};">${rate}%</strong>（對 ${qs.ok} / 錯 ${qs.err}）｜A:${qs.A}  B:${qs.B}  C:${qs.C}  D:${qs.D}${qs.other ? `  其他:${qs.other}` : ''}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${rate}%; background:${color};"></div></div>
+            ${expHint}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('recordsTbody').innerHTML = filtered.length ? filtered.map((r, i) => `
+        <tr>
+          <td>#${String(r.unit_id).padStart(2, '0')} ${r.unit_title.slice(0, 8)}</td>
+          <td>${r.class_name}</td>
+          <td><strong>${r.seat_no}</strong></td>
+          <td>${r.student_name || '-'}</td>
+          ${[0,1,2,3,4].map(q => {
+            const ok = r.checks && r.checks[q] && r.checks[q].startsWith('✔');
+            return `<td class="${ok ? 'tag-ok' : 'tag-bad'}">${r.choices[q]}</td>`;
+          }).join('')}
+          <td><strong>${r.mcq_score}</strong></td>
+          <td>${r.part2_score === null || r.part2_score === undefined ? '-' : r.part2_score}</td>
+          <td><strong style="color:#facc15;">${r.total_score}</strong></td>
+          <td style="font-size:0.76rem; color:${r.wrongs === '全對' ? '#4ade80' : '#fb7185'};">${r.wrongs}</td>
+          <td><button class="btn outline sm" data-del="${r.unit_id}||${r.class_name}||${r.seat_no}" type="button">✕</button></td>
+        </tr>
+      `).join('') : '<tr><td colspan="14" style="text-align:center; color:var(--muted); padding:20px;">尚無讀卡紀錄，請先至「📷 讀卡掃描」頁籤掃描或點擊「🧪 模擬讀卡測試」！</td></tr>';
+
+      document.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const [uid, cls, seat] = btn.dataset.del.split('||');
+          records = records.filter(r => !(String(r.unit_id) === uid && r.class_name === cls && r.seat_no === seat));
+          localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(records));
+          renderStatsDashboard();
+          if (gasUrl) {
+            try { await pushToGas({ action: 'delete_omr', unit_id: Number(uid), class_name: cls, seat_no: seat }); } catch (_) {}
+          }
+          showToast('已刪除該筆成績紀錄');
+        });
+      });
+
+      // Longitudinal student summary across units
+      const stuMap = {};
+      records.filter(r => clsFilter === 'ALL' || r.class_name === clsFilter).forEach(r => {
+        const k = `${r.class_name}||${r.seat_no}`;
+        if (!stuMap[k]) stuMap[k] = { cls: r.class_name, seat: r.seat_no, name: r.student_name, cnt: 0, sumM: 0, sumT: 0, perf: 0, weak: [] };
+        const s = stuMap[k];
+        if (r.student_name && !s.name) s.name = r.student_name;
+        s.cnt++; s.sumM += Number(r.mcq_score || 0); s.sumT += Number(r.total_score || 0);
+        if (Number(r.mcq_score) >= 60) s.perf++;
+        if (Number(r.mcq_score) < 36) s.weak.push(`#${String(r.unit_id).padStart(2,'0')}(${r.mcq_score})`);
+      });
+      const stuList = Object.values(stuMap).sort((a, b) => a.cls.localeCompare(b.cls) || a.seat.localeCompare(b.seat));
+      document.getElementById('studentSummaryTbody').innerHTML = stuList.length ? stuList.map(s => `
+        <tr>
+          <td>${s.cls}</td><td><strong>${s.seat}</strong></td><td>${s.name || '-'}</td>
+          <td>${s.cnt}</td>
+          <td><strong>${(s.sumM / s.cnt).toFixed(1)}</strong></td>
+          <td style="color:#facc15; font-weight:800;">${(s.sumT / s.cnt).toFixed(1)}</td>
+          <td style="color:#4ade80;">${s.perf}</td>
+          <td style="color:${s.weak.length ? '#fb7185' : '#4ade80'};">${s.weak.length ? s.weak.join('、') : '表現優良'}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:16px;">尚無學生統計資料</td></tr>';
+    }
+
+    // =========================================================================
+    // 6. EVENT WIRING & INITIALIZATION
+    // =========================================================================
+
+    function updateCloudBadge() {
+      const dot = document.getElementById('cloudDot');
+      if (gasUrl) {
+        dot.className = 'status-dot ok';
+        dot.textContent = '🟢 已綁定 Google Sheet 雲端統計';
+      } else {
+        dot.className = 'status-dot';
+        dot.textContent = '⚪ 本機模式（未綁定 Google Sheet）';
+      }
+    }
+
+    function renderQuizDownloadGrid() {
+      const grid = document.getElementById('quizDownloadGrid');
+      grid.innerHTML = OMR_SPEC.units.map(u => {
+        const id2 = String(u.id).padStart(2, '0');
+        const subTag = u.subject === 'bio' ? '🧬 生物' : '⚛️ 理化';
+        const p2Tag = u.part2_type === 'order' ? '排序題' : '填圖題';
+        return `
+          <div class="quiz-item">
+            <div>
+              <div style="font-size:0.74rem; color:#7dd3fc; font-weight:800;">${subTag}｜單元碼 #${id2}｜${u.chapter}</div>
+              <div style="font-size:0.93rem; font-weight:800; color:#fff;">${u.title}</div>
+              <div style="font-size:0.74rem; color:var(--muted);">單選 5 題（${u.answers.join('')}）＋ ${p2Tag}（單面 A4 1 頁）</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <a class="btn primary sm" href="./quizzes/${id2}_${u.slug}_quiz.pdf" target="_blank">📝 測驗卷 PDF</a>
+              <a class="btn emerald sm" href="./quizzes/${id2}_${u.slug}_key.pdf" target="_blank">✅ 解答版 PDF</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function initApp() {
+      // Populate unit dropdowns
+      const selU = document.getElementById('selUnit');
+      const statU = document.getElementById('statUnitFilter');
+      statU.innerHTML = '<option value="ALL">全部 20 單元</option>';
+      OMR_SPEC.units.forEach(u => {
+        const id2 = String(u.id).padStart(2, '0');
+        const label = `#${id2} ${u.title}`;
+        selU.innerHTML += `<option value="${u.id}">${label}</option>`;
+        statU.innerHTML += `<option value="${u.id}">${label}</option>`;
+      });
+
+      // Check URL params (?unit=pop-est&api=...)
+      const qp = new URLSearchParams(window.location.search);
+      const qUnit = qp.get('unit');
+      if (qUnit) {
+        const found = OMR_SPEC.units.find(u => u.slug === qUnit || String(u.id) === qUnit);
+        if (found) {
+          selU.value = String(found.id);
+          statU.value = String(found.id);
+        }
+      }
+      const qApi = qp.get('api');
+      if (qApi && qApi.startsWith('https://script.google.com/')) {
+        gasUrl = qApi.trim();
+        localStorage.setItem(STORAGE_GAS_KEY, gasUrl);
+      } else {
+        gasUrl = (localStorage.getItem(STORAGE_GAS_KEY) || '').trim();
+      }
+      document.getElementById('gasUrlInput').value = gasUrl;
+      updateCloudBadge();
+
+      try { records = JSON.parse(localStorage.getItem(STORAGE_RECORDS_KEY) || '[]'); } catch (_) { records = []; }
+      document.getElementById('gasCodePre').textContent = GAS_SOURCE;
+
+      renderMcqVerificationUI();
+      renderQuizDownloadGrid();
+      renderStatsDashboard();
+      redrawSourceViewport();
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+          document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+          if (btn.dataset.tab === 'stats') renderStatsDashboard();
+        });
+      });
+      document.getElementById('jumpGasBtn').addEventListener('click', () => {
+        document.querySelector('[data-tab="gas"]').click();
+      });
+
+      selU.addEventListener('change', () => renderMcqVerificationUI());
+      statU.addEventListener('change', () => renderStatsDashboard());
+      document.getElementById('statClassFilter').addEventListener('change', () => renderStatsDashboard());
+
+      // Part 2 chips
+      document.querySelectorAll('.p2-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.p2-chip').forEach(b => b.classList.toggle('active', b === btn));
+          currentPart2 = btn.dataset.p2;
+          renderMcqVerificationUI();
+        });
+      });
+
+      // Camera controls
+      document.getElementById('btnStartCam').addEventListener('click', async () => {
+        try {
+          camStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+            audio: false
+          });
+          const vid = document.getElementById('camVideo');
+          vid.srcObject = camStream;
+          vid.style.display = 'block';
+          document.getElementById('sourceCanvas').style.display = 'none';
+          document.getElementById('camGuide').style.display = 'block';
+          document.getElementById('btnSnapCam').disabled = false;
+          document.getElementById('btnStopCam').disabled = false;
+          showToast('📷 鏡頭已啟動！請將四黑方塊置於綠框內後點「📸 拍照並辨識」');
+        } catch (err) {
+          showToast('無法開啟鏡頭（請確認瀏覽器相機權限，或改用「上傳照片」）', true);
+        }
+      });
+
+      function stopCam() {
+        if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+        document.getElementById('camVideo').style.display = 'none';
+        document.getElementById('camGuide').style.display = 'none';
+        document.getElementById('sourceCanvas').style.display = 'block';
+        document.getElementById('btnSnapCam').disabled = true;
+        document.getElementById('btnStopCam').disabled = true;
+      }
+      document.getElementById('btnStopCam').addEventListener('click', stopCam);
+
+      document.getElementById('btnSnapCam').addEventListener('click', () => {
+        const vid = document.getElementById('camVideo');
+        if (!vid.videoWidth) return;
+        sourceImgCanvas.width = vid.videoWidth;
+        sourceImgCanvas.height = vid.videoHeight;
+        sourceImgCanvas.getContext('2d').drawImage(vid, 0, 0);
+        hasSourceImage = true;
+        stopCam();
+        runVisionOnSource(true);
+      });
+
+      // File upload (single or batch!)
+      document.getElementById('fileInput').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        stopCam();
+
+        if (files.length === 1) {
+          const img = await loadImageFile(files[0]);
+          sourceImgCanvas.width = img.width;
+          sourceImgCanvas.height = img.height;
+          sourceImgCanvas.getContext('2d').drawImage(img, 0, 0);
+          hasSourceImage = true;
+          runVisionOnSource(true);
+        } else {
+          batchQueue = [];
+          const cls = document.getElementById('inpClass').value.trim() || '701';
+          const lockUnit = document.getElementById('chkLockUnit').checked;
+          const lockedUnit = getUnitById(document.getElementById('selUnit').value);
+
+          for (const f of files) {
+            const img = await loadImageFile(f);
+            const c = document.createElement('canvas');
+            c.width = img.width; c.height = img.height;
+            c.getContext('2d').drawImage(img, 0, 0);
+            const quad = detectFourFiducials(c);
+            if (quad) {
+              const res = warpAndDecode(c, quad);
+              const u = (!lockUnit && res && res.detectedUnitId) ? getUnitById(res.detectedUnitId) : lockedUnit;
+              let okCnt = 0;
+              const checks = [], wrongs = [];
+              for (let i = 0; i < 5; i++) {
+                const ok = res.choices[i] === u.answers[i];
+                if (ok) okCnt++; else wrongs.push('Q' + (i + 1));
+                checks.push(ok ? '✔' : `✘(${u.answers[i]})`);
+              }
+              batchQueue.push({
+                fileName: f.name, ok: true,
+                record: {
+                  timestamp: new Date().toLocaleString('zh-TW', { hour12: false }),
+                  unit_id: u.id, unit_title: u.title, class_name: cls,
+                  seat_no: res.seatNo, student_name: '',
+                  choices: res.choices, answer_key: u.answers, checks,
+                  correct_count: okCnt, mcq_score: okCnt * 12,
+                  part2_score: null, total_score: okCnt * 12,
+                  wrongs: wrongs.length ? wrongs.join(', ') : '全對'
+                }
+              });
+            } else {
+              batchQueue.push({ fileName: f.name, ok: false });
+            }
+          }
+          renderBatchQueue();
+          showToast(`已完成 ${files.length} 張批次判讀！`);
+        }
+        e.target.value = '';
+      });
+
+      document.getElementById('btnRedecode').addEventListener('click', () => runVisionOnSource(false));
+
+      // Simulated demo card
+      document.getElementById('btnSimDemo').addEventListener('click', () => {
+        stopCam();
+        const unit = getUnitById(document.getElementById('selUnit').value);
+        const seat = Math.floor(Math.random() * 35) + 1;
+        const opts = ['A', 'B', 'C', 'D'];
+        // Simulate realistic student (~75% accuracy)
+        const simChoices = unit.answers.map(ans => Math.random() < 0.72 ? ans : opts[Math.floor(Math.random() * 4)]);
+        generateSimulatedCardPhoto(unit, seat, simChoices);
+        const out = runVisionOnSource(true);
+        if (out) {
+          const matchAll = out.res.seatNo === String(seat).padStart(2, '0') &&
+            out.res.choices.every((c, i) => c === simChoices[i]) &&
+            out.res.detectedUnitId === unit.id;
+          showToast(matchAll
+            ? `🧪 模擬卡辨識 100% 準確！（單元 #${String(unit.id).padStart(2,'0')}｜座號 ${out.res.seatNo}｜作答 ${simChoices.join('')}）`
+            : `🧪 模擬卡已判讀（請核對右側結果）`
+          );
+        }
+      });
+
+      // Save single record
+      document.getElementById('btnSaveRecord').addEventListener('click', async () => {
+        const rec = buildCurrentRecord();
+        upsertLocalRecord(rec);
+        renderStatsDashboard();
+        if (gasUrl) {
+          try {
+            const r = await pushToGas({ action: 'submit_omr', ...rec });
+            if (r && r.ok) showToast(`☁️ 座號 ${rec.seat_no}（${rec.total_score} 分）已同步至 Google Sheet！`);
+            else showToast(`⚠️ 本機已存，但雲端回應異常：${r && r.error}`, true);
+          } catch (err) {
+            showToast('⚠️ 本機已存，但無法連線至 Google Sheet（請檢查部署權限是否設為「所有人」）', true);
+          }
+        } else {
+          showToast(`✅ 座號 ${rec.seat_no}（${rec.total_score} 分）已儲存至本機統計看板！`);
+        }
+        // Increment seat hint for smooth workflow
+        const nextSeat = Math.min(49, Number(rec.seat_no) + 1);
+        document.getElementById('inpSeat').value = String(nextSeat).padStart(2, '0');
+        document.getElementById('inpName').value = '';
+      });
+
+      // Batch upload
+      document.getElementById('btnUploadBatch').addEventListener('click', async () => {
+        const valid = batchQueue.filter(b => b.ok).map(b => b.record);
+        if (!valid.length) return;
+        valid.forEach(upsertLocalRecord);
+        renderStatsDashboard();
+        if (gasUrl) {
+          try {
+            const r = await pushToGas({ action: 'batch_submit_omr', records: valid });
+            if (r && r.ok) showToast(`☁️ 已批次同步 ${valid.length} 份成績至 Google Sheet！`);
+            else showToast('⚠️ 本機已存，雲端批次寫入失敗', true);
+          } catch (_) { showToast('⚠️ 本機已存，雲端連線失敗', true); }
+        } else {
+          showToast(`✅ 已批次儲存 ${valid.length} 份成績至本機看板！`);
+        }
+        batchQueue = [];
+        document.getElementById('batchCard').style.display = 'none';
+      });
+      document.getElementById('btnClearBatch').addEventListener('click', () => {
+        batchQueue = [];
+        document.getElementById('batchCard').style.display = 'none';
+      });
+
+      // Cloud sync & CSV export
+      document.getElementById('btnRefreshCloud').addEventListener('click', async () => {
+        if (!gasUrl) { showToast('請先至「☁️ Google Apps Script 串接」綁定網址', true); return; }
+        try {
+          const data = await fetchStatsFromGas();
+          if (data && data.ok && Array.isArray(data.records)) {
+            records = data.records;
+            localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(records));
+            renderStatsDashboard();
+            showToast(`☁️ 已從 Google Sheet 同步 ${records.length} 筆最新讀卡紀錄！`);
+          }
+        } catch (_) { showToast('無法讀取 Google Sheet（請確認 /exec 網址與部署權限）', true); }
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const header = ['掃描時間','單元碼','單元名稱','班級','座號','姓名','Q1','Q2','Q3','Q4','Q5','選擇得分(60)','排序填圖(40)','總分','錯題'];
+        const rows = records.map(r => [
+          r.timestamp, r.unit_id, r.unit_title, r.class_name, r.seat_no, r.student_name || '',
+          ...r.choices, r.mcq_score, r.part2_score ?? '', r.total_score, r.wrongs
+        ]);
+        const csv = '\uFEFF' + [header, ...rows].map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `OMR測驗成績統計_${new Date().toISOString().slice(0,10)}.csv`;
+        a.click();
+      });
+
+      document.getElementById('btnClearLocal').addEventListener('click', () => {
+        if (!confirm('確定要清空本機瀏覽器內的所有讀卡紀錄？（不影響 Google Sheet 內資料）')) return;
+        records = [];
+        localStorage.removeItem(STORAGE_RECORDS_KEY);
+        renderStatsDashboard();
+        showToast('已清空本機讀卡紀錄');
+      });
+
+      // GAS settings
+      document.getElementById('btnSaveGasUrl').addEventListener('click', async () => {
+        const val = document.getElementById('gasUrlInput').value.trim();
+        if (!val.startsWith('https://script.google.com/')) {
+          showToast('請貼上正確的 Google Apps Script /exec 網址', true); return;
+        }
+        gasUrl = val;
+        localStorage.setItem(STORAGE_GAS_KEY, gasUrl);
+        updateCloudBadge();
+        try {
+          const r = await fetch(`${gasUrl}?action=ping`).then(x => x.json());
+          if (r && r.ok) {
+            document.getElementById('gasTestMsg').textContent = '🟢 連線成功！已綁定至 Google Apps Script OMR 讀卡統計後台。';
+            showToast('🟢 Google Sheet 連線驗證成功！');
+          }
+        } catch (_) {
+          document.getElementById('gasTestMsg').textContent = '⚠️ 網址已儲存，但測試連線未回應，請確認已部署為「所有人可存取」。';
+        }
+      });
+
+      document.getElementById('btnInitGasSheets').addEventListener('click', async () => {
+        if (!gasUrl) { showToast('請先貼上並儲存 Apps Script 網址', true); return; }
+        try {
+          const r = await pushToGas({ action: 'admin_init' });
+          showToast(r && r.ok ? '✅ 三張 Google Sheet 統計工作表已初始化完成！' : '初始化失敗', !(r && r.ok));
+        } catch (_) { showToast('連線失敗，請檢查網址與部署設定', true); }
+      });
+
+      document.getElementById('btnClearGasUrl').addEventListener('click', () => {
+        gasUrl = '';
+        localStorage.removeItem(STORAGE_GAS_KEY);
+        document.getElementById('gasUrlInput').value = '';
+        updateCloudBadge();
+        showToast('已解除雲端綁定，切換為本機模式');
+      });
+
+      document.getElementById('btnCopyGas').addEventListener('click', () => {
+        navigator.clipboard.writeText(GAS_SOURCE).then(() => showToast('📋 已複製完整 Code.gs 程式碼！'));
+      });
+    }
+
+    function loadImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    function renderBatchQueue() {
+      const card = document.getElementById('batchCard');
+      card.style.display = 'block';
+      document.getElementById('batchCount').textContent = batchQueue.length;
+      document.getElementById('batchList').innerHTML = batchQueue.map(b => b.ok ? `
+        <div class="batch-item">
+          <span><strong>#${String(b.record.unit_id).padStart(2,'0')}</strong> 座號 <strong>${b.record.seat_no}</strong>｜作答：<code>${b.record.choices.join(' ')}</code></span>
+          <span style="color:#4ade80; font-weight:800;">${b.record.mcq_score} / 60（${b.record.wrongs}）</span>
+        </div>
+      ` : `
+        <div class="batch-item" style="border-color:rgba(251,113,133,0.5);">
+          <span>⚠️ ${b.fileName}</span>
+          <span style="color:#fb7185;">未偵測到四黑點（請改單張上傳手動微調）</span>
+        </div>
+      `).join('');
+    }
+
+    // Expose vision API on window for automated QA testing
+    window.__OMR_TEST_API__ = { OMR_SPEC, detectFourFiducials, warpAndDecode, generateSimulatedCardPhoto, runVisionOnSource };
+
+    initApp();
+  </script>
+</body>
+</html>
