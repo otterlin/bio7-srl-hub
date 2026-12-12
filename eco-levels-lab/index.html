@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>族群、群集、生態系與生物圈｜學生互動實驗室 × 排序遊戲 × 填圖錯題診斷</title>
+  <style>
+    :root {
+      --bg:#0b1120; --card:rgba(18,26,42,0.95); --text:#f8fafc; --muted:#94a3b8;
+      --blue:#38bdf8; --green:#4ade80; --pink:#f472b6; --teal:#2dd4bf; --amber:#facc15; --red:#ff3b5c;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif; background:radial-gradient(circle at 50% 0%,#172554 0%,#0b1120 68%); color:var(--text); min-height:100vh; padding-bottom:40px; }
+    header { background:rgba(10,15,28,0.96); border-bottom:1px solid rgba(255,255,255,0.12); padding:12px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    header h1 { font-size:1.15rem; color:#fff; }
+    header p { font-size:0.76rem; color:var(--muted); }
+    .bar { background:rgba(15,23,42,0.94); border-bottom:1px solid rgba(255,255,255,0.1); padding:9px 18px; display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; }
+    .mode-switch { display:inline-flex; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:4px; gap:4px; flex-wrap:wrap; }
+    .mode-btn { border:none; background:transparent; color:var(--muted); padding:7px 15px; border-radius:999px; font-size:0.86rem; font-weight:700; cursor:pointer; font-family:inherit; }
+    .mode-btn.act-exp { background:linear-gradient(135deg,#22c55e,#16a34a); color:#052e16; }
+    .mode-btn.act-ord { background:linear-gradient(135deg,#f472b6,#ec4899); color:#2b0518; }
+    .mode-btn.act-lbl { background:linear-gradient(135deg,#2dd4bf,#0d9488); color:#042f2e; }
+    .student-bar { display:inline-flex; gap:6px; align-items:center; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:4px 10px; }
+    .student-bar input { background:transparent; border:none; color:#fff; outline:none; font-size:0.84rem; font-weight:700; }
+    .wrap { max-width:980px; margin:18px auto; padding:0 16px; }
+    .panel { display:none; background:var(--card); border:1px solid rgba(255,255,255,0.14); border-radius:18px; padding:20px 22px; box-shadow:0 18px 50px rgba(0,0,0,0.6); }
+    .panel.active { display:block; }
+    .btn { display:inline-flex; align-items:center; gap:5px; padding:8px 14px; border-radius:9px; border:none; font-size:0.84rem; font-weight:700; cursor:pointer; font-family:inherit; }
+    .btn.primary { background:linear-gradient(135deg,#38bdf8,#2563eb); color:#fff; }
+    .btn.green { background:linear-gradient(135deg,#22c55e,#16a34a); color:#052e16; }
+    .btn.pink { background:linear-gradient(135deg,#f472b6,#ec4899); color:#2b0518; }
+    .btn.teal { background:linear-gradient(135deg,#2dd4bf,#0d9488); color:#042f2e; }
+    .btn.outline { background:rgba(255,255,255,0.08); color:#f8fafc; border:1px solid rgba(255,255,255,0.18); }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; justify-content:center; }
+    .grid-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:14px 0; }
+    .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:12px 0; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin:12px 0; }
+    .trial-box { background:rgba(255,255,255,0.04); border:1px solid rgba(74,222,128,0.35); border-radius:12px; padding:10px; text-align:center; }
+    .trial-box input { width:100%; background:#0b1120; border:1px solid rgba(255,255,255,0.22); border-radius:8px; color:#fff; font-size:1.1rem; font-weight:800; text-align:center; padding:6px; margin-top:6px; }
+    .kpi { background:rgba(15,23,42,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:10px; text-align:center; }
+    .kpi .k-v { font-size:1.35rem; font-weight:800; margin-top:3px; color:var(--blue); }
+    .slots-wrap { display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:rgba(10,15,28,0.75); border:1px dashed rgba(244,114,182,0.45); border-radius:12px; padding:12px; margin:10px 0; min-height:78px; }
+    .slot { flex:1 1 115px; min-height:62px; background:rgba(255,255,255,0.04); border:1.5px dashed rgba(148,163,184,0.4); border-radius:10px; padding:6px; text-align:center; cursor:pointer; }
+    .slot.filled { border-style:solid; border-color:var(--pink); background:rgba(236,72,153,0.15); }
+    .slot.ok { border-color:var(--green)!important; background:rgba(34,197,94,0.2)!important; }
+    .slot.err { border-color:var(--red)!important; background:rgba(239,68,68,0.22)!important; }
+    .bank { display:flex; flex-wrap:wrap; gap:8px; padding:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; margin:10px 0; }
+    .chip { background:#1e293b; border:1.5px solid rgba(56,189,248,0.5); color:#fff; border-radius:9px; padding:7px 12px; font-size:0.84rem; font-weight:700; cursor:pointer; }
+    .chip:hover { border-color:var(--amber); }
+    .feedback { padding:11px 14px; border-radius:11px; margin:10px 0; font-size:0.86rem; line-height:1.5; display:none; }
+    .feedback.show { display:block; }
+    .feedback.ok { background:rgba(34,197,94,0.16); border:1px solid var(--green); color:#dcfce7; }
+    .feedback.err { background:rgba(239,68,68,0.16); border:1px solid var(--red); color:#fee2e2; }
+    .lbl-card { background:rgba(15,23,42,0.85); border:1px solid rgba(45,212,191,0.3); border-radius:14px; padding:12px; }
+    .lbl-slot { background:rgba(15,23,42,0.92); border:1.8px dashed rgba(45,212,191,0.6); border-radius:10px; padding:8px 10px; margin-bottom:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .lbl-slot.sel { border-style:solid; border-color:var(--amber); box-shadow:0 0 10px rgba(250,204,21,0.4); }
+    .lbl-slot.filled { border-style:solid; border-color:var(--teal); background:rgba(13,148,136,0.22); }
+    .lbl-slot.ok { border-color:var(--green)!important; background:rgba(34,197,94,0.22)!important; }
+    .lbl-slot.err { border-color:var(--red)!important; background:rgba(239,68,68,0.24)!important; }
+    .modal-bg { position:fixed; inset:0; background:rgba(5,10,22,0.9); display:none; align-items:center; justify-content:center; z-index:70; padding:16px; }
+    .modal-bg.open { display:flex; }
+    .dash { background:#0f172a; border:1px solid rgba(56,189,248,0.45); border-radius:18px; width:min(98vw,1080px); max-height:92vh; overflow-y:auto; padding:18px 20px; }
+    table { width:100%; border-collapse:collapse; font-size:0.8rem; margin-top:10px; }
+    th, td { padding:7px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.08); white-space:nowrap; }
+    th { background:rgba(30,41,59,0.9); color:#7dd3fc; }
+    @media (max-width:760px) { .grid-5,.grid-4,.grid-2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1 id="labTitle"></h1><p id="labSub"></p></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn primary" id="openDashBtn" type="button">📊 全班統計與錯題人數看板</button>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="mode-switch">
+      <button class="mode-btn act-exp" data-mode="exp">📏 實驗五次登錄</button>
+      <button class="mode-btn" data-mode="order">🧠 科學路徑排序遊戲</button>
+      <button class="mode-btn" data-mode="label">🩻 8 格圖解填圖測驗</button>
+    </div>
+    <div class="student-bar">
+      <span>👤</span>
+      <input id="seatInput" style="width:66px;" placeholder="座號" maxlength="10" />
+      <input id="nameInput" style="width:108px;" placeholder="請輸入姓名" maxlength="16" />
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- MODE 1: 5-Trial Experiment Logger -->
+    <section class="panel active" id="panel-exp">
+      <h2 id="expTitle" style="color:var(--green);"></h2>
+      <p id="expDesc" style="font-size:0.86rem; color:var(--muted); margin-top:4px;"></p>
+      <div class="grid-5" id="expInputs"></div>
+      <div class="grid-4">
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">五次平均</div><div class="k-v" id="expAvg" style="color:var(--green);">--</div></div>
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">標準差 SD</div><div class="k-v" id="expSd">--</div></div>
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">第 5 － 第 1 次</div><div class="k-v" id="expDiff">--</div></div>
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">趨勢判讀</div><div class="k-v" id="expHint" style="font-size:0.86rem;color:var(--amber);">輸入 5 次計算</div></div>
+      </div>
+      <div class="feedback" id="expMsg"></div>
+      <div class="btn-row">
+        <button class="btn green" id="uploadExpBtn" type="button">☁️ 上傳五次數據至全班看板</button>
+        <button class="btn outline" id="fillSampleBtn" type="button">🧪 填入範例數值</button>
+        <button class="btn outline" id="clearExpBtn" type="button">🧹 清空</button>
+      </div>
+    </section>
+
+    <!-- MODE 2: 4-Stage Ordering Game -->
+    <section class="panel" id="panel-order">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="color:var(--pink);">🧠 科學流程／路徑排序大挑戰（4 關）</h2>
+        <button class="btn outline" id="ordOpenDashBtn" type="button" style="border-color:var(--pink); color:#fbcfe8;">📊 查看全班正確率</button>
+      </div>
+      <div class="grid-4" id="ordTabs"></div>
+      <div style="background:rgba(15,23,42,0.85); border:1px solid rgba(244,114,182,0.3); border-radius:12px; padding:12px;">
+        <strong id="ordTitle" style="font-size:1rem; color:#fff;"></strong>
+        <p id="ordDesc" style="font-size:0.85rem; color:#cbd5e1; margin-top:4px;"></p>
+        <div id="ordTrap" style="font-size:0.78rem; color:var(--amber); margin-top:4px;"></div>
+      </div>
+      <div class="slots-wrap" id="ordSlots"></div>
+      <div class="bank" id="ordBank"></div>
+      <div class="feedback" id="ordFb"></div>
+      <div class="btn-row">
+        <button class="btn pink" id="ordCheckBtn" type="button">✅ 送出本關排序檢查</button>
+        <button class="btn outline" id="ordClearBtn" type="button">🧹 清空重排</button>
+        <button class="btn green" id="ordNextBtn" type="button" style="display:none;">➡️ 下一關</button>
+        <button class="btn primary" id="ordUploadBtn" type="button" style="display:none;">☁️ 送出 4 關成績至全班看板</button>
+      </div>
+    </section>
+
+    <!-- MODE 3: 8-Blank Labeling Quiz -->
+    <section class="panel" id="panel-label">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 id="lblMainTitle" style="color:var(--teal);"></h2>
+        <button class="btn outline" id="lblOpenDashBtn" type="button" style="border-color:var(--teal); color:#99f6e4;">🚨 查看各題錯題人數統計</button>
+      </div>
+      <div class="lbl-card" style="margin:12px 0; padding:12px; background:linear-gradient(135deg,#071c26,#131b36); border:1px solid rgba(52,211,153,0.42);">
+        <div style="font-size:0.86rem; font-weight:700; color:#6ee7b7; margin-bottom:8px; text-align:center;">🌍 生態組成五大層次同心圓（①～⑤）× 生態系三大生物角色（⑥～⑧）圖解</div>
+        <svg viewBox="0 0 880 340" style="width:100%; height:auto; max-height:340px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="880" height="340" rx="14" fill="#07101f"/>
+
+          <!-- Left: 5 Nested Concentric Layers (①-⑤) -->
+          <rect x="14" y="14" width="490" height="312" rx="12" fill="#0c1c30" stroke="#38bdf8" stroke-width="2"/>
+          <text x="259" y="36" fill="#7dd3fc" font-size="13.5" font-weight="bold" text-anchor="middle">🔭 生態組成五大層次由小到大（① → ⑤）</text>
+          <!-- ⑤ Biosphere -->
+          <rect x="28" y="48" width="462" height="264" rx="20" fill="#1e3a8a" fill-opacity="0.45" stroke="#60a5fa" stroke-width="2.5"/>
+          <text x="259" y="70" fill="#93c5fd" font-size="12.5" font-weight="bold" text-anchor="middle">⑤ 地球生命薄層（海平面上下各 10 km・厚約 20 km）</text>
+          <!-- ④ Ecosystem -->
+          <rect x="46" y="80" width="426" height="220" rx="18" fill="#065f46" fill-opacity="0.55" stroke="#34d399" stroke-width="2.5"/>
+          <text x="259" y="102" fill="#6ee7b7" font-size="12.5" font-weight="bold" text-anchor="middle">④ 群集 ＋ 非生物環境（陽光・空氣・水・土壤）</text>
+          <!-- ③ Community -->
+          <rect x="66" y="114" width="386" height="174" rx="16" fill="#5b21b6" fill-opacity="0.55" stroke="#c084fc" stroke-width="2.5"/>
+          <text x="259" y="136" fill="#e9d5ff" font-size="12.5" font-weight="bold" text-anchor="middle">③ 同區域【所有不同物種】生物總和（例：池塘所有的魚）</text>
+          <!-- ② Population -->
+          <rect x="92" y="150" width="334" height="124" rx="14" fill="#9a3412" fill-opacity="0.65" stroke="#fb923c" stroke-width="2.5"/>
+          <text x="259" y="174" fill="#fed7aa" font-size="12.5" font-weight="bold" text-anchor="middle">② 同時間・同地點・【單一物種】（例：池塘所有吳郭魚）</text>
+          <!-- ① Individual -->
+          <rect x="150" y="192" width="218" height="66" rx="12" fill="#881337" stroke="#fb7185" stroke-width="2.5"/>
+          <text x="259" y="220" fill="#fff" font-size="13.5" font-weight="bold" text-anchor="middle">① 單一獨立生物</text>
+          <text x="259" y="242" fill="#fde047" font-size="11.5" text-anchor="middle">例：一隻黑面琵鷺</text>
+
+          <!-- Right: 3 Biological Roles in Ecosystem (⑥-⑧) -->
+          <rect x="518" y="14" width="348" height="312" rx="12" fill="#131c30" stroke="#facc15" stroke-width="2"/>
+          <text x="692" y="38" fill="#fde047" font-size="13.5" font-weight="bold" text-anchor="middle">♻️ 生態系三大生物角色（⑥～⑧）</text>
+
+          <rect x="536" y="52" width="312" height="74" rx="10" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+          <text x="692" y="76" fill="#86efac" font-size="13.5" font-weight="bold" text-anchor="middle">🌿 ⑥ 自營光合製造養分</text>
+          <text x="692" y="99" fill="#fff" font-size="12" text-anchor="middle">綠色植物・藻類・藍綠菌</text>
+          <text x="692" y="117" fill="#fde047" font-size="10.5" text-anchor="middle">★ 生態系不可或缺的能量入口！</text>
+
+          <rect x="536" y="138" width="312" height="74" rx="10" fill="#7c2d12" stroke="#fb923c" stroke-width="2"/>
+          <text x="692" y="162" fill="#fed7aa" font-size="13.5" font-weight="bold" text-anchor="middle">🐇🦅 ⑦ 異營攝食其他生物</text>
+          <text x="692" y="185" fill="#fff" font-size="12" text-anchor="middle">草食・肉食・雜食・食腐動物</text>
+          <text x="692" y="203" fill="#fde047" font-size="10.5" text-anchor="middle">⚠️ 禿鷹、螃蟹、蚯蚓也屬於 ⑦！</text>
+
+          <rect x="536" y="224" width="312" height="86" rx="10" fill="#4c1d95" stroke="#c084fc" stroke-width="2"/>
+          <text x="692" y="248" fill="#e9d5ff" font-size="13.5" font-weight="bold" text-anchor="middle">🍄🦠 ⑧ 體外酵素分解遺體</text>
+          <text x="692" y="271" fill="#fff" font-size="12" text-anchor="middle">腐生細菌與真菌（香菇・黴菌）</text>
+          <text x="692" y="294" fill="#fde047" font-size="11" text-anchor="middle">★ 將養分歸還環境（生態瓶必備 ⑥＋⑧）</text>
+        </svg>
+      </div>
+      <div class="grid-2">
+        <div class="lbl-card">
+          <strong id="lblLeftTitle" style="color:#99f6e4; display:block; margin-bottom:10px;"></strong>
+          <div id="lblLeftSlots"></div>
+        </div>
+        <div class="lbl-card">
+          <strong id="lblRightTitle" style="color:#7dd3fc; display:block; margin-bottom:10px;"></strong>
+          <div id="lblRightSlots"></div>
+        </div>
+      </div>
+      <div style="font-size:0.8rem; color:#fde047; margin-top:6px;">🏷️ 名詞牌庫（點選標籤即可依序填入選中空格；點已填空格可收回）：</div>
+      <div class="bank" id="lblBank"></div>
+      <div class="feedback" id="lblFb"></div>
+      <div class="btn-row">
+        <button class="btn teal" id="lblCheckBtn" type="button">✅ 送出 8 格填圖批改</button>
+        <button class="btn primary" id="lblUploadBtn" type="button" style="display:none;">☁️ 送出至全班錯題人數統計</button>
+        <button class="btn outline" id="lblClearBtn" type="button">🧹 清空重填</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Unified Class Dashboard Modal -->
+  <div class="modal-bg" id="dashModal">
+    <div class="dash">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h2 style="font-size:1.15rem;">📊 全班即時統計看板（實驗趨勢 × 路徑正確率 × 填圖錯題人數）</h2>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn outline" id="dashRefreshBtn" type="button">⟳ 同步雲端</button>
+          <button class="btn outline" id="dashDemoBtn" type="button">🧪 預覽 20 人示範數據</button>
+          <button class="btn outline" id="dashCsvBtn" type="button">📥 匯出錯題 CSV</button>
+          <button class="btn outline" id="closeDashBtn" type="button" style="border-color:var(--red); color:#ff7b93;">✕ 關閉</button>
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:flex-start; margin-bottom:12px;" id="dashTabs">
+        <button class="btn primary" data-dt="label" type="button">🩻 填圖各題錯題人數</button>
+        <button class="btn outline" data-dt="order" type="button">🧠 排序測驗正確率</button>
+        <button class="btn outline" data-dt="exp" type="button">📏 實驗五次趨勢</button>
+      </div>
+      <div id="dashContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const UNIT_CONFIG = {"unit_id": "bio7b-ch5-1-eco-levels", "grade": "國中自然科學第二冊（七下生物）", "chapter": "第 5 章 生態系｜5-1～5-2 族群、群集、生態系與生物圈", "title": "族群、群集、生態系與生物圈", "subtitle": "科技輔助自主學習四學模式公開授課完整套件", "comic_theme": "地球生態艦隊：族群、群集、生態系與生物圈", "teacher_placeholder": "____________", "class_placeholder": "七年 ____ 班", "online_urls": {"portal": "https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/", "lab": "https://otterlin.github.io/bio7-srl-hub/eco-levels-lab/"}, "learning_objectives": ["能精準排列並區分生態五大組成層次：【個體 → 族群（同時間・同地點・同物種）→ 群集（同區所有不同族群的生物總和）→ 生態系（群集＋陽光空氣水土壤等非生物環境）→ 生物圈（地球所有生態系總和）】。", "能以「是否包含非生物因子」與「是否為單一物種」秒判生活中容易混淆的實例（例如：池塘裡所有的魚＝群集；池塘裡所有的錦鯉＝族群；整座池塘＝生態系）。", "能說明生態系中三大生物角色的分工：【生產者（自營光合）】、【消費者（異營攝食）】與【分解者（細菌、真菌分解遺體排泄物回歸環境）】，並認識生物圈範圍（海平面上下各約 10 公里）。"], "misconceptions": [{"myth": "「一座池塘裡所有的魚」因為都是魚，所以屬於同一個「族群」？", "truth": "會考經典文字陷阱！池塘裡可能有吳郭魚、錦鯉、大肚魚等【多種不同物種】的魚，因此「所有的魚」屬於【群集】！必須指明單一物種（如「這座池塘裡所有的吳郭魚」）才是【族群】！"}, {"myth": "「校園裡所有的動植物和微生物」合起來就稱為一個完整的「生態系」？", "truth": "少了一半！所有生物的總和只構成【群集】；必須把群集再加上【陽光、空氣、水、溫度、土壤等非生物環境因子】與彼此的交互作用，才構成完整的【生態系】！"}, {"myth": "地球上的「生物圈」涵蓋整個大氣層一直到外太空，以及地殼最深處的地心？", "truth": "錯！生物圈僅指地球表面有生物生存的薄薄一層，範圍約在【海平面上下各 10 公里（總厚度約 20 公里）】，包括低層大氣、全部水域與地表淺層土壤岩石！"}], "four_learning_flow": [{"phase": "學生自學", "minutes": 5, "color": "#0284C7", "title": "艦隊召集・五層次雷達定標", "student_action": "閱讀《地球生態艦隊》彩漫，對「一隻白鷺鷥 / 濕地所有白鷺鷥 / 濕地所有鳥類 / 整座高美濕地」進行初步層次配對並定標。", "teacher_action": "以「高美濕地空拍縮放」由單隻招潮蟹一路拉遠至整顆藍色地球導入生態層次。"}, {"phase": "組內共學", "minutes": 18, "color": "#16A34A", "title": "校園生態池五棲地群集物種豐富度實測", "student_action": "分組記錄生態池 5 個微棲地（①浮水植物區、②岸邊草叢、③池水表層、④池底泥層、⑤大樹陰涼區）觀察到的累計不同物種數（群集豐富度）並註記非生物因子，上傳全班看板！", "teacher_action": "巡視引導區分「同一種數到 10 隻＝族群大小 10」vs.「看到 5 種不同生物＝群集包含 5 個族群」。"}, {"phase": "組間互學", "minutes": 12, "color": "#7C3AED", "title": "生態層次排序 × 8 格層次與角色填圖", "student_action": "挑戰 4 關「個體到生物圈五層次／族群三條件檢核／生態系角色分工／池塘所有的魚陷阱排序」與「8 格生態層次填圖測驗」，依錯題人數跨組釐清。", "teacher_action": "大螢幕投影全班排序正確率與「各題錯題人數」，聚焦「所有魚＝群集」與「群集＋非生物＝生態系」。"}, {"phase": "教師導學", "minutes": 10, "color": "#D97706", "title": "高錯題收斂・封閉生態瓶與永續生物圈遷移", "student_action": "設計一個能自給自足的「封閉微生態瓶」（須具備水/光/土＋水草生產者＋小蝦消費者＋細菌分解者），撰寫學習單反思與自評。", "teacher_action": "針對看板紅字高錯題收斂講解，提醒「分解者不可或缺，否則遺體堆積養分斷鏈」，並連結守護唯一生物圈。"}], "observation_dimensions": [{"title": "維度一：自主定標自學", "desc": "學生能運用縮放視角與彩漫案例，初步區分族群、群集與生態系差異並定標。"}, {"title": "維度二：微棲地群集調查共學", "desc": "小組合作清點 5 個微棲地物種數上傳看板，並同步記錄陽光、水溫等非生物因子。"}, {"title": "維度三：層次排序與陷阱互學", "desc": "能透過排序遊戲與 8 格生態層次填圖錯題看板，主動破解「所有魚＝群集」與生物圈範圍迷思。"}, {"title": "維度四：生態瓶設計與永續反思", "desc": "能正確配置生產者、分解者與非生物因子設計平衡生態瓶，展現愛護生物圈素養。"}], "discussion_prompts": ["學生在辨識「同一地點所有麻雀（族群）」vs.「所有鳥類（群集）」vs.「整座公園（生態系）」時，哪些關鍵字最能幫助他們秒判？", "「8 格生態組成層次與角色填圖錯題人數看板」揭露了哪些易混淆項目（如分解者 vs. 清除者如禿鷹／螃蟹）？", "在「設計自給自足封閉生態瓶」任務中，學生最容易漏掉哪一個生態系必備成分（如分解者細菌或適當光照）？", "七上第 1 章學過的「細胞→組織→器官→系統→個體」與本節「個體→族群→群集→生態系→生物圈」串聯成 9 階生命尺度，對學生的統整效果如何？"], "experiment": {"name": "校園生態池五個微棲地累計物種數（群集豐富度，單位：種）", "unit_label": "種", "instruction": "分組依序調查生態池 5 個微棲地（①浮水植物區、②岸邊草叢、③池水中層、④池底沉泥、⑤樹蔭岩石）並記錄【累計發現的不同物種數（種）】，上傳互動實驗室比較各組微棲地群集豐富度與非生物環境關聯！", "sample_values": [3, 6, 9, 12, 16], "trend_hint": "越多元的非生物微棲地（水深、光照、底質）能支持越多不同族群共存，組成豐富穩定的群集與生態系！"}, "ordering_stages": [{"id": "Q1", "shortName": "Q1 生態五大層次", "title": "關卡 1 / 4｜🌍 生態組成五大層次由「小」排到「大」（5 步）", "desc": "從一隻孤單的小白鷺一路拉遠到整顆藍色星球！請由小到大排出正確的 5 大生態層次！", "trapNote": "💡 必背口訣：「個體 → 族群 → 群集 → 生態系 → 生物圈」（加上七上共 9 層！）", "answer": ["indiv", "pop", "comm", "eco", "biosph"], "cards": [{"id": "indiv", "label": "🐦 個體（Individual）", "sub": "單一獨立生物，如一隻黑面琵鷺"}, {"id": "pop", "label": "🐦🐦 族群（Population）", "sub": "同時間・同地點・【同一物種】集合"}, {"id": "comm", "label": "🌿🐦🐟 群集（Community）", "sub": "同區域內【所有不同族群生物】總和"}, {"id": "eco", "label": "🏞️ 生態系（Ecosystem）", "sub": "群集 ＋ 【陽光空氣水土壤非生物環境】"}, {"id": "biosph", "label": "🌍 生物圈（Biosphere）", "sub": "地球所有生態系總和（海平面上下各10km）"}], "explain": "生態五層次由小到大：個體 → 族群（單一種）→ 群集（全部生物）→ 生態系（生物＋非生物環境）→ 生物圈！"}, {"id": "Q2", "shortName": "Q2 族群三條件檢核", "title": "關卡 2 / 4｜🔎 檢驗「這群生物算不算同一個族群？」推理步驟（5 步）", "desc": "考卷寫「2026 年冬天曾文溪口所有的黑面琵鷺」算族群嗎？請排出嚴謹判定的 5 個檢查步驟！", "trapNote": "", "answer": ["chk_time", "chk_place", "chk_sp", "chk_inter", "is_pop"], "cards": [{"id": "chk_time", "label": "⏰ 檢查 1：是否處於【同一時間】", "sub": "如 2026 年冬季（非百年前與現在混合）"}, {"id": "chk_place", "label": "📍 檢查 2：是否位於【同一地點／棲地】", "sub": "如台南曾文溪口濕地"}, {"id": "chk_sp", "label": "🧬 檢查 3：是否皆屬【同一物種】", "sub": "全為黑面琵鷺（不含其他白鷺鷥！）"}, {"id": "chk_inter", "label": "💕 檢查 4：彼此能自然交配互動", "sub": "符合同一物種族群互動特徵"}, {"id": "is_pop", "label": "✅ 確認通過：屬於同一個【族群】！", "sub": "若混入其他物種則改稱為「群集」"}], "explain": "族群三要素缺一不可：【同時、同地、同種】！缺一項（如不同種魚類混在一起）就不是族群！"}, {"id": "Q3", "shortName": "Q3 生態系四大成員", "title": "關卡 3 / 4｜♻️ 生態系中「環境 → 生物 → 歸還環境」完整分工（5 步）", "desc": "一個能長期自給自足的封閉生態瓶裡，非生物環境與三大生物角色如何接力合作？請排 5 步！", "trapNote": "💡 提示：如果沒有「分解者」，地球早就堆滿動物遺體且植物會缺養分餓死！", "answer": ["abiotic", "producer", "consumer", "decomposer", "recycle"], "cards": [{"id": "abiotic", "label": "☀️ 非生物環境（陽光・水・空氣・礦物質）", "sub": "提供能量來源與無機物原料"}, {"id": "producer", "label": "🌿 生產者（綠色植物・藻類・藍綠菌）", "sub": "行光合作用將無機物轉成養分"}, {"id": "consumer", "label": "🐇🦅 消費者（草食・肉食・雜食動物）", "sub": "直接或間接攝食其他生物維生"}, {"id": "decomposer", "label": "🍄🦠 分解者（腐生細菌與真菌）", "sub": "分泌酵素分解遺體與排泄物"}, {"id": "recycle", "label": "♻️ 無機鹽與 CO₂ 歸還自然環境", "sub": "供生產者再次吸收循環利用！"}], "explain": "完整生態系必備：非生物環境 ＋ 生產者 ＋ （消費者）＋ 分解者！其中【生產者與分解者】是不可或缺的兩大支柱！"}, {"id": "Q4", "shortName": "Q4 族群群集陷阱題", "title": "關卡 4 / 4｜⚠️ 會考魔王陷阱題：正確的生態層次配對（5 步＋1 干擾卡）", "desc": "請選出 5 組 100% 正確的生態層次與角色敘述，小心避開 1 張會考答錯率最高的文字陷阱干擾卡！", "trapNote": "⚠️ 陷阱注意：請睜大眼睛看清「所有的魚」是不是同一種生物！", "answer": ["one_sp_pop", "all_bio_com", "pond_eco", "bio_20km", "fungi_dec"], "cards": [{"id": "one_sp_pop", "label": "🐟 池塘裡所有的「吳郭魚」＝族群", "sub": "同時、同地、單一物種！"}, {"id": "all_bio_com", "label": "🌳 森林裡所有的動植物與菌＝群集", "sub": "不含陽光水土等非生物因子"}, {"id": "pond_eco", "label": "🏞️ 整座陽明山夢幻湖＝生態系", "sub": "涵蓋所有生物群集＋水光土氣"}, {"id": "bio_20km", "label": "🌍 生物圈範圍＝海平面上下各約 10 km", "sub": "總厚度約 20 公里的生命薄層"}, {"id": "fungi_dec", "label": "🍄 腐生細菌與蕈類屬於【分解者】", "sub": "禿鷹、螃蟹、蚯蚓屬食腐消費者！"}, {"id": "trap_allfish", "label": "🚫 池塘裡「所有的魚」屬於同一族群", "sub": "會考頭號文字陷阱（干擾卡？）"}], "explain": "🔥 會考經典陷阱：「所有的魚」、「所有的樹」、「所有的鳥」都涵蓋多種不同物種，因此全部屬於【群集】而非族群！"}], "labeling_quiz": {"title": "生態組成五大層次（個體→生物圈）× 三大生物角色 8 格填圖測驗", "left_panel_title": "生態五大組成層次（①～⑤）", "right_panel_title": "生態系三大生物角色分工（⑥～⑧）", "class7_prompt": "直接或間接攝食其他生物維生（含草食、肉食與食腐動物）⑦ ➔", "class8_prompt": "分泌酵素將動植物遺體與排泄物分解成無機物歸還環境的 ⑧ ➔", "items": [{"idx": 0, "num": "①", "id": "indiv", "label": "個體（單一完整生物）", "short": "①個體", "hint": "最小生態層次單位", "group": "生態層次"}, {"idx": 1, "num": "②", "id": "pop", "label": "族群（同時・同地・同物種）", "short": "②族群", "hint": "例：池塘裡所有的吳郭魚", "group": "生態層次"}, {"idx": 2, "num": "③", "id": "comm", "label": "群集（同區所有不同族群生物）", "short": "③群集", "hint": "例：池塘所有魚蝦水草(不含水土)", "group": "生態層次"}, {"idx": 3, "num": "④", "id": "eco", "label": "生態系（群集＋非生物環境）", "short": "④生態系", "hint": "生物＋光・空氣・水・土壤交互作用", "group": "生態層次"}, {"idx": 4, "num": "⑤", "id": "biosph", "label": "生物圈（海平面上下各約 10 km）", "short": "⑤生物圈", "hint": "地球上所有生態系的總和", "group": "生態層次"}, {"idx": 5, "num": "⑥", "id": "producer", "label": "生產者（植物・藻類・藍綠菌）", "short": "⑥生產者", "hint": "自營行光合作用製造養分", "group": "生態角色"}, {"idx": 6, "num": "⑦", "id": "consumer", "label": "消費者（動物・含禿鷹蚯蚓）", "short": "⑦消費者", "hint": "異營攝食・無法自行光合", "group": "生態角色"}, {"idx": 7, "num": "⑧", "id": "decomposer", "label": "分解者（腐生細菌・真菌）", "short": "⑧分解者", "hint": "將有機遺體分解回歸無機環境", "group": "生態角色"}]}, "worksheet_missions": [{"badge": "MISSION 01｜自學定標", "title": "五層次雷達秒判挑戰", "comic_dialogue": "「高美濕地的招潮蟹、所有鳥類、整座濕地——你分得出誰是族群、群集還是生態系嗎？」", "prompt": "配對填入（族群 / 群集 / 生態系）：\n1. 池塘裡所有的台灣萍蓬草【 ______ 】；2. 池塘裡所有的魚【 ______ 】；3. 整座高美濕地【 ______ 】。", "lines": 2, "answer_key": "1. 族群（單一物種）；2. 群集（多種魚類）；3. 生態系（含水土陽光＋群集）。"}, {"badge": "MISSION 02｜共學實測", "title": "校園五區微棲地群集調查", "comic_dialogue": "「紀錄不同微棲地找到幾種生物，同時別忘了觀察陽光、水溫和土壤等非生物環境喔！」", "prompt": "登錄 5 區累計物種數並填空：生態五大組成層次由小到大依序為【 個體 → ____ → ____ → ______ → ______ 】。", "lines": 2, "answer_key": "族群 → 群集 → 生態系 → 生物圈。"}, {"badge": "MISSION 03｜互學破迷思", "title": "分解者 vs. 食腐消費者大辨析", "comic_dialogue": "「吃動物屍體的禿鷹跟分解落葉的香菇都是分解者嗎？小心這個超容易錯的考點！」", "prompt": "1. 禿鷹、螃蟹、蚯蚓是以口攝食腐爛有機物，屬於【 消費者 / 分解者 】；腐生細菌與真菌才是【 消費者 / 分解者 】。\n2. 地球生物圈範圍大約在海平面上下各【 ____ 】公里，總厚度約【 ____ 】公里。", "lines": 2, "answer_key": "1. 消費者、分解者。　2. 10、20。"}, {"badge": "MISSION 04｜素養遷移", "title": "自給自足「封閉生態瓶」設計師", "comic_dialogue": "「如果你要把一個密封玻璃瓶送上太空站維持半年，裡面絕不能缺少哪兩類生物與哪項能源？」", "prompt": "1. 設計封閉生態瓶必備：非生物因子（水、空氣與【 ____ 】）＋【 ______ 】（製造養分與 O₂）＋【 ______ 】（分解廢物歸還養分）。\n2. 地球就像宇宙中唯一一顆巨大生態瓶，寫下你守護生物圈的一句具體行動：", "lines": 2, "answer_key": "1. 陽光（光能）、生產者（水草／藻類）、分解者（細菌）。　2. 減塑減碳、珍惜水資源、不隨意丟棄垃圾或放生外來種。"}], "slides": [{"title": "七下生物 5-1～5-2｜族群、群集、生態系與生物圈", "subtitle": "國中自然第二冊｜科技輔助自主學習四學模式", "bullets": ["單元核心：生態五大層次 × 族群三條件 × 三大生物角色 × 生物圈 20 km 範圍", "四學流程：學生自學 → 組內共學 → 組間互學 → 教師導學", "數位工具：五棲地群集調查看板、4 關層次排序、8 格生態填圖統計"], "callout": "🌍 地球生態艦隊啟航！從一隻小螃蟹縮放到整顆蔚藍生物圈！"}, {"title": "今日學習目標與自學定標", "subtitle": "建立宏觀生命尺度，秒殺會考族群 vs. 群集文字陷阱", "bullets": ["精準辨析個體、族群、群集、生態系與生物圈之定義與實例", "區分生產者、消費者（含食腐清除者）與分解者（腐生細菌真菌）之分工", "設計能長期平衡運作的封閉生態瓶，體會地球生物圈的珍貴與脆弱"], "callout": "📝 請在學習單 MISSION 01 完成池塘萍蓬草、所有的魚與濕地配對！"}, {"title": "生命尺度大串聯：從細胞到生物圈（9 階！）", "subtitle": "七上微觀 5 層 ＋ 七下宏觀 4 層＝完整生命金字塔", "bullets": ["微觀組成（七上）：細胞 → 組織 → 器官 → 器官系統(動物) → 【個體】", "宏觀生態（七下）：【個體】→ 【族群】→ 【群集】→ 【生態系】→ 【生物圈】", "每一層級都包含前一層級並湧現新的互動關係！"], "callout": "🔭 一句記憶：個體是「微觀生理」與「宏觀生態」的交會樞紐！"}, {"title": "會考文字陷阱：族群 vs. 群集 vs. 生態系", "subtitle": "兩個問題三秒鐘絕對不答錯！", "bullets": ["問 1：有沒有包含「非生物環境（陽光、水、土壤）」？ 有 ➔ 【生態系】！", "問 2：如果只有生物，是「單一物種」還是「多種生物」？", "  ・同時、同地、【同一物種】（如：池塘所有的吳郭魚）➔ 【族群】", "  ・同一區域、【多種不同生物】（如：池塘所有的魚／所有生物）➔ 【群集】"], "callout": "⚠️ 魔王警訊：「所有的魚」、「所有的鳥」、「所有的樹」全都包含多種物種 → 一律是【群集】！"}, {"title": "地球生命的薄殼：生物圈（Biosphere）", "subtitle": "若把地球比喻成一顆蘋果，生物圈比蘋果皮還要薄！", "bullets": ["範圍：海平面以上約 【10 公里】（低層大氣）至海平面以下約 【10 公里】（深海與淺層地殼），總厚約 20 公里", "包含地球上所有的陸域生態系（森林、草原、沙漠）與水域生態系（淡水、河口、海洋）", "環境條件：適宜溫度、液態水、大氣層與陽光能量共同孕育生命"], "callout": "🌍 反思：太空這麼大，人類目前唯一能自在呼吸的家園就只有這 20 公里厚的生物圈！"}, {"title": "生態系三大生物角色分工", "subtitle": "生產、消費與分解缺一不可的完美循環", "bullets": ["【生產者】：綠色植物、藻類、藍綠菌（行光合作用自製養分，生態系能量入口！）", "【消費者】：草食、肉食、雜食動物，以及【食腐清除者】（禿鷹、鬣狗、螃蟹、蚯蚓、屎殼郎）", "【分解者】：腐生細菌與真菌（蕈類、黴菌），體外分泌酵素分解遺體為無機物回歸自然！"], "callout": "🍄 必考分辨：禿鷹和蚯蚓把腐肉泥土「吃進肚子裡消化」，屬於【消費者】而非分解者！"}, {"title": "組內共學：校園生態池五棲地群集調查", "subtitle": "從單一族群走向多物種群集與非生物環境交互觀察", "bullets": ["依序記錄浮水植物區、岸邊草叢、池水中層、池底泥層、樹蔭區之累計不同物種數", "將 5 區累計群集豐富度數據上傳互動實驗室全班看板", "同步紀錄各區陽光強度、水溫與底質差異，討論非生物因子如何塑造不同群集"], "callout": "🔎 科學觀察：棲地微環境越多樣，群集物種豐富度越高、生態系越穩定！"}, {"title": "組間互學一：4 關生態層次與角色排序", "subtitle": "徹底搞懂五層次順序、族群三要素與角色分工！", "bullets": ["Q1 個體到生物圈 5 層｜Q2 族群同時同地同種檢核 5 步", "Q3 生態系分工循環 5 步｜Q4 池塘所有魚陷阱題（避開誤認族群！）", "大螢幕即時呈現全班答對率與跨組解說"], "callout": "🎮 切換「🧠 科學路徑排序遊戲」，挑戰 4 關滿分！"}, {"title": "組間互學二：8 格生態層次與角色填圖診斷", "subtitle": "即時統計全班各題錯題人數，消滅層次混淆！", "bullets": ["對照同心圓五層次與三大生物角色 8 格 SVG 完成填答", "看板立即依「錯題人數高→低」顯示紅字高錯題與名單", "由答對同學上台示範「為什麼沒有消費者生態系還能運作，沒有生產者或分解者卻會崩潰？」"], "callout": "🩻 切換「🩻 8 格圖解填圖測驗」，挑戰全班零錯題！"}, {"title": "思想實驗：設計自給自足的「封閉生態瓶」", "subtitle": "哪兩種生物角色是生態系絕對不能缺的靈魂？", "bullets": ["能量必須持續從外界輸入：【陽光】（穿透透明玻璃瓶）", "必備角色 1：【生產者】（水蘊草／綠藻）吸收 CO₂ 產出葡萄糖與 O₂", "必備角色 2：【分解者】（水中細菌）分解枯葉與排泄物釋出無機鹽與 CO₂", "消費者（小蝦）可讓系統更豐富，但即使沒有消費者，生產者＋分解者仍能完成物質循環！"], "callout": "🧪 必考結論：生態系最不可或缺的兩大生物角色＝【生產者 ＋ 分解者】！"}, {"title": "地球各大生態系巡禮與保育素養", "subtitle": "從高美河口濕地到海洋珊瑚礁", "bullets": ["河口生態系（紅樹林、彈塗魚、招潮蟹）：鹹淡水交會、養分豐富、生物忍受鹽度劇變能力強", "台灣森林隨海拔呈現熱帶闊葉林 → 溫帶針葉林 → 高山寒原的垂直豐富生態系", "守護行動：不棄養外來種（巴西龜、吳郭魚）、減少塑膠污染保護海洋生態系"], "callout": "🌱 素養金句：保護每一處微棲地，就是為地球生物圈留下永續生機！"}, {"title": "課堂總結與課後線上議課", "subtitle": "自主學習四學檢核與反思", "bullets": ["今日完成：五棲地群集調查登錄、4 關層次排序、8 格生態填圖", "請完成《地球生態艦隊》學習單 MISSION 04 生態瓶設計與自評", "感謝觀課師長指導，敬請掃碼填寫線上議課建議表！"], "callout": "🌟 地球生態艦隊探索圓滿成功！"}]};
+    const STORAGE_API = 'srl_gas_api_url_' + (UNIT_CONFIG.unit_id || 'default');
+    const LKEY_EXP = 'srl_loc_exp_' + (UNIT_CONFIG.unit_id || 'default');
+    const LKEY_ORD = 'srl_loc_ord_' + (UNIT_CONFIG.unit_id || 'default');
+    const LKEY_LBL = 'srl_loc_lbl_' + (UNIT_CONFIG.unit_id || 'default');
+
+    let gasApiUrl = '';
+    let cloudData = { experiment:{records:[]}, pathway:{records:[]}, labeling:{records:[]} };
+    let dashTab = 'label';
+
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const shuffle = a => { const x = a.slice(); for (let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];} return x; };
+    const getLoc = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch(_) { return []; } };
+    const saveLoc = (k, rec) => { const l = getLoc(k); l.unshift(rec); localStorage.setItem(k, JSON.stringify(l.slice(0, 100))); };
+
+    // Init Header & Mode Switch
+    document.getElementById('labTitle').textContent = `⚡ ${UNIT_CONFIG.title}｜互動實驗室`;
+    document.getElementById('labSub').textContent = `${UNIT_CONFIG.grade} • ${UNIT_CONFIG.chapter}`;
+    function setMode(m) {
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.className = 'mode-btn' + (b.dataset.mode === m ? (m==='exp'?' act-exp':(m==='order'?' act-ord':' act-lbl')) : '');
+      });
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${m}`));
+    }
+    document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+    // --- MODE 1: Experiment ---
+    const expCfg = UNIT_CONFIG.experiment || { name:'實驗登錄', unit_label:'', instruction:'', sample_values:[10,9,8,7,6], trend_hint:'' };
+    document.getElementById('expTitle').textContent = `📏 ${expCfg.name}`;
+    document.getElementById('expDesc').textContent = expCfg.instruction;
+    document.getElementById('expInputs').innerHTML = [0,1,2,3,4].map(i => `<div class="trial-box"><label style="font-size:0.8rem;color:#bbf7d0;">第 ${i+1} 次 (${esc(expCfg.unit_label)})</label><input type="number" step="any" id="ev-${i}" placeholder="數值" /></div>`).join('');
+    const evInputs = [0,1,2,3,4].map(i => document.getElementById(`ev-${i}`));
+    function recalcExp() {
+      const vs = evInputs.map(el => parseFloat(el.value));
+      if (vs.every(v => !isNaN(v))) {
+        const avg = vs.reduce((a,b)=>a+b,0)/5;
+        const sd = Math.sqrt(vs.reduce((a,v)=>a+Math.pow(v-avg,2),0)/5);
+        const diff = vs[4] - vs[0];
+        document.getElementById('expAvg').textContent = `${avg.toFixed(1)} ${expCfg.unit_label}`;
+        document.getElementById('expSd').textContent = `±${sd.toFixed(1)}`;
+        document.getElementById('expDiff').textContent = `${diff>0?'+':''}${diff.toFixed(1)}`;
+        document.getElementById('expHint').textContent = expCfg.trend_hint || '已計算完成';
+      }
+    }
+    evInputs.forEach(el => el.addEventListener('input', recalcExp));
+    document.getElementById('fillSampleBtn').addEventListener('click', () => { (expCfg.sample_values||[240,225,212,200,190]).forEach((v,i)=>{ evInputs[i].value = v; }); recalcExp(); });
+    document.getElementById('clearExpBtn').addEventListener('click', () => { evInputs.forEach(e=>e.value=''); document.getElementById('expAvg').textContent='--'; });
+    document.getElementById('uploadExpBtn').addEventListener('click', async () => {
+      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      const times = evInputs.map(el => parseFloat(el.value));
+      const msg = document.getElementById('expMsg');
+      if (!name || times.some(isNaN)) { msg.className='feedback err show'; msg.textContent='⚠️ 請填妥姓名與全部 5 次數值！'; return; }
+      const avg = Number((times.reduce((a,b)=>a+b,0)/5).toFixed(1)), diff51 = Number((times[4]-times[0]).toFixed(1));
+      const rec = { seat, name, modeLabel: expCfg.name, times, avg, diff51 };
+      saveLoc(LKEY_EXP, rec);
+      if (gasApiUrl) {
+        try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ ...rec, mode:'experiment' }) }); } catch(_) {}
+      }
+      msg.className='feedback ok show'; msg.textContent=`✅ ${name} 的五次實驗數據（平均 ${avg} ${expCfg.unit_label}）已送出！`;
+    });
+
+    // --- MODE 2: Ordering Game (4 Stages) ---
+    const STAGES = UNIT_CONFIG.ordering_stages || [];
+    let ordIdx = 0, ordBanks = STAGES.map(s => shuffle(s.cards)), ordPlaced = STAGES.map(s => new Array(s.answer.length).fill(null));
+    let ordChecked = STAGES.map(() => false), ordFirst = STAGES.map(() => null), ordStart = Date.now();
+    function renderOrder() {
+      const st = STAGES[ordIdx]; if (!st) return;
+      const cmap = Object.fromEntries(st.cards.map(c => [c.id, c]));
+      document.getElementById('ordTabs').innerHTML = STAGES.map((s,i) => {
+        const icon = ordFirst[i]===true?'✅':(ordFirst[i]===false?'❌':(i===ordIdx?'🔵':'⚪'));
+        return `<button class="btn ${i===ordIdx?'pink':'outline'}" data-os="${i}" type="button" style="justify-content:space-between;"><span>${esc(s.shortName)}</span><span>${icon}</span></button>`;
+      }).join('');
+      document.querySelectorAll('[data-os]').forEach(b => b.addEventListener('click', () => { ordIdx = Number(b.dataset.os); renderOrder(); }));
+      document.getElementById('ordTitle').textContent = st.title;
+      document.getElementById('ordDesc').textContent = st.desc;
+      document.getElementById('ordTrap').textContent = st.trapNote || '';
+      const pl = ordPlaced[ordIdx], chk = ordChecked[ordIdx];
+      document.getElementById('ordSlots').innerHTML = pl.map((cid, i) => {
+        const c = cid ? cmap[cid] : null;
+        const cls = 'slot' + (c?' filled':'') + (chk?(cid===st.answer[i]?' ok':' err'):'');
+        return `${i>0?'<span style="color:var(--pink);font-weight:900;">➔</span>':''}<div class="${cls}" data-rm="${i}"><div style="font-size:0.7rem;color:var(--muted);">步驟 ${i+1}</div><div style="font-weight:800;font-size:0.84rem;">${c?esc(c.label):'點下方卡片'}</div></div>`;
+      }).join('');
+      document.querySelectorAll('[data-rm]').forEach(el => el.addEventListener('click', () => { pl[Number(el.dataset.rm)] = null; ordChecked[ordIdx] = false; renderOrder(); }));
+      const used = new Set(pl.filter(Boolean));
+      document.getElementById('ordBank').innerHTML = ordBanks[ordIdx].filter(c => !used.has(c.id)).map(c =>
+        `<button class="chip" data-add="${c.id}" type="button">${esc(c.label)}<div style="font-size:0.7rem;color:var(--muted);">${esc(c.sub||'')}</div></button>`
+      ).join('') || '<span style="color:var(--muted);font-size:0.82rem;">卡片已全部填入空格！</span>';
+      document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+        const ei = pl.indexOf(null); if (ei >= 0) { pl[ei] = b.dataset.add; ordChecked[ordIdx] = false; renderOrder(); }
+      }));
+      const fb = document.getElementById('ordFb');
+      if (chk) {
+        const ok = pl.every((id, i) => id === st.answer[i]);
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'err');
+        fb.innerHTML = (ok ? '<strong>🎉 本關排序完全正確！</strong> ' : '<strong>❌ 部分順序有誤！</strong> ') + `<br/>💡 解析：${esc(st.explain)}`;
+      } else fb.className = 'feedback';
+      document.getElementById('ordNextBtn').style.display = (chk && ordIdx < STAGES.length - 1) ? 'inline-flex' : 'none';
+      document.getElementById('ordUploadBtn').style.display = ordFirst.every(v => v !== null) ? 'inline-flex' : 'none';
+    }
+    document.getElementById('ordCheckBtn').addEventListener('click', () => {
+      const st = STAGES[ordIdx], pl = ordPlaced[ordIdx];
+      if (pl.some(v => v === null)) { const fb=document.getElementById('ordFb'); fb.className='feedback show err'; fb.textContent='⚠️ 請將全部空格排滿再送出檢查！'; return; }
+      const ok = pl.every((id, i) => id === st.answer[i]);
+      ordChecked[ordIdx] = true;
+      if (ordFirst[ordIdx] === null) ordFirst[ordIdx] = ok;
+      renderOrder();
+    });
+    document.getElementById('ordClearBtn').addEventListener('click', () => { ordPlaced[ordIdx] = new Array(STAGES[ordIdx].answer.length).fill(null); ordChecked[ordIdx] = false; renderOrder(); });
+    document.getElementById('ordNextBtn').addEventListener('click', () => { if (ordIdx < STAGES.length - 1) { ordIdx++; renderOrder(); } });
+    document.getElementById('ordUploadBtn').addEventListener('click', async () => {
+      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      const fb = document.getElementById('ordFb');
+      if (!name) { fb.className='feedback show err'; fb.textContent='⚠️ 請先於上方輸入姓名！'; return; }
+      const results = ordFirst.map(Boolean), cc = results.filter(Boolean).length, acc = Math.round((cc / STAGES.length) * 100);
+      const mis = STAGES.filter((_,i)=>!results[i]).map(s=>s.shortName).join('、') || '✨ 全對';
+      const rec = { seat, name, results, correctCount: cc, accuracy: acc, durationSec: Math.floor((Date.now()-ordStart)/1000), misconception: mis };
+      saveLoc(LKEY_ORD, rec);
+      if (gasApiUrl) { try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ type:'pathway', ...rec }) }); } catch(_) {} }
+      fb.className='feedback show ok'; fb.textContent=`🎉 ${name} 的排序測驗（${cc}/${STAGES.length} 題正確，${acc}%）已送出至全班看板！`;
+    });
+
+    // --- MODE 3: 8-Blank Labeling Quiz (With Wrong-Count Analytics) ---
+    const LCFG = UNIT_CONFIG.labeling_quiz || { title:'8 格填圖測驗', items:[] };
+    const LITEMS = LCFG.items || [];
+    const LMAP = Object.fromEntries(LITEMS.map(it => [it.id, it]));
+    let lblBank = shuffle(LITEMS), lblPlaced = new Array(LITEMS.length).fill(null), lblSel = 0, lblChecked = false, lblFirst = null, lblStart = Date.now();
+    document.getElementById('lblMainTitle').textContent = `🩻 ${LCFG.title}`;
+    document.getElementById('lblLeftTitle').textContent = LCFG.left_panel_title || '區塊一（①～③ ＋ ⑦）';
+    document.getElementById('lblRightTitle').textContent = LCFG.right_panel_title || '區塊二（④～⑥ ＋ ⑧）';
+
+    function renderLabelQuiz() {
+      const makeSlotHtml = idx => {
+        const it = LITEMS[idx]; if (!it) return '';
+        const pid = lblPlaced[idx], pObj = pid ? LMAP[pid] : null;
+        const ok = lblChecked && pid === it.id, err = lblChecked && pid !== it.id;
+        const cls = 'lbl-slot' + (pObj?' filled':'') + (idx===lblSel&&!lblChecked?' sel':'') + (ok?' ok':'') + (err?' err':'');
+        return `<div class="${cls}" data-ls="${idx}"><div><strong style="color:#5eead4;">${esc(it.num)}</strong> <span style="font-size:0.76rem;color:var(--muted);">(${esc(it.hint)})</span></div><div style="text-align:right;"><strong style="color:#fff;">${pObj?esc(pObj.label):'點擊填入'}</strong>${err?`<div style="font-size:0.7rem;color:#fde047;">正解：${esc(it.label)}</div>`:''}</div></div>`;
+      };
+      document.getElementById('lblLeftSlots').innerHTML = [0,1,2,6].map(makeSlotHtml).join('');
+      document.getElementById('lblRightSlots').innerHTML = [3,4,5,7].map(makeSlotHtml).join('');
+      document.querySelectorAll('[data-ls]').forEach(el => el.addEventListener('click', () => {
+        const i = Number(el.dataset.ls);
+        if (lblPlaced[i]) { lblPlaced[i] = null; lblSel = i; lblChecked = false; } else { lblSel = i; }
+        renderLabelQuiz();
+      }));
+      const used = new Set(lblPlaced.filter(Boolean));
+      document.getElementById('lblBank').innerHTML = lblBank.filter(it => !used.has(it.id)).map(it =>
+        `<button class="chip" data-lc="${it.id}" type="button">${esc(it.label)}</button>`
+      ).join('') || '<span style="color:var(--muted);font-size:0.82rem;">全部 8 張標籤已填入，請點「✅ 送出 8 格填圖批改」！</span>';
+      document.querySelectorAll('[data-lc]').forEach(b => b.addEventListener('click', () => {
+        const target = (lblSel >= 0 && !lblPlaced[lblSel]) ? lblSel : lblPlaced.indexOf(null);
+        if (target >= 0) { lblPlaced[target] = b.dataset.lc; lblChecked = false; const nx = lblPlaced.indexOf(null); lblSel = nx >= 0 ? nx : -1; renderLabelQuiz(); }
+      }));
+    }
+    document.getElementById('lblCheckBtn').addEventListener('click', () => {
+      const fb = document.getElementById('lblFb');
+      if (lblPlaced.some(v => v === null)) { fb.className='feedback show err'; fb.textContent='⚠️ 請將全部 8 格填完再批改！'; return; }
+      lblChecked = true;
+      const res = LITEMS.map((it, i) => lblPlaced[i] === it.id);
+      if (!lblFirst) lblFirst = res;
+      const cc = res.filter(Boolean).length, wc = res.length - cc;
+      const missed = LITEMS.filter((_,i)=>!res[i]).map(it=>it.short).join('、');
+      fb.className = 'feedback show ' + (wc === 0 ? 'ok' : 'err');
+      fb.innerHTML = wc === 0 ? '<strong>🎉 全部 8 格完全正確（100 分）！</strong> 請點擊送出匯入全班看板！' : `<strong>📋 批改完成：答對 ${cc}/8 格，錯 ${wc} 題（${esc(missed)}）</strong>，紅框處已顯示正確答案！`;
+      document.getElementById('lblUploadBtn').style.display = 'inline-flex';
+      renderLabelQuiz();
+    });
+    document.getElementById('lblClearBtn').addEventListener('click', () => { lblPlaced.fill(null); lblSel=0; lblChecked=false; lblFirst=null; document.getElementById('lblFb').className='feedback'; document.getElementById('lblUploadBtn').style.display='none'; renderLabelQuiz(); });
+    document.getElementById('lblUploadBtn').addEventListener('click', async () => {
+      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      const fb = document.getElementById('lblFb');
+      if (!name) { fb.className='feedback show err'; fb.textContent='⚠️ 請先於上方輸入姓名！'; return; }
+      const results = lblFirst.slice(0, 8), cc = results.filter(Boolean).length, wc = 8 - cc, score = Number(((cc/8)*100).toFixed(1));
+      const wrongSummary = wc ? '錯：' + LITEMS.filter((_,i)=>!results[i]).map(it=>it.short).join('、') : '✨ 8格全對';
+      const rec = { seat, name, results, correctCount: cc, wrongCount: wc, score, durationSec: Math.floor((Date.now()-lblStart)/1000), wrongSummary };
+      saveLoc(LKEY_LBL, rec);
+      if (gasApiUrl) { try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ type:'labeling', ...rec }) }); } catch(_) {} }
+      fb.className='feedback show ok'; fb.textContent=`🎉 ${name} 的填圖成績（答對 ${cc}/8、錯 ${wc} 題）已計入全班錯題人數統計！`;
+    });
+
+    // --- Unified Class Dashboard Modal ---
+    async function syncCloud() {
+      if (!gasApiUrl) { renderDash(); return; }
+      try {
+        const sep = gasApiUrl.includes('?') ? '&' : '?';
+        const d = await (await fetch(`${gasApiUrl}${sep}type=admin_summary&_t=${Date.now()}`, { redirect:'follow' })).json();
+        if (d.ok) cloudData = d;
+      } catch(_) {}
+      renderDash();
+    }
+    const getList = (key, locKey) => (cloudData[key] && cloudData[key].records && cloudData[key].records.length) ? cloudData[key].records : getLoc(locKey);
+    function renderDash() {
+      document.querySelectorAll('#dashTabs button').forEach(b => b.className = 'btn ' + (b.dataset.dt===dashTab?'primary':'outline'));
+      const box = document.getElementById('dashContent');
+      if (dashTab === 'label') {
+        const list = getList('labeling', LKEY_LBL), n = list.length;
+        const wc = [0,0,0,0,0,0,0,0], wNames = [[],[],[],[],[],[],[],[]];
+        list.forEach(r => (r.results||[]).slice(0,8).forEach((ok,i)=>{ if(!ok){ wc[i]++; wNames[i].push(r.name); } }));
+        const ranked = LITEMS.map((it,i)=>({ it, w:wc[i], pct:n?Math.round((wc[i]/n)*100):0, names:wNames[i] })).sort((a,b)=>b.w-a.w);
+        box.innerHTML = `<div class="grid-4"><div class="kpi"><div>作答人數</div><div class="k-v" style="color:var(--teal);">${n} 人</div></div><div class="kpi"><div>平均得分</div><div class="k-v" style="color:var(--green);">${n?(list.reduce((a,r)=>a+Number(r.score||0),0)/n).toFixed(1):'--'} 分</div></div><div class="kpi"><div>🚨 錯題最多</div><div class="k-v" style="color:#ff7b93;font-size:1rem;">${ranked[0]&&ranked[0].w>0?`${ranked[0].it.short}(錯${ranked[0].w}人)`:'無錯題'}</div></div><div class="kpi"><div>8 格全對</div><div class="k-v">${list.filter(r=>r.wrongCount===0).length} 人</div></div></div>` +
+          `<div class="grid-2">${ranked.map(x=>`<div style="background:rgba(30,41,59,0.85);border-left:4px solid ${x.pct>=30?'#ff3b5c':(x.pct>=15?'#facc15':'#4ade80')};border-radius:9px;padding:8px 10px;font-size:0.82rem;"><div style="display:flex;justify-content:space-between;"><strong>${esc(x.it.short)}</strong><strong>錯 ${x.w} 人 (${x.pct}%)</strong></div><div style="font-size:0.74rem;color:var(--muted);margin-top:3px;">答錯名單：${x.names.length?esc(x.names.join('、')):'全員答對！'}</div></div>`).join('')}</div>` +
+          (n ? `<table><thead><tr><th>座號</th><th>姓名</th>${LITEMS.map(it=>`<th>${it.num}</th>`).join('')}<th>錯題數</th><th>得分</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.results||[]).slice(0,8).map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:#ff7b93;font-weight:800;">錯${r.wrongCount}題</td><td>${r.score}</td></tr>`).join('')}</tbody></table>` : '');
+      } else if (dashTab === 'order') {
+        const list = getList('pathway', LKEY_ORD), n = list.length;
+        box.innerHTML = n ? `<table><thead><tr><th>座號</th><th>姓名</th>${STAGES.map(s=>`<th>${esc(s.shortName)}</th>`).join('')}<th>正確率</th><th>診斷</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.results||[]).map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:var(--pink);font-weight:800;">${r.accuracy}%</td><td>${esc(r.misconception)}</td></tr>`).join('')}</tbody></table>` : '<p style="text-align:center;color:var(--muted);padding:20px;">尚無排序測驗紀錄，可點上方「🧪 預覽 20 人示範數據」。</p>';
+      } else {
+        const list = getList('experiment', LKEY_EXP), n = list.length;
+        box.innerHTML = n ? `<table><thead><tr><th>座號</th><th>姓名</th><th>第1次</th><th>第2次</th><th>第3次</th><th>第4次</th><th>第5次</th><th>平均</th><th>第5-第1</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.times||[]).map(t=>`<td>${t}</td>`).join('')}<td style="color:var(--green);font-weight:800;">${r.avg}</td><td>${r.diff51}</td></tr>`).join('')}</tbody></table>` : '<p style="text-align:center;color:var(--muted);padding:20px;">尚無實驗數據。</p>';
+      }
+    }
+
+    function openDash(t) { dashTab = t || dashTab; document.getElementById('dashModal').classList.add('open'); syncCloud(); }
+    document.getElementById('openDashBtn').addEventListener('click', () => openDash());
+    document.getElementById('ordOpenDashBtn').addEventListener('click', () => openDash('order'));
+    document.getElementById('lblOpenDashBtn').addEventListener('click', () => openDash('label'));
+    document.getElementById('closeDashBtn').addEventListener('click', () => document.getElementById('dashModal').classList.remove('open'));
+    document.querySelectorAll('#dashTabs button').forEach(b => b.addEventListener('click', () => { dashTab = b.dataset.dt; renderDash(); }));
+    document.getElementById('dashRefreshBtn').addEventListener('click', syncCloud);
+    document.getElementById('dashDemoBtn').addEventListener('click', () => {
+      const names = ['陳品睿','林宥廷','黃語彤','張子軒','李品妍','王冠宇','吳思妤','劉承翰','蔡宜臻','楊柏翰','許芷晴','鄭宇辰','謝心語','郭秉宸','曾詠晴','洪楷翔','邱沛珊','周彥廷','徐子晴','孫浩宇'];
+      cloudData.labeling.records = names.map((nm,i)=>{ const r=[i%10!==0,i%7!==1,i%5!==2,i%4!==0,i%3!==1,i%3!==2,i%4!==1,i%4!==1]; const cc=r.filter(Boolean).length; return { seat:`${i+1}號`, name:nm, results:r, correctCount:cc, wrongCount:8-cc, score:Number(((cc/8)*100).toFixed(1)) }; });
+      cloudData.pathway.records = names.map((nm,i)=>{ const r=[i%6!==0,i%8!==1,i%4!==2,i%3!==0]; const cc=r.filter(Boolean).length; return { seat:`${i+1}號`, name:nm, results:r, correctCount:cc, accuracy:Math.round((cc/4)*100), misconception:cc===4?'✨全對':'部分順序有誤' }; });
+      cloudData.experiment.records = names.map((nm,i)=>{ const sv=expCfg.sample_values||[240,225,212,200,190]; const ts=sv.map(v=>Math.round(v+(i%5)*6)); const avg=Number((ts.reduce((a,b)=>a+b,0)/5).toFixed(1)); return { seat:`${i+1}號`, name:nm, times:ts, avg, diff51:ts[4]-ts[0] }; });
+      renderDash();
+    });
+    document.getElementById('dashCsvBtn').addEventListener('click', () => {
+      const list = getList('labeling', LKEY_LBL); if (!list.length) return;
+      const wc = [0,0,0,0,0,0,0,0]; list.forEach(r => (r.results||[]).slice(0,8).forEach((ok,i)=>{ if(!ok) wc[i]++; }));
+      const rows = ['題號部位,錯題人數,錯誤率(%)', ...LITEMS.map((it,i)=>`${it.short},${wc[i]},${((wc[i]/list.length)*100).toFixed(1)}%`), '', '座號,姓名,錯題數,得分', ...list.map(r=>`${r.seat},${r.name},${r.wrongCount},${r.score}`)];
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\r\n')],{type:'text/csv;charset=utf-8;'})); a.download = `${UNIT_CONFIG.title}_錯題人數統計.csv`; a.click();
+    });
+
+    // Boot
+    const ps = new URLSearchParams(window.location.search);
+    if (ps.get('api') && ps.get('api').startsWith('https://script.google.com/')) { gasApiUrl = ps.get('api').trim(); localStorage.setItem(STORAGE_API, gasApiUrl); }
+    else gasApiUrl = (localStorage.getItem(STORAGE_API) || '').trim();
+    renderOrder(); renderLabelQuiz();
+    if (['exp','order','label'].includes(ps.get('mode'))) setMode(ps.get('mode'));
+  </script>
+</body>
+</html>

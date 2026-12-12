@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>食物鏈與食物網（交互作用與生物放大）｜學生互動實驗室 × 排序遊戲 × 填圖錯題診斷</title>
+  <style>
+    :root {
+      --bg:#0b1120; --card:rgba(18,26,42,0.95); --text:#f8fafc; --muted:#94a3b8;
+      --blue:#38bdf8; --green:#4ade80; --pink:#f472b6; --teal:#2dd4bf; --amber:#facc15; --red:#ff3b5c;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif; background:radial-gradient(circle at 50% 0%,#172554 0%,#0b1120 68%); color:var(--text); min-height:100vh; padding-bottom:40px; }
+    header { background:rgba(10,15,28,0.96); border-bottom:1px solid rgba(255,255,255,0.12); padding:12px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    header h1 { font-size:1.15rem; color:#fff; }
+    header p { font-size:0.76rem; color:var(--muted); }
+    .bar { background:rgba(15,23,42,0.94); border-bottom:1px solid rgba(255,255,255,0.1); padding:9px 18px; display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; }
+    .mode-switch { display:inline-flex; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:4px; gap:4px; flex-wrap:wrap; }
+    .mode-btn { border:none; background:transparent; color:var(--muted); padding:7px 15px; border-radius:999px; font-size:0.86rem; font-weight:700; cursor:pointer; font-family:inherit; }
+    .mode-btn.act-exp { background:linear-gradient(135deg,#22c55e,#16a34a); color:#052e16; }
+    .mode-btn.act-ord { background:linear-gradient(135deg,#f472b6,#ec4899); color:#2b0518; }
+    .mode-btn.act-lbl { background:linear-gradient(135deg,#2dd4bf,#0d9488); color:#042f2e; }
+    .student-bar { display:inline-flex; gap:6px; align-items:center; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:4px 10px; }
+    .student-bar input { background:transparent; border:none; color:#fff; outline:none; font-size:0.84rem; font-weight:700; }
+    .wrap { max-width:980px; margin:18px auto; padding:0 16px; }
+    .panel { display:none; background:var(--card); border:1px solid rgba(255,255,255,0.14); border-radius:18px; padding:20px 22px; box-shadow:0 18px 50px rgba(0,0,0,0.6); }
+    .panel.active { display:block; }
+    .btn { display:inline-flex; align-items:center; gap:5px; padding:8px 14px; border-radius:9px; border:none; font-size:0.84rem; font-weight:700; cursor:pointer; font-family:inherit; }
+    .btn.primary { background:linear-gradient(135deg,#38bdf8,#2563eb); color:#fff; }
+    .btn.green { background:linear-gradient(135deg,#22c55e,#16a34a); color:#052e16; }
+    .btn.pink { background:linear-gradient(135deg,#f472b6,#ec4899); color:#2b0518; }
+    .btn.teal { background:linear-gradient(135deg,#2dd4bf,#0d9488); color:#042f2e; }
+    .btn.outline { background:rgba(255,255,255,0.08); color:#f8fafc; border:1px solid rgba(255,255,255,0.18); }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; justify-content:center; }
+    .grid-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:14px 0; }
+    .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:12px 0; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin:12px 0; }
+    .trial-box { background:rgba(255,255,255,0.04); border:1px solid rgba(74,222,128,0.35); border-radius:12px; padding:10px; text-align:center; }
+    .trial-box input { width:100%; background:#0b1120; border:1px solid rgba(255,255,255,0.22); border-radius:8px; color:#fff; font-size:1.1rem; font-weight:800; text-align:center; padding:6px; margin-top:6px; }
+    .kpi { background:rgba(15,23,42,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:10px; text-align:center; }
+    .kpi .k-v { font-size:1.35rem; font-weight:800; margin-top:3px; color:var(--blue); }
+    .slots-wrap { display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:rgba(10,15,28,0.75); border:1px dashed rgba(244,114,182,0.45); border-radius:12px; padding:12px; margin:10px 0; min-height:78px; }
+    .slot { flex:1 1 115px; min-height:62px; background:rgba(255,255,255,0.04); border:1.5px dashed rgba(148,163,184,0.4); border-radius:10px; padding:6px; text-align:center; cursor:pointer; }
+    .slot.filled { border-style:solid; border-color:var(--pink); background:rgba(236,72,153,0.15); }
+    .slot.ok { border-color:var(--green)!important; background:rgba(34,197,94,0.2)!important; }
+    .slot.err { border-color:var(--red)!important; background:rgba(239,68,68,0.22)!important; }
+    .bank { display:flex; flex-wrap:wrap; gap:8px; padding:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; margin:10px 0; }
+    .chip { background:#1e293b; border:1.5px solid rgba(56,189,248,0.5); color:#fff; border-radius:9px; padding:7px 12px; font-size:0.84rem; font-weight:700; cursor:pointer; }
+    .chip:hover { border-color:var(--amber); }
+    .feedback { padding:11px 14px; border-radius:11px; margin:10px 0; font-size:0.86rem; line-height:1.5; display:none; }
+    .feedback.show { display:block; }
+    .feedback.ok { background:rgba(34,197,94,0.16); border:1px solid var(--green); color:#dcfce7; }
+    .feedback.err { background:rgba(239,68,68,0.16); border:1px solid var(--red); color:#fee2e2; }
+    .lbl-card { background:rgba(15,23,42,0.85); border:1px solid rgba(45,212,191,0.3); border-radius:14px; padding:12px; }
+    .lbl-slot { background:rgba(15,23,42,0.92); border:1.8px dashed rgba(45,212,191,0.6); border-radius:10px; padding:8px 10px; margin-bottom:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .lbl-slot.sel { border-style:solid; border-color:var(--amber); box-shadow:0 0 10px rgba(250,204,21,0.4); }
+    .lbl-slot.filled { border-style:solid; border-color:var(--teal); background:rgba(13,148,136,0.22); }
+    .lbl-slot.ok { border-color:var(--green)!important; background:rgba(34,197,94,0.22)!important; }
+    .lbl-slot.err { border-color:var(--red)!important; background:rgba(239,68,68,0.24)!important; }
+    .modal-bg { position:fixed; inset:0; background:rgba(5,10,22,0.9); display:none; align-items:center; justify-content:center; z-index:70; padding:16px; }
+    .modal-bg.open { display:flex; }
+    .dash { background:#0f172a; border:1px solid rgba(56,189,248,0.45); border-radius:18px; width:min(98vw,1080px); max-height:92vh; overflow-y:auto; padding:18px 20px; }
+    table { width:100%; border-collapse:collapse; font-size:0.8rem; margin-top:10px; }
+    th, td { padding:7px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.08); white-space:nowrap; }
+    th { background:rgba(30,41,59,0.9); color:#7dd3fc; }
+    @media (max-width:760px) { .grid-5,.grid-4,.grid-2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1 id="labTitle"></h1><p id="labSub"></p></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn primary" id="openDashBtn" type="button">📊 全班統計與錯題人數看板</button>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="mode-switch">
+      <button class="mode-btn act-exp" data-mode="exp">📏 實驗五次登錄</button>
+      <button class="mode-btn" data-mode="order">🧠 科學路徑排序遊戲</button>
+      <button class="mode-btn" data-mode="label">🩻 8 格圖解填圖測驗</button>
+    </div>
+    <div class="student-bar">
+      <span>👤</span>
+      <input id="seatInput" style="width:66px;" placeholder="座號" maxlength="10" />
+      <input id="nameInput" style="width:108px;" placeholder="請輸入姓名" maxlength="16" />
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- MODE 1: 5-Trial Experiment Logger -->
+    <section class="panel active" id="panel-exp">
+      <h2 id="expTitle" style="color:var(--green);"></h2>
+      <p id="expDesc" style="font-size:0.86rem; color:var(--muted); margin-top:4px;"></p>
+      <div class="grid-5" id="expInputs"></div>
+      <div class="grid-4">
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">五次平均</div><div class="k-v" id="expAvg" style="color:var(--green);">--</div></div>
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">標準差 SD</div><div class="k-v" id="expSd">--</div></div>
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">第 5 － 第 1 次</div><div class="k-v" id="expDiff">--</div></div>
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">趨勢判讀</div><div class="k-v" id="expHint" style="font-size:0.86rem;color:var(--amber);">輸入 5 次計算</div></div>
+      </div>
+      <div class="feedback" id="expMsg"></div>
+      <div class="btn-row">
+        <button class="btn green" id="uploadExpBtn" type="button">☁️ 上傳五次數據至全班看板</button>
+        <button class="btn outline" id="fillSampleBtn" type="button">🧪 填入範例數值</button>
+        <button class="btn outline" id="clearExpBtn" type="button">🧹 清空</button>
+      </div>
+    </section>
+
+    <!-- MODE 2: 4-Stage Ordering Game -->
+    <section class="panel" id="panel-order">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="color:var(--pink);">🧠 科學流程／路徑排序大挑戰（4 關）</h2>
+        <button class="btn outline" id="ordOpenDashBtn" type="button" style="border-color:var(--pink); color:#fbcfe8;">📊 查看全班正確率</button>
+      </div>
+      <div class="grid-4" id="ordTabs"></div>
+      <div style="background:rgba(15,23,42,0.85); border:1px solid rgba(244,114,182,0.3); border-radius:12px; padding:12px;">
+        <strong id="ordTitle" style="font-size:1rem; color:#fff;"></strong>
+        <p id="ordDesc" style="font-size:0.85rem; color:#cbd5e1; margin-top:4px;"></p>
+        <div id="ordTrap" style="font-size:0.78rem; color:var(--amber); margin-top:4px;"></div>
+      </div>
+      <div class="slots-wrap" id="ordSlots"></div>
+      <div class="bank" id="ordBank"></div>
+      <div class="feedback" id="ordFb"></div>
+      <div class="btn-row">
+        <button class="btn pink" id="ordCheckBtn" type="button">✅ 送出本關排序檢查</button>
+        <button class="btn outline" id="ordClearBtn" type="button">🧹 清空重排</button>
+        <button class="btn green" id="ordNextBtn" type="button" style="display:none;">➡️ 下一關</button>
+        <button class="btn primary" id="ordUploadBtn" type="button" style="display:none;">☁️ 送出 4 關成績至全班看板</button>
+      </div>
+    </section>
+
+    <!-- MODE 3: 8-Blank Labeling Quiz -->
+    <section class="panel" id="panel-label">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 id="lblMainTitle" style="color:var(--teal);"></h2>
+        <button class="btn outline" id="lblOpenDashBtn" type="button" style="border-color:var(--teal); color:#99f6e4;">🚨 查看各題錯題人數統計</button>
+      </div>
+      <div class="lbl-card" style="margin:12px 0; padding:12px; background:linear-gradient(135deg,#081d18,#161b34); border:1px solid rgba(74,222,128,0.42);">
+        <div style="font-size:0.86rem; font-weight:700; color:#86efac; margin-bottom:8px; text-align:center;">🕸️ 草原食物網 × 五大交互作用 × 生態穩定度與生物放大效應 8 格圖解（請依 ①～⑧ 填圖）</div>
+        <svg viewBox="0 0 880 340" style="width:100%; height:auto; max-height:340px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="880" height="340" rx="14" fill="#07101e"/>
+
+          <!-- Left: Food Web Diagram (①-④) -->
+          <rect x="14" y="14" width="442" height="312" rx="12" fill="#0c2026" stroke="#4ade80" stroke-width="2"/>
+          <text x="235" y="36" fill="#86efac" font-size="13.5" font-weight="bold" text-anchor="middle">🕸️ 草原食物網結構與能量流向（①～④）</text>
+
+          <!-- Arrows (② 被吃 → 吃者) -->
+          <g stroke="#facc15" stroke-width="2.5">
+            <line x1="205" y1="252" x2="108" y2="196"/><line x1="235" y1="252" x2="235" y2="196"/><line x1="265" y1="252" x2="360" y2="196"/>
+            <line x1="108" y1="158" x2="165" y2="108"/><line x1="235" y1="158" x2="185" y2="108"/>
+            <line x1="245" y1="158" x2="320" y2="108"/><line x1="360" y1="158" x2="335" y2="108"/>
+            <line x1="220" y1="86" x2="285" y2="86"/>
+          </g>
+          <!-- Nodes -->
+          <!-- ① Producer -->
+          <rect x="145" y="252" width="180" height="44" rx="10" fill="#14532d" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="235" y="279" fill="#fff" font-size="13.5" font-weight="bold" text-anchor="middle">🌾 ① 綠色青草(起點)</text>
+          <!-- ③ Primary Consumers -->
+          <rect x="34"  y="158" width="112" height="38" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/><text x="90"  y="182" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">🦗 ③ 蝗蟲</text>
+          <rect x="176" y="158" width="118" height="38" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/><text x="235" y="182" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">🐀 ③ 田鼠</text>
+          <rect x="320" y="158" width="112" height="38" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/><text x="376" y="182" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">🐇 ③ 野兔</text>
+          <!-- ④ Secondary / Top (Snake & Eagle) -->
+          <rect x="108" y="64"  width="112" height="44" rx="10" fill="#7c2d12" stroke="#fb923c" stroke-width="2"/><text x="164" y="91"  fill="#fff" font-size="12.5" font-weight="bold" text-anchor="middle">🐍 蛇</text>
+          <rect x="285" y="64"  width="145" height="44" rx="10" fill="#881337" stroke="#fb7185" stroke-width="2.5"/><text x="357" y="91"  fill="#fff" font-size="12.5" font-weight="bold" text-anchor="middle">🦅 ④ 老鷹(頂端)</text>
+          <text x="252" y="77" fill="#fde047" font-size="10.5" font-weight="bold" text-anchor="middle">捕食兼競爭!</text>
+          <text x="235" y="314" fill="#fde047" font-size="11.5" font-weight="bold" text-anchor="middle">② 箭頭方向必為【被吃者 → 吃者】(代表能量流向!)</text>
+
+          <!-- Right: Interactions (⑤, ⑥), Stability (⑦), Biomagnification (⑧) -->
+          <rect x="470" y="14" width="396" height="150" rx="12" fill="#181636" stroke="#c084fc" stroke-width="2"/>
+          <text x="668" y="36" fill="#e9d5ff" font-size="13.5" font-weight="bold" text-anchor="middle">🤝 生物間五大交互作用（⑤・⑥）</text>
+          <rect x="486" y="48" width="176" height="100" rx="10" fill="#064e3b" stroke="#4ade80" stroke-width="1.8"/>
+          <text x="574" y="72" fill="#86efac" font-size="13" font-weight="bold" text-anchor="middle">⑤ 雙贏(＋／＋)</text>
+          <text x="574" y="96" fill="#fff" font-size="11.5" text-anchor="middle">小丑魚與海葵</text>
+          <text x="574" y="116" fill="#fff" font-size="11.5" text-anchor="middle">豆科植物與根瘤菌</text>
+          <text x="574" y="138" fill="#fde047" font-size="10.5" text-anchor="middle">另：印魚鯊魚＝片利(+0)</text>
+
+          <rect x="676" y="48" width="176" height="100" rx="10" fill="#7f1d1d" stroke="#f87171" stroke-width="1.8"/>
+          <text x="764" y="72" fill="#fecaca" font-size="13" font-weight="bold" text-anchor="middle">⑥ 寄生(+-)與競爭(--)</text>
+          <text x="764" y="96" fill="#fff" font-size="11.5" text-anchor="middle">菟絲子/蛔蟲＝寄生</text>
+          <text x="764" y="116" fill="#fff" font-size="11.5" text-anchor="middle">獅與鬣狗＝競爭</text>
+          <text x="764" y="138" fill="#fde047" font-size="10.5" text-anchor="middle">捕食(+-)直接獵殺取食</text>
+
+          <rect x="470" y="176" width="396" height="150" rx="12" fill="#231424" stroke="#fb7185" stroke-width="2"/>
+          <text x="668" y="198" fill="#fda4af" font-size="13.5" font-weight="bold" text-anchor="middle">⚖️ 穩定度 ⑦ × ☠️ 生物放大 ⑧</text>
+          <rect x="486" y="210" width="176" height="102" rx="10" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.8"/>
+          <text x="574" y="238" fill="#93c5fd" font-size="13" font-weight="bold" text-anchor="middle">⑦ 食物網越複雜</text>
+          <text x="574" y="264" fill="#fde047" font-size="13.5" font-weight="bold" text-anchor="middle">生態系越穩定！</text>
+          <text x="574" y="292" fill="#cbd5e1" font-size="10.5" text-anchor="middle">替代食物多・緩衝衝擊</text>
+
+          <rect x="676" y="210" width="176" height="102" rx="10" fill="#4c0519" stroke="#fb7185" stroke-width="1.8"/>
+          <text x="764" y="236" fill="#fda4af" font-size="13" font-weight="bold" text-anchor="middle">☠️ ⑧ 難分解毒素累積</text>
+          <text x="764" y="260" fill="#fff" font-size="11.5" text-anchor="middle">藻→蝦→魚→鮪魚/老鷹</text>
+          <text x="764" y="286" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">頂端消費者濃度最高!</text>
+        </svg>
+      </div>
+      <div class="grid-2">
+        <div class="lbl-card">
+          <strong id="lblLeftTitle" style="color:#99f6e4; display:block; margin-bottom:10px;"></strong>
+          <div id="lblLeftSlots"></div>
+        </div>
+        <div class="lbl-card">
+          <strong id="lblRightTitle" style="color:#7dd3fc; display:block; margin-bottom:10px;"></strong>
+          <div id="lblRightSlots"></div>
+        </div>
+      </div>
+      <div style="font-size:0.8rem; color:#fde047; margin-top:6px;">🏷️ 名詞牌庫（點選標籤即可依序填入選中空格；點已填空格可收回）：</div>
+      <div class="bank" id="lblBank"></div>
+      <div class="feedback" id="lblFb"></div>
+      <div class="btn-row">
+        <button class="btn teal" id="lblCheckBtn" type="button">✅ 送出 8 格填圖批改</button>
+        <button class="btn primary" id="lblUploadBtn" type="button" style="display:none;">☁️ 送出至全班錯題人數統計</button>
+        <button class="btn outline" id="lblClearBtn" type="button">🧹 清空重填</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Unified Class Dashboard Modal -->
+  <div class="modal-bg" id="dashModal">
+    <div class="dash">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h2 style="font-size:1.15rem;">📊 全班即時統計看板（實驗趨勢 × 路徑正確率 × 填圖錯題人數）</h2>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn outline" id="dashRefreshBtn" type="button">⟳ 同步雲端</button>
+          <button class="btn outline" id="dashDemoBtn" type="button">🧪 預覽 20 人示範數據</button>
+          <button class="btn outline" id="dashCsvBtn" type="button">📥 匯出錯題 CSV</button>
+          <button class="btn outline" id="closeDashBtn" type="button" style="border-color:var(--red); color:#ff7b93;">✕ 關閉</button>
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:flex-start; margin-bottom:12px;" id="dashTabs">
+        <button class="btn primary" data-dt="label" type="button">🩻 填圖各題錯題人數</button>
+        <button class="btn outline" data-dt="order" type="button">🧠 排序測驗正確率</button>
+        <button class="btn outline" data-dt="exp" type="button">📏 實驗五次趨勢</button>
+      </div>
+      <div id="dashContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const UNIT_CONFIG = {"unit_id": "bio7b-ch5-2-food-web", "grade": "國中自然科學第二冊（七下生物）", "chapter": "第 5 章 生態系｜5-2 食物鏈、食物網與生物間交互作用", "title": "食物鏈與食物網（交互作用與生物放大）", "subtitle": "科技輔助自主學習四學模式公開授課完整套件", "comic_theme": "森林食物網大偵探：誰吃誰與物種連動效應", "teacher_placeholder": "____________", "class_placeholder": "七年 ____ 班", "online_urls": {"portal": "https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/", "lab": "https://otterlin.github.io/bio7-srl-hub/foodweb-lab/"}, "learning_objectives": ["能正確繪製與判讀食物鏈（必由【生產者】起頭，箭頭由【被吃者指向吃者】，代表能量與物質流動方向），並理解多條食物鏈交織成【食物網】。", "能區分生物間五大交互作用：【捕食（＋／－）】、【競爭（－／－）】、【寄生（＋／－）】、【互利共生（＋／＋）】與【片利共生（＋／0）】，並能判斷同一食物網內兩物種可同時兼具捕食與競爭關係。", "能推論食物網中移除某物種後的連鎖波動，理解【食物網越複雜、生態系越穩定】，並能說明不易分解重金屬或農藥造成的【生物放大（累積）效應】。"], "misconceptions": [{"myth": "畫食物鏈時，箭頭應該從「獵食者（老鷹）」指向「獵物（蛇）」表示老鷹去吃蛇？", "truth": "方向畫反了！食物鏈的箭頭代表【能量與養分的流向】，必須永遠由【被吃者指向吃者】，正確寫法是「草 → 鼠 → 蛇 → 老鷹」！"}, {"myth": "食物網中兩種動物之間只能有一種交互作用（不是捕食就是競爭）？", "truth": "錯！例如老鷹既吃蛇（捕食關係），又跟蛇一樣吃田鼠（共同搶食田鼠＝競爭關係），因此兩種生物在複雜食物網中可以【同時兼具捕食與競爭】！"}, {"myth": "農藥 DDT 或重金屬汞進入水域食物鏈後，體內毒素濃度最高的是最底層的浮游藻類？", "truth": "完全相反！不易被生物分解排出的脂溶性毒素會隨食物鏈逐層累積濃縮，稱為【生物放大效應】，因此位在【最高階消費者（如大型掠食魚、老鷹、人類）】體內毒素濃度最高！"}], "four_learning_flow": [{"phase": "學生自學", "minutes": 5, "color": "#0284C7", "title": "食物網偵探・箭頭方向定標", "student_action": "閱讀《森林食物網大偵探》彩漫，確認「草→蝗蟲→青蛙→蛇→老鷹」箭頭指向意義，預測移除所有狼與鷹後草原野兔數量的變化並定標。", "teacher_action": "以「美國黃石公園重引灰狼反而讓森林與河流復活」真實生態奇蹟導入食物網連動效應。"}, {"phase": "組內共學", "minutes": 18, "color": "#16A34A", "title": "移除天敵後五季野兔族群波動實測", "student_action": "模擬草原移除天敵後 5 個季度（①移除前、②第1季、③第2季、④第3季、⑤第4季）野兔數量的「暴增→草被吃光→飢荒驟降」數據，登錄互動實驗室上傳全班看板分析！", "teacher_action": "巡視引導討論「為何失去天敵對野兔長期而言反而有害？」，對照簡單食物鏈 vs. 複雜食物網的緩衝能力。"}, {"phase": "組間互學", "minutes": 12, "color": "#7C3AED", "title": "食物網排序挑戰 × 8 格食物網與共生填圖", "student_action": "挑戰 4 關「草原食物鏈箭頭／四大交互作用配對／移除天敵連鎖波動／生物放大陷阱排序」與「8 格食物網填圖測驗」，依錯題人數跨組破解。", "teacher_action": "大螢幕投影全班排序正確率與「各題錯題人數」，聚焦「箭頭＝被吃→吃者」與「頂端消費者毒素最高」。"}, {"phase": "教師導學", "minutes": 10, "color": "#D97706", "title": "高錯題收斂・無毒飲食與永續漁業遷移", "student_action": "運用生物放大效應討論「為何孕婦與兒童不宜常吃大型掠食深海魚（如鮪魚／鯊魚）？」，並設計守護校園食物網行動，完成自評。", "teacher_action": "針對看板紅字高錯題收斂講解，連結永續海鮮選擇指南與友善無毒農業。"}], "observation_dimensions": [{"title": "維度一：自主定標自學", "desc": "學生能正確判讀能量箭頭方向，並預測移除天敵對食物網產生的連鎖效應。"}, {"title": "維度二：族群波動模擬共學", "desc": "小組合作登錄 5 季野兔數量波動曲線並上傳看板，論證過度繁殖導致草場枯竭的因果。"}, {"title": "維度三：食物網排序與錯題互學", "desc": "能透過排序遊戲與 8 格食物網填圖錯題看板，主動破解箭頭方向、雙重關係與生物放大迷思。"}, {"title": "維度四：食安與永續漁業反思", "desc": "能將生物放大效應遷移至日常飲食安全與永續海洋保育行動。"}], "discussion_prompts": ["學生在複雜草原食物網中同時辨認「老鷹與蛇兼具捕食與競爭關係」時，運用哪種視覺標註最容易突破盲點？", "「8 格食物網、交互作用與生物放大填圖錯題人數看板」顯示哪一種共生類型（互利／片利／寄生）最常混淆？", "透過五季野兔「40→85→160→110→45」暴起暴落曲線，學生能否深刻理解天敵對維持生態平衡的正向價值？", "如何結合台灣農田猛禽（如黑翅鳶、領角鴞）取代老鼠藥的真實案例，加深生物放大效應的環境素養？"], "experiment": {"name": "草原移除天敵後五個季度野兔族群暴增與回落模擬（隻）", "unit_label": "隻", "instruction": "記錄草原移除所有老鷹與狼後 5 個季度（①移除前基準、②第1季、③第2季高峰、④第3季草源枯竭、⑤第4季飢荒崩盤）之野兔族群數量（隻），上傳互動實驗室分析食物網牽一髮動全身的連鎖效應！", "sample_values": [40, 85, 160, 110, 45], "trend_hint": "缺乏天敵導致野兔暴增至 160 隻啃光草地，接著反因飢荒崩跌回 45 隻，證實天敵是生態平衡守護者！"}, "ordering_stages": [{"id": "Q1", "shortName": "Q1 食物鏈能量箭頭", "title": "關卡 1 / 4｜🌾 草原食物鏈「被吃 → 吃者」正確順序（5 步）", "desc": "箭頭永遠代表能量流向（從被吃的指向吃的）！請排出這條完整草原食物鏈的 5 個營養階層！", "trapNote": "💡 必背起點：每一條捕食食物鏈都必須由【生產者（植物／藻類）】出發！", "answer": ["grass", "locust", "frog", "snake", "eagle"], "cards": [{"id": "grass", "label": "🌾 綠色青草（生產者）", "sub": "行光合作用固定太陽能（起點！）"}, {"id": "locust", "label": "🦗 蝗蟲（初級消費者）", "sub": "草食動物直接吃青草"}, {"id": "frog", "label": "🐸 青蛙（次級消費者）", "sub": "肉食動物捕食蝗蟲"}, {"id": "snake", "label": "🐍 蛇（三級消費者）", "sub": "捕食青蛙（能量繼續上移）"}, {"id": "eagle", "label": "🦅 老鷹（最高階消費者）", "sub": "位於食物鏈頂端・無天敵"}], "explain": "正確食物鏈：青草 → 蝗蟲 → 青蛙 → 蛇 → 老鷹（箭頭方向＝能量由被吃者流向吃者）！"}, {"id": "Q2", "shortName": "Q2 五大交互作用", "title": "關卡 2 / 4｜🤝 生物間五大交互作用由「雙贏」排到「兩敗俱傷」（5 步）", "desc": "自然界生物相處有五種經典關係！請依「雙方皆利(++) → 一利一無影響(+0) → 一利一害(+-) → 雙方皆不利(--)」排出 5 步！", "trapNote": "", "answer": ["mutual", "commen", "parasite", "predation", "compete"], "cards": [{"id": "mutual", "label": "💖 互利共生（＋／＋）", "sub": "小丑魚＆海葵、豆科＆根瘤菌、地衣"}, {"id": "commen", "label": "🐟 片利共生（＋／0）", "sub": "印魚吸附鯊魚搭便車、附生蘭花"}, {"id": "parasite", "label": "🦟 寄生（＋／－，通常不立即致死）", "sub": "菟絲子寄生他樹、蛔蟲、跳蚤"}, {"id": "predation", "label": "🦁 捕食（＋／－，直接獵殺取食）", "sub": "獅子捕羚羊、瓢蟲吃蚜蟲"}, {"id": "compete", "label": "⚔️ 競爭（－／－，搶奪相同資源）", "sub": "獅與鬣狗搶獵物、農田雜草搶陽光"}], "explain": "五大交互作用：互利(++)、片利(+0)、寄生(+-)、捕食(+-)、競爭(--)！"}, {"id": "Q3", "shortName": "Q3 生物放大效應", "title": "關卡 3 / 4｜☠️ 重金屬／農藥沿海洋食物鏈「生物放大」過程（5 步）", "desc": "工廠排放極微量的重金屬汞入海，為什麼最後大型鮪魚與人類體內竟測出超標數萬倍劇毒？請排 5 步！", "trapNote": "", "answer": ["hg_water", "algae_ab", "small_f", "big_tuna", "human_top"], "cards": [{"id": "hg_water", "label": "🏭 微量重金屬汞／DDT 排入海洋", "sub": "脂溶性・極難被生物分解排出"}, {"id": "algae_ab", "label": "🌿 浮游藻類吸收累積微量毒素", "sub": "進入水域食物鏈第 1 層"}, {"id": "small_f", "label": "🦐 小蝦與小魚吃進大量藻類", "sub": "毒素無法排出開始倍增濃縮"}, {"id": "big_tuna", "label": "🐟 大型掠食鮪魚吃下成千小魚", "sub": "體內重金屬濃度放大數千倍！"}, {"id": "human_top", "label": "🍽️ 頂端消費者（老鷹／人類）受害最重", "sub": "稱為【生物放大（累積）效應】"}], "explain": "不易分解排出的毒素隨營養階層越往上濃度越高，【頂端消費者】體內累積濃度最高（生物放大效應）！"}, {"id": "Q4", "shortName": "Q4 食物網與共生陷阱", "title": "關卡 4 / 4｜⚠️ 會考魔王陷阱題：正確的食物網生態法則（5 步＋1 干擾卡）", "desc": "請選出 5 條 100% 正確的食物網與生物交互作用定律，小心避開 1 張會考常考的假敘述干擾卡！", "trapNote": "⚠️ 陷阱注意：請看清食物網複雜度、箭頭方向與頂端毒素濃度！", "answer": ["arrow_eat", "dual_rel", "web_stab", "bio_mag", "rhiz_mut"], "cards": [{"id": "arrow_eat", "label": "➡️ 箭頭必由「被吃者」指向「吃者」", "sub": "代表能量與物質傳遞方向"}, {"id": "dual_rel", "label": "🦅 老鷹與蛇可同時兼具捕食與競爭", "sub": "鷹吃蛇(捕食)且兩者同吃鼠(競爭)"}, {"id": "web_stab", "label": "🕸️ 食物網越複雜，生態系越穩定", "sub": "單一物種減少時有替代食物緩衝"}, {"id": "bio_mag", "label": "☠️ 農藥重金屬在頂端消費者濃度最高", "sub": "生物放大效應威脅猛禽與人類"}, {"id": "rhiz_mut", "label": "🌱 豆科植物與根瘤菌屬於互利共生", "sub": "植物供糖、根瘤菌固氮互蒙其利"}, {"id": "trap_rev", "label": "🚫 食物鏈箭頭應由吃者指向被吃者", "sub": "會考頭號方向陷阱（干擾卡？）"}], "explain": "🔥 鐵律牢記：箭頭永遠由【被吃者 → 吃者】；食物網越複雜越能緩衝環境震盪；難分解毒素在頂端濃度最高！"}], "labeling_quiz": {"title": "草原食物網・五大交互作用與生物放大效應 8 格圖解填圖測驗", "left_panel_title": "食物網結構與營養階層（①～④）", "right_panel_title": "交互作用・生態穩定度與生物放大（⑤～⑧）", "class7_prompt": "物種越多、食性交織越繁複使生態系緩衝能力最強的特性 ⑦ ➔", "class8_prompt": "不易分解的重金屬與農藥沿食物鏈往上在頂端消費者濃縮的現象 ⑧ ➔", "items": [{"idx": 0, "num": "①", "id": "prod_start", "label": "生產者（食物鏈必備起點）", "short": "①生產者起點", "hint": "綠色植物・藻類固定太陽能", "group": "食物網構造"}, {"idx": 1, "num": "②", "id": "arrow_dir", "label": "能量箭頭（被吃者 → 吃者）", "short": "②被吃→吃者", "hint": "箭頭指向獲得能量的一方", "group": "食物網構造"}, {"idx": 2, "num": "③", "id": "pri_con", "label": "初級消費者（草食動物）", "short": "③初級消費者", "hint": "直接吃生產者（如兔・蝗蟲）", "group": "食物網構造"}, {"idx": 3, "num": "④", "id": "dual_top", "label": "高階消費者（兼具捕食與競爭）", "short": "④捕食兼競爭", "hint": "例：鷹吃蛇且鷹蛇同吃鼠", "group": "食物網構造"}, {"idx": 4, "num": "⑤", "id": "mutualism", "label": "互利共生（＋／＋・如小丑魚海葵）", "short": "⑤互利共生", "hint": "豆科根瘤菌・白蟻鞭毛蟲", "group": "交互作用"}, {"idx": 5, "num": "⑥", "id": "para_comp", "label": "寄生（＋／－）與競爭（－／－）", "short": "⑥寄生與競爭", "hint": "菟絲子寄生・獅與鬣狗競爭", "group": "交互作用"}, {"idx": 6, "num": "⑦", "id": "stability", "label": "食物網越複雜、生態系越穩定", "short": "⑦複雜越穩定", "hint": "具替代食物來源緩衝衝擊", "group": "生態穩定"}, {"idx": 7, "num": "⑧", "id": "biomagnif", "label": "生物放大效應（頂端毒素最高）", "short": "⑧生物放大", "hint": "重金屬汞／DDT 逐層濃縮", "group": "環境毒理"}]}, "worksheet_missions": [{"badge": "MISSION 01｜自學定標", "title": "食物鏈箭頭與雙重關係定標", "comic_dialogue": "「老鷹吃蛇、老鷹也吃老鼠、蛇也吃老鼠！老鷹和蛇之間到底有幾種交互作用？」", "prompt": "1. 寫出「青草、青蛙、蛇、蝗蟲、老鷹」的正確食物鏈順序（注意箭頭方向！）：\n   【 ______ → ______ → ______ → ______ → ______ 】\n2. 承上，老鷹與蛇同時兼具【 ______ 】與【 ______ 】兩種關係。", "lines": 2, "answer_key": "1. 青草 → 蝗蟲 → 青蛙 → 蛇 → 老鷹。　2. 捕食、競爭。"}, {"badge": "MISSION 02｜共學實測", "title": "移除天敵五季野兔波動曲線", "comic_dialogue": "「沒有狼和老鷹追殺了，野兔原本超開心暴增到 160 隻！為什麼第 4 季卻慘跌到 45 隻？」", "prompt": "登錄 5 季野兔數據並說明：移除天敵後草食動物短期暴增會啃光【 ______ 】，接著反因飢荒崩跌；食物網越【 簡單 / 複雜 】生態系越穩定。", "lines": 2, "answer_key": "植物（草場生產者）、複雜。"}, {"badge": "MISSION 03｜互學破迷思", "title": "五大交互作用配對大作戰", "comic_dialogue": "「小丑魚躲海葵、印魚搭鯊魚便車、菟絲子吸樹汁，牠們分別屬於哪種共生？」", "prompt": "填入（互利共生 / 片利共生 / 寄生 / 競爭）：\n1. 豆科與根瘤菌【 ________ 】；2. 印魚吸附鯊魚【 ________ 】；3. 菟絲子吸取寄主養分【 ____ 】。", "lines": 2, "answer_key": "1. 互利共生；2. 片利共生；3. 寄生。"}, {"badge": "MISSION 04｜素養遷移", "title": "生物放大效應與猛禽護農行動", "comic_dialogue": "「農田灑老鼠藥毒死田鼠，結果吃田鼠的保育類老鷹（黑鳶）也跟著中毒身亡！為什麼？」", "prompt": "1. 難分解農藥／重金屬在食物鏈中逐層濃縮稱為【 ________ 】效應，體內濃度最高的是【 底層植物 / 頂端消費者 】。\n2. 寫下 1 項支持無毒友善農業或永續海鮮的日常飲食行動：", "lines": 2, "answer_key": "1. 生物放大（累積）、頂端消費者。　2. 選購友善老鷹／無毒農產、多選食物鏈底層小型魚（如鯖魚／秋刀魚）減少食用大型掠食魚。"}], "slides": [{"title": "七下生物 5-2｜食物鏈、食物網與生物間交互作用", "subtitle": "國中自然第二冊｜科技輔助自主學習四學模式", "bullets": ["單元核心：食物鏈箭頭 × 食物網穩定度 × 五大交互作用 × 生物放大效應", "四學流程：學生自學 → 組內共學 → 組間互學 → 教師導學", "數位工具：五季移除天敵模擬看板、4 關食物網排序、8 格食物網填圖統計"], "callout": "🕸️ 森林食物網大偵探出擊！牽一髮動全身的自然界共生與捕食密碼！"}, {"title": "今日學習目標與自學定標", "subtitle": "畫對能量箭頭，看懂每一條牽動整座森林的隱形絲線", "bullets": ["正確繪製以生產者為起點、由「被吃者 → 吃者」的食物鏈與食物網", "分辨捕食、競爭、寄生、互利共生與片利共生五大交互作用", "解釋食物網複雜度與生態穩定度的關聯，並說明生物放大效應與食安選擇"], "callout": "📝 請在學習單 MISSION 01 排出草原食物鏈並找出鷹與蛇的雙重關係！"}, {"title": "食物鏈黃金兩鐵律（絕對別畫反！）", "subtitle": "起點必是生產者，箭頭必指向獲得能量的一方！", "bullets": ["鐵律 1：每條捕食食物鏈必以【生產者（綠色植物／藻類）】為第 1 站", "鐵律 2：箭頭方向為【被吃者 → 吃者】（例：草 → 蝗蟲 → 青蛙 → 蛇 → 老鷹），代表「能量與物質流動方向」", "【食物網】：自然界動物食性多樣，多條食物鏈交錯連結成網狀結構"], "callout": "➡️ 記憶技巧：把箭頭想像成「進到誰的肚子裡」：草 ➔ 進到兔子的肚子！"}, {"title": "一網多關係：同時兼具「捕食」與「競爭」！", "subtitle": "會考超愛考的立體食物網判讀題", "bullets": ["若「老鷹吃蛇」，則鷹與蛇是【捕食關係】", "若「老鷹也吃田鼠」且「蛇也吃田鼠」，代表鷹與蛇搶奪共同獵物 ➔ 同時具有【競爭關係】！", "生態穩定法則：食物網越【複雜】（物種越多、食性交錯多），單一物種減少時越有替代食物緩衝，生態系越【穩定】！"], "callout": "🌲 反思：單一樹種人工林食物網極簡單，一遇蟲害易全林毀滅；原生複層森林最穩健！"}, {"title": "生物間五大交互作用總整理", "subtitle": "雙贏、搭便車、吸血鬼、大獵殺與搶飯碗", "bullets": ["【互利共生（＋／＋）】：小丑魚與海葵、豆科植物與根瘤菌、白蟻與腸道鞭毛蟲、地衣（藻＋菌）", "【片利共生（＋／0）】：印魚吸附鯊魚搭便車撿殘渣、蘭花／山蘇附生大樹幹上照光", "【寄生（＋／－）】：菟絲子吸寄主養分、蛔蟲、跳蚤（通常不立刻殺死寄主）", "【捕食（＋／－）】：老鷹捕蛇、瓢蟲吃蚜蟲 ｜ 【競爭（－／－）】：獅與鬣狗搶食、田間雜草搶光"], "callout": "🌱 必考常客：菟絲子沒有葉綠素吸樹汁＝【寄生】；山蘇自己有葉綠體只借樹幹站＝【片利共生】！"}, {"title": "組內共學：移除天敵後五季野兔波動實測", "subtitle": "沒有天敵的世界，真的是草食動物的天堂嗎？", "bullets": ["登錄移除狼與鷹後 5 季野兔數量（40 → 85 → 160 → 110 → 45 隻）至互動實驗室", "觀察全班曲線：短期失去壓制暴增至 160 隻 → 過度啃食草地枯竭 → 爆發飢荒驟降至 45 隻！", "延伸案例：美國黃石公園重引灰狼後，鹿群不再過度啃食河岸樹苗，森林、河狸與鳥類奇蹟回歸！"], "callout": "🐺 生態智慧：天敵淘汰老弱並控制草食族群，反而守護了整片草原的長期繁榮！"}, {"title": "組間互學一：4 關食物網與交互作用排序", "subtitle": "一次串通食物鏈箭頭、五大關係與生物放大因果！", "bullets": ["Q1 草原食物鏈 5 階層｜Q2 五大交互作用（++ 到 --）", "Q3 海洋重金屬生物放大 5 步｜Q4 食物網陷阱題（避開箭頭畫反！）", "大螢幕即時呈現全班答對率與跨組解說"], "callout": "🎮 切換「🧠 科學路徑排序遊戲」，挑戰 4 關滿分！"}, {"title": "組間互學二：8 格食物網與共生填圖診斷", "subtitle": "即時統計全班各題錯題人數，攻克共生與箭頭迷思！", "bullets": ["對照草原食物網、雙重關係、互利／寄生／競爭與生物放大 8 格 SVG 完成填答", "看板立即依「錯題人數高→低」顯示紅字警報與名單", "由答對同學上台比較「山蘇附生（片利）vs. 菟絲子（寄生）」關鍵差異！"], "callout": "🩻 切換「🩻 8 格圖解填圖測驗」，挑戰全班零錯題！"}, {"title": "隱形殺手：生物放大（累積）效應", "subtitle": "越好吃的大魚、越威風的老鷹，為什麼中毒最深？", "bullets": ["成因：重金屬（汞、鉛、鎘）、DDT 農藥、戴奧辛、塑膠微粒等【脂溶性、難分解排出】物質進入食物鏈", "放大機制：每一階消費者每天都要吃進大量下層生物，毒素無法排出而在體內不斷濃縮疊加！", "結果：階層越高的【頂端消費者】（老鷹、黑鳶、大型鮪魚、鯊魚、人類）體內濃度最高！"], "callout": "🦅 台灣真實故事：屏科大推動「老鷹紅豆」不用毒鼠藥，成功讓台灣黑鳶族群止跌回升！"}, {"title": "食物網連動推論實戰演練", "subtitle": "如果草原上的「青蛙」突然全部消失，誰會變多？誰會變少？", "bullets": ["短時間內：青蛙的獵物【蝗蟲】失去天敵 ➔ 數量暫時【增加】", "青蛙的掠食者【蛇】失去食物來源 ➔ 數量【減少】（或改吃更多田鼠！）", "蝗蟲大增會啃食更多青草 ➔ 整張食物網透過多條支線重新尋找新平衡"], "callout": "🔎 解題心法：先找「直接相連的上下兩層」，再往外推演間接影響！"}, {"title": "生活素養遷移：永續海鮮與無毒友善農業", "subtitle": "每一口食物選擇，都在替地球食物網投票！", "bullets": ["選購「底層小型魚」（如鯖魚、秋刀魚、文蛤），減少攝取頂端大型掠食魚（鮪魚、旗魚、鯊魚）重金屬風險", "支持無毒友善農法（如老鷹紅豆、石虎米），保護農田食物網裡的青蛙、猛禽與授粉昆蟲", "減少一次性塑膠製品，避免塑膠微粒沿海洋食物鏈回到人類餐桌！"], "callout": "🥗 素養金句：守護食物網裡的每一個小角色，就是守護我們自己的餐桌安全！"}, {"title": "課堂總結與課後線上議課", "subtitle": "自主學習四學檢核與反思", "bullets": ["今日完成：五季移除天敵模擬登錄、4 關食物網排序、8 格食物網填圖", "請完成《森林食物網大偵探》學習單 MISSION 04 食安行動與自評", "感謝觀課師長指導，敬請掃碼填寫線上議課建議表！"], "callout": "🌟 森林食物網大偵探圓滿結案！"}]};
+    const STORAGE_API = 'srl_gas_api_url_' + (UNIT_CONFIG.unit_id || 'default');
+    const LKEY_EXP = 'srl_loc_exp_' + (UNIT_CONFIG.unit_id || 'default');
+    const LKEY_ORD = 'srl_loc_ord_' + (UNIT_CONFIG.unit_id || 'default');
+    const LKEY_LBL = 'srl_loc_lbl_' + (UNIT_CONFIG.unit_id || 'default');
+
+    let gasApiUrl = '';
+    let cloudData = { experiment:{records:[]}, pathway:{records:[]}, labeling:{records:[]} };
+    let dashTab = 'label';
+
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const shuffle = a => { const x = a.slice(); for (let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];} return x; };
+    const getLoc = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch(_) { return []; } };
+    const saveLoc = (k, rec) => { const l = getLoc(k); l.unshift(rec); localStorage.setItem(k, JSON.stringify(l.slice(0, 100))); };
+
+    // Init Header & Mode Switch
+    document.getElementById('labTitle').textContent = `⚡ ${UNIT_CONFIG.title}｜互動實驗室`;
+    document.getElementById('labSub').textContent = `${UNIT_CONFIG.grade} • ${UNIT_CONFIG.chapter}`;
+    function setMode(m) {
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.className = 'mode-btn' + (b.dataset.mode === m ? (m==='exp'?' act-exp':(m==='order'?' act-ord':' act-lbl')) : '');
+      });
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${m}`));
+    }
+    document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+    // --- MODE 1: Experiment ---
+    const expCfg = UNIT_CONFIG.experiment || { name:'實驗登錄', unit_label:'', instruction:'', sample_values:[10,9,8,7,6], trend_hint:'' };
+    document.getElementById('expTitle').textContent = `📏 ${expCfg.name}`;
+    document.getElementById('expDesc').textContent = expCfg.instruction;
+    document.getElementById('expInputs').innerHTML = [0,1,2,3,4].map(i => `<div class="trial-box"><label style="font-size:0.8rem;color:#bbf7d0;">第 ${i+1} 次 (${esc(expCfg.unit_label)})</label><input type="number" step="any" id="ev-${i}" placeholder="數值" /></div>`).join('');
+    const evInputs = [0,1,2,3,4].map(i => document.getElementById(`ev-${i}`));
+    function recalcExp() {
+      const vs = evInputs.map(el => parseFloat(el.value));
+      if (vs.every(v => !isNaN(v))) {
+        const avg = vs.reduce((a,b)=>a+b,0)/5;
+        const sd = Math.sqrt(vs.reduce((a,v)=>a+Math.pow(v-avg,2),0)/5);
+        const diff = vs[4] - vs[0];
+        document.getElementById('expAvg').textContent = `${avg.toFixed(1)} ${expCfg.unit_label}`;
+        document.getElementById('expSd').textContent = `±${sd.toFixed(1)}`;
+        document.getElementById('expDiff').textContent = `${diff>0?'+':''}${diff.toFixed(1)}`;
+        document.getElementById('expHint').textContent = expCfg.trend_hint || '已計算完成';
+      }
+    }
+    evInputs.forEach(el => el.addEventListener('input', recalcExp));
+    document.getElementById('fillSampleBtn').addEventListener('click', () => { (expCfg.sample_values||[240,225,212,200,190]).forEach((v,i)=>{ evInputs[i].value = v; }); recalcExp(); });
+    document.getElementById('clearExpBtn').addEventListener('click', () => { evInputs.forEach(e=>e.value=''); document.getElementById('expAvg').textContent='--'; });
+    document.getElementById('uploadExpBtn').addEventListener('click', async () => {
+      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      const times = evInputs.map(el => parseFloat(el.value));
+      const msg = document.getElementById('expMsg');
+      if (!name || times.some(isNaN)) { msg.className='feedback err show'; msg.textContent='⚠️ 請填妥姓名與全部 5 次數值！'; return; }
+      const avg = Number((times.reduce((a,b)=>a+b,0)/5).toFixed(1)), diff51 = Number((times[4]-times[0]).toFixed(1));
+      const rec = { seat, name, modeLabel: expCfg.name, times, avg, diff51 };
+      saveLoc(LKEY_EXP, rec);
+      if (gasApiUrl) {
+        try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ ...rec, mode:'experiment' }) }); } catch(_) {}
+      }
+      msg.className='feedback ok show'; msg.textContent=`✅ ${name} 的五次實驗數據（平均 ${avg} ${expCfg.unit_label}）已送出！`;
+    });
+
+    // --- MODE 2: Ordering Game (4 Stages) ---
+    const STAGES = UNIT_CONFIG.ordering_stages || [];
+    let ordIdx = 0, ordBanks = STAGES.map(s => shuffle(s.cards)), ordPlaced = STAGES.map(s => new Array(s.answer.length).fill(null));
+    let ordChecked = STAGES.map(() => false), ordFirst = STAGES.map(() => null), ordStart = Date.now();
+    function renderOrder() {
+      const st = STAGES[ordIdx]; if (!st) return;
+      const cmap = Object.fromEntries(st.cards.map(c => [c.id, c]));
+      document.getElementById('ordTabs').innerHTML = STAGES.map((s,i) => {
+        const icon = ordFirst[i]===true?'✅':(ordFirst[i]===false?'❌':(i===ordIdx?'🔵':'⚪'));
+        return `<button class="btn ${i===ordIdx?'pink':'outline'}" data-os="${i}" type="button" style="justify-content:space-between;"><span>${esc(s.shortName)}</span><span>${icon}</span></button>`;
+      }).join('');
+      document.querySelectorAll('[data-os]').forEach(b => b.addEventListener('click', () => { ordIdx = Number(b.dataset.os); renderOrder(); }));
+      document.getElementById('ordTitle').textContent = st.title;
+      document.getElementById('ordDesc').textContent = st.desc;
+      document.getElementById('ordTrap').textContent = st.trapNote || '';
+      const pl = ordPlaced[ordIdx], chk = ordChecked[ordIdx];
+      document.getElementById('ordSlots').innerHTML = pl.map((cid, i) => {
+        const c = cid ? cmap[cid] : null;
+        const cls = 'slot' + (c?' filled':'') + (chk?(cid===st.answer[i]?' ok':' err'):'');
+        return `${i>0?'<span style="color:var(--pink);font-weight:900;">➔</span>':''}<div class="${cls}" data-rm="${i}"><div style="font-size:0.7rem;color:var(--muted);">步驟 ${i+1}</div><div style="font-weight:800;font-size:0.84rem;">${c?esc(c.label):'點下方卡片'}</div></div>`;
+      }).join('');
+      document.querySelectorAll('[data-rm]').forEach(el => el.addEventListener('click', () => { pl[Number(el.dataset.rm)] = null; ordChecked[ordIdx] = false; renderOrder(); }));
+      const used = new Set(pl.filter(Boolean));
+      document.getElementById('ordBank').innerHTML = ordBanks[ordIdx].filter(c => !used.has(c.id)).map(c =>
+        `<button class="chip" data-add="${c.id}" type="button">${esc(c.label)}<div style="font-size:0.7rem;color:var(--muted);">${esc(c.sub||'')}</div></button>`
+      ).join('') || '<span style="color:var(--muted);font-size:0.82rem;">卡片已全部填入空格！</span>';
+      document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+        const ei = pl.indexOf(null); if (ei >= 0) { pl[ei] = b.dataset.add; ordChecked[ordIdx] = false; renderOrder(); }
+      }));
+      const fb = document.getElementById('ordFb');
+      if (chk) {
+        const ok = pl.every((id, i) => id === st.answer[i]);
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'err');
+        fb.innerHTML = (ok ? '<strong>🎉 本關排序完全正確！</strong> ' : '<strong>❌ 部分順序有誤！</strong> ') + `<br/>💡 解析：${esc(st.explain)}`;
+      } else fb.className = 'feedback';
+      document.getElementById('ordNextBtn').style.display = (chk && ordIdx < STAGES.length - 1) ? 'inline-flex' : 'none';
+      document.getElementById('ordUploadBtn').style.display = ordFirst.every(v => v !== null) ? 'inline-flex' : 'none';
+    }
+    document.getElementById('ordCheckBtn').addEventListener('click', () => {
+      const st = STAGES[ordIdx], pl = ordPlaced[ordIdx];
+      if (pl.some(v => v === null)) { const fb=document.getElementById('ordFb'); fb.className='feedback show err'; fb.textContent='⚠️ 請將全部空格排滿再送出檢查！'; return; }
+      const ok = pl.every((id, i) => id === st.answer[i]);
+      ordChecked[ordIdx] = true;
+      if (ordFirst[ordIdx] === null) ordFirst[ordIdx] = ok;
+      renderOrder();
+    });
+    document.getElementById('ordClearBtn').addEventListener('click', () => { ordPlaced[ordIdx] = new Array(STAGES[ordIdx].answer.length).fill(null); ordChecked[ordIdx] = false; renderOrder(); });
+    document.getElementById('ordNextBtn').addEventListener('click', () => { if (ordIdx < STAGES.length - 1) { ordIdx++; renderOrder(); } });
+    document.getElementById('ordUploadBtn').addEventListener('click', async () => {
+      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      const fb = document.getElementById('ordFb');
+      if (!name) { fb.className='feedback show err'; fb.textContent='⚠️ 請先於上方輸入姓名！'; return; }
+      const results = ordFirst.map(Boolean), cc = results.filter(Boolean).length, acc = Math.round((cc / STAGES.length) * 100);
+      const mis = STAGES.filter((_,i)=>!results[i]).map(s=>s.shortName).join('、') || '✨ 全對';
+      const rec = { seat, name, results, correctCount: cc, accuracy: acc, durationSec: Math.floor((Date.now()-ordStart)/1000), misconception: mis };
+      saveLoc(LKEY_ORD, rec);
+      if (gasApiUrl) { try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ type:'pathway', ...rec }) }); } catch(_) {} }
+      fb.className='feedback show ok'; fb.textContent=`🎉 ${name} 的排序測驗（${cc}/${STAGES.length} 題正確，${acc}%）已送出至全班看板！`;
+    });
+
+    // --- MODE 3: 8-Blank Labeling Quiz (With Wrong-Count Analytics) ---
+    const LCFG = UNIT_CONFIG.labeling_quiz || { title:'8 格填圖測驗', items:[] };
+    const LITEMS = LCFG.items || [];
+    const LMAP = Object.fromEntries(LITEMS.map(it => [it.id, it]));
+    let lblBank = shuffle(LITEMS), lblPlaced = new Array(LITEMS.length).fill(null), lblSel = 0, lblChecked = false, lblFirst = null, lblStart = Date.now();
+    document.getElementById('lblMainTitle').textContent = `🩻 ${LCFG.title}`;
+    document.getElementById('lblLeftTitle').textContent = LCFG.left_panel_title || '區塊一（①～③ ＋ ⑦）';
+    document.getElementById('lblRightTitle').textContent = LCFG.right_panel_title || '區塊二（④～⑥ ＋ ⑧）';
+
+    function renderLabelQuiz() {
+      const makeSlotHtml = idx => {
+        const it = LITEMS[idx]; if (!it) return '';
+        const pid = lblPlaced[idx], pObj = pid ? LMAP[pid] : null;
+        const ok = lblChecked && pid === it.id, err = lblChecked && pid !== it.id;
+        const cls = 'lbl-slot' + (pObj?' filled':'') + (idx===lblSel&&!lblChecked?' sel':'') + (ok?' ok':'') + (err?' err':'');
+        return `<div class="${cls}" data-ls="${idx}"><div><strong style="color:#5eead4;">${esc(it.num)}</strong> <span style="font-size:0.76rem;color:var(--muted);">(${esc(it.hint)})</span></div><div style="text-align:right;"><strong style="color:#fff;">${pObj?esc(pObj.label):'點擊填入'}</strong>${err?`<div style="font-size:0.7rem;color:#fde047;">正解：${esc(it.label)}</div>`:''}</div></div>`;
+      };
+      document.getElementById('lblLeftSlots').innerHTML = [0,1,2,6].map(makeSlotHtml).join('');
+      document.getElementById('lblRightSlots').innerHTML = [3,4,5,7].map(makeSlotHtml).join('');
+      document.querySelectorAll('[data-ls]').forEach(el => el.addEventListener('click', () => {
+        const i = Number(el.dataset.ls);
+        if (lblPlaced[i]) { lblPlaced[i] = null; lblSel = i; lblChecked = false; } else { lblSel = i; }
+        renderLabelQuiz();
+      }));
+      const used = new Set(lblPlaced.filter(Boolean));
+      document.getElementById('lblBank').innerHTML = lblBank.filter(it => !used.has(it.id)).map(it =>
+        `<button class="chip" data-lc="${it.id}" type="button">${esc(it.label)}</button>`
+      ).join('') || '<span style="color:var(--muted);font-size:0.82rem;">全部 8 張標籤已填入，請點「✅ 送出 8 格填圖批改」！</span>';
+      document.querySelectorAll('[data-lc]').forEach(b => b.addEventListener('click', () => {
+        const target = (lblSel >= 0 && !lblPlaced[lblSel]) ? lblSel : lblPlaced.indexOf(null);
+        if (target >= 0) { lblPlaced[target] = b.dataset.lc; lblChecked = false; const nx = lblPlaced.indexOf(null); lblSel = nx >= 0 ? nx : -1; renderLabelQuiz(); }
+      }));
+    }
+    document.getElementById('lblCheckBtn').addEventListener('click', () => {
+      const fb = document.getElementById('lblFb');
+      if (lblPlaced.some(v => v === null)) { fb.className='feedback show err'; fb.textContent='⚠️ 請將全部 8 格填完再批改！'; return; }
+      lblChecked = true;
+      const res = LITEMS.map((it, i) => lblPlaced[i] === it.id);
+      if (!lblFirst) lblFirst = res;
+      const cc = res.filter(Boolean).length, wc = res.length - cc;
+      const missed = LITEMS.filter((_,i)=>!res[i]).map(it=>it.short).join('、');
+      fb.className = 'feedback show ' + (wc === 0 ? 'ok' : 'err');
+      fb.innerHTML = wc === 0 ? '<strong>🎉 全部 8 格完全正確（100 分）！</strong> 請點擊送出匯入全班看板！' : `<strong>📋 批改完成：答對 ${cc}/8 格，錯 ${wc} 題（${esc(missed)}）</strong>，紅框處已顯示正確答案！`;
+      document.getElementById('lblUploadBtn').style.display = 'inline-flex';
+      renderLabelQuiz();
+    });
+    document.getElementById('lblClearBtn').addEventListener('click', () => { lblPlaced.fill(null); lblSel=0; lblChecked=false; lblFirst=null; document.getElementById('lblFb').className='feedback'; document.getElementById('lblUploadBtn').style.display='none'; renderLabelQuiz(); });
+    document.getElementById('lblUploadBtn').addEventListener('click', async () => {
+      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      const fb = document.getElementById('lblFb');
+      if (!name) { fb.className='feedback show err'; fb.textContent='⚠️ 請先於上方輸入姓名！'; return; }
+      const results = lblFirst.slice(0, 8), cc = results.filter(Boolean).length, wc = 8 - cc, score = Number(((cc/8)*100).toFixed(1));
+      const wrongSummary = wc ? '錯：' + LITEMS.filter((_,i)=>!results[i]).map(it=>it.short).join('、') : '✨ 8格全對';
+      const rec = { seat, name, results, correctCount: cc, wrongCount: wc, score, durationSec: Math.floor((Date.now()-lblStart)/1000), wrongSummary };
+      saveLoc(LKEY_LBL, rec);
+      if (gasApiUrl) { try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ type:'labeling', ...rec }) }); } catch(_) {} }
+      fb.className='feedback show ok'; fb.textContent=`🎉 ${name} 的填圖成績（答對 ${cc}/8、錯 ${wc} 題）已計入全班錯題人數統計！`;
+    });
+
+    // --- Unified Class Dashboard Modal ---
+    async function syncCloud() {
+      if (!gasApiUrl) { renderDash(); return; }
+      try {
+        const sep = gasApiUrl.includes('?') ? '&' : '?';
+        const d = await (await fetch(`${gasApiUrl}${sep}type=admin_summary&_t=${Date.now()}`, { redirect:'follow' })).json();
+        if (d.ok) cloudData = d;
+      } catch(_) {}
+      renderDash();
+    }
+    const getList = (key, locKey) => (cloudData[key] && cloudData[key].records && cloudData[key].records.length) ? cloudData[key].records : getLoc(locKey);
+    function renderDash() {
+      document.querySelectorAll('#dashTabs button').forEach(b => b.className = 'btn ' + (b.dataset.dt===dashTab?'primary':'outline'));
+      const box = document.getElementById('dashContent');
+      if (dashTab === 'label') {
+        const list = getList('labeling', LKEY_LBL), n = list.length;
+        const wc = [0,0,0,0,0,0,0,0], wNames = [[],[],[],[],[],[],[],[]];
+        list.forEach(r => (r.results||[]).slice(0,8).forEach((ok,i)=>{ if(!ok){ wc[i]++; wNames[i].push(r.name); } }));
+        const ranked = LITEMS.map((it,i)=>({ it, w:wc[i], pct:n?Math.round((wc[i]/n)*100):0, names:wNames[i] })).sort((a,b)=>b.w-a.w);
+        box.innerHTML = `<div class="grid-4"><div class="kpi"><div>作答人數</div><div class="k-v" style="color:var(--teal);">${n} 人</div></div><div class="kpi"><div>平均得分</div><div class="k-v" style="color:var(--green);">${n?(list.reduce((a,r)=>a+Number(r.score||0),0)/n).toFixed(1):'--'} 分</div></div><div class="kpi"><div>🚨 錯題最多</div><div class="k-v" style="color:#ff7b93;font-size:1rem;">${ranked[0]&&ranked[0].w>0?`${ranked[0].it.short}(錯${ranked[0].w}人)`:'無錯題'}</div></div><div class="kpi"><div>8 格全對</div><div class="k-v">${list.filter(r=>r.wrongCount===0).length} 人</div></div></div>` +
+          `<div class="grid-2">${ranked.map(x=>`<div style="background:rgba(30,41,59,0.85);border-left:4px solid ${x.pct>=30?'#ff3b5c':(x.pct>=15?'#facc15':'#4ade80')};border-radius:9px;padding:8px 10px;font-size:0.82rem;"><div style="display:flex;justify-content:space-between;"><strong>${esc(x.it.short)}</strong><strong>錯 ${x.w} 人 (${x.pct}%)</strong></div><div style="font-size:0.74rem;color:var(--muted);margin-top:3px;">答錯名單：${x.names.length?esc(x.names.join('、')):'全員答對！'}</div></div>`).join('')}</div>` +
+          (n ? `<table><thead><tr><th>座號</th><th>姓名</th>${LITEMS.map(it=>`<th>${it.num}</th>`).join('')}<th>錯題數</th><th>得分</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.results||[]).slice(0,8).map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:#ff7b93;font-weight:800;">錯${r.wrongCount}題</td><td>${r.score}</td></tr>`).join('')}</tbody></table>` : '');
+      } else if (dashTab === 'order') {
+        const list = getList('pathway', LKEY_ORD), n = list.length;
+        box.innerHTML = n ? `<table><thead><tr><th>座號</th><th>姓名</th>${STAGES.map(s=>`<th>${esc(s.shortName)}</th>`).join('')}<th>正確率</th><th>診斷</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.results||[]).map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:var(--pink);font-weight:800;">${r.accuracy}%</td><td>${esc(r.misconception)}</td></tr>`).join('')}</tbody></table>` : '<p style="text-align:center;color:var(--muted);padding:20px;">尚無排序測驗紀錄，可點上方「🧪 預覽 20 人示範數據」。</p>';
+      } else {
+        const list = getList('experiment', LKEY_EXP), n = list.length;
+        box.innerHTML = n ? `<table><thead><tr><th>座號</th><th>姓名</th><th>第1次</th><th>第2次</th><th>第3次</th><th>第4次</th><th>第5次</th><th>平均</th><th>第5-第1</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.times||[]).map(t=>`<td>${t}</td>`).join('')}<td style="color:var(--green);font-weight:800;">${r.avg}</td><td>${r.diff51}</td></tr>`).join('')}</tbody></table>` : '<p style="text-align:center;color:var(--muted);padding:20px;">尚無實驗數據。</p>';
+      }
+    }
+
+    function openDash(t) { dashTab = t || dashTab; document.getElementById('dashModal').classList.add('open'); syncCloud(); }
+    document.getElementById('openDashBtn').addEventListener('click', () => openDash());
+    document.getElementById('ordOpenDashBtn').addEventListener('click', () => openDash('order'));
+    document.getElementById('lblOpenDashBtn').addEventListener('click', () => openDash('label'));
+    document.getElementById('closeDashBtn').addEventListener('click', () => document.getElementById('dashModal').classList.remove('open'));
+    document.querySelectorAll('#dashTabs button').forEach(b => b.addEventListener('click', () => { dashTab = b.dataset.dt; renderDash(); }));
+    document.getElementById('dashRefreshBtn').addEventListener('click', syncCloud);
+    document.getElementById('dashDemoBtn').addEventListener('click', () => {
+      const names = ['陳品睿','林宥廷','黃語彤','張子軒','李品妍','王冠宇','吳思妤','劉承翰','蔡宜臻','楊柏翰','許芷晴','鄭宇辰','謝心語','郭秉宸','曾詠晴','洪楷翔','邱沛珊','周彥廷','徐子晴','孫浩宇'];
+      cloudData.labeling.records = names.map((nm,i)=>{ const r=[i%10!==0,i%7!==1,i%5!==2,i%4!==0,i%3!==1,i%3!==2,i%4!==1,i%4!==1]; const cc=r.filter(Boolean).length; return { seat:`${i+1}號`, name:nm, results:r, correctCount:cc, wrongCount:8-cc, score:Number(((cc/8)*100).toFixed(1)) }; });
+      cloudData.pathway.records = names.map((nm,i)=>{ const r=[i%6!==0,i%8!==1,i%4!==2,i%3!==0]; const cc=r.filter(Boolean).length; return { seat:`${i+1}號`, name:nm, results:r, correctCount:cc, accuracy:Math.round((cc/4)*100), misconception:cc===4?'✨全對':'部分順序有誤' }; });
+      cloudData.experiment.records = names.map((nm,i)=>{ const sv=expCfg.sample_values||[240,225,212,200,190]; const ts=sv.map(v=>Math.round(v+(i%5)*6)); const avg=Number((ts.reduce((a,b)=>a+b,0)/5).toFixed(1)); return { seat:`${i+1}號`, name:nm, times:ts, avg, diff51:ts[4]-ts[0] }; });
+      renderDash();
+    });
+    document.getElementById('dashCsvBtn').addEventListener('click', () => {
+      const list = getList('labeling', LKEY_LBL); if (!list.length) return;
+      const wc = [0,0,0,0,0,0,0,0]; list.forEach(r => (r.results||[]).slice(0,8).forEach((ok,i)=>{ if(!ok) wc[i]++; }));
+      const rows = ['題號部位,錯題人數,錯誤率(%)', ...LITEMS.map((it,i)=>`${it.short},${wc[i]},${((wc[i]/list.length)*100).toFixed(1)}%`), '', '座號,姓名,錯題數,得分', ...list.map(r=>`${r.seat},${r.name},${r.wrongCount},${r.score}`)];
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\r\n')],{type:'text/csv;charset=utf-8;'})); a.download = `${UNIT_CONFIG.title}_錯題人數統計.csv`; a.click();
+    });
+
+    // Boot
+    const ps = new URLSearchParams(window.location.search);
+    if (ps.get('api') && ps.get('api').startsWith('https://script.google.com/')) { gasApiUrl = ps.get('api').trim(); localStorage.setItem(STORAGE_API, gasApiUrl); }
+    else gasApiUrl = (localStorage.getItem(STORAGE_API) || '').trim();
+    renderOrder(); renderLabelQuiz();
+    if (['exp','order','label'].includes(ps.get('mode'))) setMode(ps.get('mode'));
+  </script>
+</body>
+</html>
