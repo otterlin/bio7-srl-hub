@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>國中生物（七上～七下）｜自主學習數位教學島嶼（18 大單元全學年總入口）</title>
+  <title>國中生物（翰林版七上～七下）｜自主學習數位教學島嶼（28 大單元全學年總入口）</title>
   <style>
     :root {
       --bg: #070d1a;
@@ -166,6 +166,47 @@
       border-color: transparent;
       color: #ffffff;
       box-shadow: 0 2px 12px rgba(56, 189, 248, 0.35);
+    }
+
+    .filter-group-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-group-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .filter-group-label.g7a {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #7dd3fc;
+    }
+    .filter-group-label.g7b {
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.42);
+      color: #86efac;
+    }
+    .filter-btn.active-g7b {
+      background: linear-gradient(135deg, #16a34a, #0d9488);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 2px 12px rgba(74, 222, 128, 0.35);
     }
 
     .cloud-drawer {
@@ -364,7 +405,7 @@
     <nav class="island-nav" aria-label="自然科教學島嶼切換">
       <div class="island-tabs">
         <a class="island-link active" href="https://otterlin.github.io/bio7-srl-hub/">🧬 國中生物總入口（28 單元全學年完封）</a>
-        <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/">⚛️ 國中理化總入口（光學等八～九年級）</a>
+        <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/">⚛️ 國中理化總入口（翰林八上～九下）</a>
         <a class="island-link" href="https://otterlin.github.io/bio7-srl-hub/omr-scanner/" style="border-color:#34d399; color:#86efac;">📷 30單元 10分測驗・線上答題 & OMR診斷</a>
       </div>
       <span style="font-size:0.78rem; color:var(--muted);">🏝️ 國中自然科自主學習四學模式數位教學島嶼</span>
@@ -373,9 +414,9 @@
     <!-- Hero Banner -->
     <header class="hero">
       <div>
-        <span class="hero-tag">國中生物（七上第 1～5 章 ＋ 七下第 1～5 章）全學年大貫通 • 自主學習四學模式數位教學島嶼</span>
+        <span class="hero-tag">📖 翰林版 108 課綱章節編排｜自然第 1 冊（七上 Ch2～Ch6）＋ 第 2 冊（七下 Ch1～Ch5）• 自主學習四學模式</span>
         <h1>🏝️ 國中生物自主學習總入口網（28 大核心單元全學年大完封）</h1>
-        <p>完整涵蓋<strong>七上第 1～5 章（11 單元：細胞・擴散滲透・光合・消化・植物運輸・年輪形成・循環・免疫・神經・內分泌・恆定）</strong>與<strong>七下第 1～5 章（17 單元：生殖分裂・遺傳生技・演化化石・分類與五界生物・生態系與生物放大）</strong>！全 28 單元均配齊漫畫任務雙面學習單、五次實作實驗室、路徑排序、專屬 8 格填圖錯題看板，以及<strong>10 分鐘紙本 OMR 畫卡 × 掃碼線上診斷測驗</strong>！</p>
+        <p>完全對齊<strong>翰林版國中生物章節編排</strong>！涵蓋<strong>第一冊・七上（Ch2 生物體的組成 → Ch3 營養 → Ch4 運輸作用 → Ch5 協調作用 → Ch6 恆定，共 11 單元）</strong>與<strong>第二冊・七下（Ch1 生殖 → Ch2 遺傳 → Ch3 生物的演化與分類 → Ch4 生物與環境 → Ch5 生物多樣性與保育，共 17 單元）</strong>。全 28 單元均配齊漫畫任務雙面學習單、五次實作實驗室、路徑排序、8 格填圖錯題看板，以及<strong>10 分鐘紙本 OMR 畫卡 × 掃碼線上診斷測驗</strong>！</p>
       </div>
       <div class="hero-qr" id="openMasterQrBtn" title="點擊放大投影總入口 QR Code">
         <img id="masterQrImg" src="" alt="總入口 QR Code" />
@@ -402,7 +443,7 @@
     <!-- Collapsible Global Apps Script Binder -->
     <div class="cloud-drawer" id="cloudDrawer">
       <div style="font-size:0.86rem; font-weight:700; color:#99f6e4; margin-bottom:8px;">
-        🔗 選用進階：貼上您的 Google Apps Script 網址（<code>/exec</code>），全學年 18 個單元的實驗室、測驗與總入口 QR Code 皆會自動帶上 <code>?api=...</code>！
+        🔗 選用進階：貼上您的 Google Apps Script 網址（<code>/exec</code>），全學年 28 個單元的實驗室、測驗與總入口 QR Code 皆會自動帶上 <code>?api=...</code>！
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         <input type="text" id="globalApiInput" class="cloud-input" placeholder="貼上 https://script.google.com/macros/s/.../exec 網址（各單元亦可獨立綁定）" />
@@ -411,19 +452,30 @@
       </div>
     </div>
 
-    <!-- Chapter Filter Bar -->
-    <div class="filter-bar" id="filterBar">
-      <button class="filter-btn active" data-ch="all" type="button">🏝️ 全部 28 單元</button>
-      <button class="filter-btn" data-ch="ch1" type="button">🔬 七上 1 章(2)</button>
-      <button class="filter-btn" data-ch="ch2" type="button">☀️ 七上 2 章(2)</button>
-      <button class="filter-btn" data-ch="ch3" type="button">❤️ 七上 3 章(4)</button>
-      <button class="filter-btn" data-ch="ch4" type="button">⚡ 七上 4 章</button>
-      <button class="filter-btn" data-ch="ch5" type="button">🌡️ 七上 5 章</button>
-      <button class="filter-btn" data-ch="ch7b1" type="button">🌸 七下 1 章 生殖(2)</button>
-      <button class="filter-btn" data-ch="ch7b2" type="button">🧬 七下 2 章 遺傳生技(2)</button>
-      <button class="filter-btn" data-ch="ch7b3" type="button">🦖 七下 3 章 演化化石(1)</button>
-      <button class="filter-btn" data-ch="ch7b4" type="button">🏷️ 七下 4 章 五界分類(6)</button>
-      <button class="filter-btn" data-ch="ch7b5" type="button">🌍 七下 5 章 生態系(6)</button>
+    <!-- Chapter Filter Bar (翰林版 108 課綱章節編排) -->
+    <div class="filter-group-wrap" id="filterBar" aria-label="翰林版生物章節頁籤">
+      <div class="filter-row">
+        <button class="filter-btn active" data-ch="all" type="button">🏝️ 全部 28 單元</button>
+        <button class="filter-btn" data-ch="g7a" type="button">📘 翰林七上・第一冊 (11)</button>
+        <button class="filter-btn" data-ch="g7b" type="button">📗 翰林七下・第二冊 (17)</button>
+        <span style="font-size:0.75rem; color:var(--muted); margin-left:auto;">📖 依翰林版 108 課綱章節編排（七上 Ch1 科學方法與顯微鏡融入 Ch2 細胞實驗）</span>
+      </div>
+      <div class="filter-row">
+        <span class="filter-group-label g7a">📘 七上｜自然第 1 冊</span>
+        <button class="filter-btn" data-ch="h7a-ch2" type="button">🔬 Ch2 生物體的組成 (2)</button>
+        <button class="filter-btn" data-ch="h7a-ch3" type="button">☀️ Ch3 生物體的營養 (2)</button>
+        <button class="filter-btn" data-ch="h7a-ch4" type="button">❤️ Ch4 生物體的運輸作用 (4)</button>
+        <button class="filter-btn" data-ch="h7a-ch5" type="button">⚡ Ch5 生物體的協調作用 (2)</button>
+        <button class="filter-btn" data-ch="h7a-ch6" type="button">🌡️ Ch6 生物體的恆定 (1)</button>
+      </div>
+      <div class="filter-row">
+        <span class="filter-group-label g7b">📗 七下｜自然第 2 冊</span>
+        <button class="filter-btn" data-ch="h7b-ch1" type="button">🌸 Ch1 生殖 (2)</button>
+        <button class="filter-btn" data-ch="h7b-ch2" type="button">🧬 Ch2 遺傳 (2)</button>
+        <button class="filter-btn" data-ch="h7b-ch3" type="button">🦖 Ch3 生物的演化與分類 (7)</button>
+        <button class="filter-btn" data-ch="h7b-ch4" type="button">🌍 Ch4 生物與環境 (5)</button>
+        <button class="filter-btn" data-ch="h7b-ch5" type="button">🌿 Ch5 生物多樣性與保育 (1)</button>
+      </div>
     </div>
 
     <!-- 9 Units Main Grid -->
@@ -431,7 +483,7 @@
 
     <!-- Cross-Unit Curriculum Matrix -->
     <section class="section-card">
-      <h2>📊 七上生物九大單元｜四學自主學習與數位診斷總覽對照表</h2>
+      <h2>📊 翰林版國中生物 28 單元（七上～七下）｜四學自主學習與數位診斷總覽對照表</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -446,7 +498,7 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong style="color:var(--indigo);">1-2 細胞構造與細胞學說</strong></td>
+              <td><strong style="color:var(--indigo);">七上 2-1～2-2 細胞構造與細胞學說</strong></td>
               <td>《顯微鏡特攻隊：細胞基地大解密》</td>
               <td>顯微鏡五組視野細胞數觀測（個/視野）</td>
               <td>顯微鏡對焦、細胞學說史、玻片製作、動物無壁陷阱</td>
@@ -454,7 +506,15 @@
               <td>洋蔥表皮無葉綠體、高倍視野變暗且只轉細調節輪</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--emerald);">2-2 光合作用與澱粉測定</strong></td>
+              <td><strong style="color:var(--sky);">七上 2-3 擴散與滲透作用</strong></td>
+              <td>《細胞門衛特攻隊：擴散滲透通道》</td>
+              <td>五水溫（10→50°C）紅墨水自然擴散均勻耗時實測</td>
+              <td>紅墨水動態平衡、大分子分解走蛋白通道、醃漬小黃瓜出水（3 關）</td>
+              <td>擴散/滲透/四通道/紅血球 vs 植物細胞三溶液 8 格</td>
+              <td>動態平衡分子仍持續雙向動、植物泡清水有細胞壁不會破</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--emerald);">七上 3-3 光合作用與澱粉測定</strong></td>
               <td>《葉綠體太陽能工廠：澱粉大作戰》</td>
               <td>水蘊草五距離產氧氣泡速率（顆/分）</td>
               <td>澱粉測定、光暗反應、原料進出、酒精安全陷阱</td>
@@ -462,7 +522,7 @@
               <td>酒精必隔水加熱、暗反應白天同時進行、表皮僅保衛細胞有葉綠體</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--orange);">2-3 人體的消化系統與酵素</strong></td>
+              <td><strong style="color:var(--orange);">七上 3-2・3-4 人體消化系統與酵素</strong></td>
               <td>《消化特攻隊：營養分解大冒險》</td>
               <td>五溫度唾液澱粉酶活性曲線（0~80°C）</td>
               <td>消化道 7 站、澱粉分解、脂質乳化、膽汁酵素陷阱</td>
@@ -470,7 +530,7 @@
               <td>肝造膽汁膽囊存且無酵素、食物不進肝胰、高溫變性不可逆</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--green);">3-1 植物的運輸作用</strong></td>
+              <td><strong style="color:var(--green);">七上 4-1～4-2 植物的運輸作用</strong></td>
               <td>《維管束雙向高鐵：蒸散拉水大作戰》</td>
               <td>芹菜葉柄五時段蒸散吸水量（mL）</td>
               <td>水分蒸散、養分雙向、年輪形成、環狀剝皮陷阱</td>
@@ -478,7 +538,15 @@
               <td>環狀剝皮先斷韌皮部根先餓死、內木單向運水上、外韌雙向運糖</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--rose);">3-2 人體的循環系統</strong></td>
+              <td><strong style="color:var(--amber);">七上 4-1 年輪如何形成</strong></td>
+              <td>《神木年輪偵探：春材秋材密碼》</td>
+              <td>樹幹連續五年年輪寬度（mm）實測與古氣候乾旱反推</td>
+              <td>木本莖由內而外、一年春材秋材形成、生長錐讀古氣候（3 關）</td>
+              <td>形成層/木質部/春材秋材/中心老外側新/無年輪條件 8 格</td>
+              <td>年輪 100% 全是木質部非韌皮部、中心最老、竹子與熱帶雨林無年輪</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--rose);">七上 4-3～4-4 人體的循環系統</strong></td>
               <td>《紅血球特快車：心肺大冒險》</td>
               <td>運動前後五時段脈搏速率曲線（次/分）</td>
               <td>體循環、肺循環、靜脈注射追蹤、血管瓣膜陷阱</td>
@@ -486,7 +554,7 @@
               <td>肺動脈流缺氧血、解剖圖左右相反、微血管流速最慢</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--sky);">3-3 人體的防禦作用（免疫）</strong></td>
+              <td><strong style="color:var(--sky);">七上 4-4 人體的防禦作用（免疫）</strong></td>
               <td>《白血球防衛隊：病毒入侵大作戰》</td>
               <td>初次 vs. 再次免疫五時段抗體濃度（U/mL）</td>
               <td>發炎吞噬、疫苗免疫記憶、呼吸道纖毛、專一性陷阱</td>
@@ -494,7 +562,7 @@
               <td>發炎具保護作用、抗體專一性（鑰匙配鎖）、白血球可穿出血管</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--amber);">4-1 神經系統與反應時間</strong></td>
+              <td><strong style="color:var(--amber);">七上 5-1～5-2 神經系統與反應時間</strong></td>
               <td>《閃電特務：神經反應大作戰》</td>
               <td>四合一實測：實體接尺 × 視覺 × 聽覺 × 神槍手（ms）</td>
               <td>視覺接尺、聽覺聲音、神槍手小腦協調、縮手反射陷阱</td>
@@ -502,7 +570,7 @@
               <td>接尺為大腦意識非反射、腦神經屬周圍神經、數據異常誠實分析</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--teal);">4-2 內分泌系統與血糖恆定</strong></td>
+              <td><strong style="color:var(--teal);">七上 5-3 內分泌系統與血糖恆定</strong></td>
               <td>《荷爾蒙特攻隊：血糖危機大作戰》</td>
               <td>餐後五時段血糖波動與回穩紀錄（mg/dL）</td>
               <td>飯後胰島素降血糖、飢餓升糖素、腎上腺素、無導管陷阱</td>
@@ -510,7 +578,7 @@
               <td>激素只需微量、胰臟具內外雙重分泌、唯一降血糖為胰島素</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--purple);">5-1～5-3 生物的恆定性</strong></td>
+              <td><strong style="color:var(--purple);">七上 6-1～6-3 生物體的恆定</strong></td>
               <td>《恆定守護神：體溫呼吸排泄平衡戰》</td>
               <td>運動前後五時段呼吸頻率量測（次/分）</td>
               <td>吸氣力學、天熱散熱、肝腎含氮排泄、排泄排遺陷阱</td>
@@ -526,7 +594,7 @@
               <td>兩種分裂皆【只複製 1 次】、配子無成對同源染色體、生長靠細胞分裂</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--rose);">七下 1-2～1-3 有性與無性生殖</strong></td>
+              <td><strong style="color:var(--rose);">七下 1-2～1-3 無性與有性生殖</strong></td>
               <td>《生命繁衍大作戰：無性 vs. 有性》</td>
               <td>落地生根葉緣無性繁殖五時段芽長實測（cm）</td>
               <td>花朵受精成果實、無性 5 招、動物登陸演化、組織培養陷阱</td>
@@ -542,7 +610,7 @@
               <td>每胎生男生女獨立各 1/2 由父精決定、Iᴬi×Iᴮi 可生 O 型(ii)</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--purple);">七下 2-3～2-4 突變與生物科技</strong></td>
+              <td><strong style="color:var(--purple);">七下 2-3～2-4 突變與生物技術</strong></td>
               <td>《基因魔法實驗室：突變與複製羊》</td>
               <td>轉基因大腸桿菌表現人類胰島素五時段產量（mg/L）</td>
               <td>桃莉羊無性複製、重組 DNA 製胰島素、突變諮詢、桃莉陷阱</td>
@@ -550,63 +618,7 @@
               <td>桃莉屬無性生殖且性狀同供核母羊 A、體細胞突變不遺傳給子代</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--emerald);">七下 4-1 生物的命名與分類階層</strong></td>
-              <td>《林奈分類特攻隊：二名法與七階層》</td>
-              <td>校園五生態區二分叉檢索表鑑定累計物種數（種）</td>
-              <td>界門綱目科屬種、林奈二名法、騾子非同種檢核、種小名陷阱</td>
-              <td>七階層倒金字塔＋二名法(屬名大寫/種小名小寫)＋同種定義＋五界檢索表</td>
-              <td>判斷親緣看前面【屬名】不看種小名、馬驢生無育力騾屬不同種、病毒不入五界</td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--cyan);">七下 5-1 族群估算（抓放與樣區法）</strong></td>
-              <td>《生態數豆大偵探：抓放與樣區採樣》</td>
-              <td>豆子捉放法五輪推算族群總數 N=(M×n)/m（隻）</td>
-              <td>捉放法六步、樣區採樣法、族群動態負荷量、標記脫落陷阱</td>
-              <td>捉放公式與偏大/偏小誤差＋樣區法隨機多點＋四動態與 S 型負荷量</td>
-              <td>標記脫落 m 變小→估算【偏大】、植物用樣區法不可專挑最密處</td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--green);">七下 5-1～5-2 生態層次與生物圈</strong></td>
-              <td>《地球生態艦隊：族群群集與生物圈》</td>
-              <td>校園生態池五棲地群集物種豐富度累計實測（種）</td>
-              <td>個體到生物圈 5 層、族群三條件、生態系角色、所有魚陷阱</td>
-              <td>五層次同心圓(個體→族群→群集→生態系→生物圈)＋三大生物角色</td>
-              <td>池塘所有的魚屬【群集】、禿鷹蚯蚓屬消費者、生物圈海平面上下各10km</td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--teal);">七下 5-2 食物鏈、食物網與交互作用</strong></td>
-              <td>《森林食物網大偵探：誰吃誰與連動》</td>
-              <td>移除天敵後五季野兔暴增與飢荒崩盤曲線（隻）</td>
-              <td>草原食物鏈箭頭、五大交互作用、海洋生物放大、箭頭反向陷阱</td>
-              <td>草原食物網(被吃→吃者)＋雙重捕食競爭＋互利寄生＋複雜度與生物放大</td>
-              <td>箭頭永遠由被吃→吃者、鷹蛇兼具捕食與競爭、難分解毒素頂端濃度最高</td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--amber);">七下 5-2 能量塔與物質循環</strong></td>
-              <td>《十分之一能源塔：能量與碳氮水循環》</td>
-              <td>能量金字塔五階層十分之一定律遞減（10000→1 kcal）</td>
-              <td>能量十分之一單向、碳循環、氮循環固氮菌（3 關）</td>
-              <td>四層能量金字塔(10%傳/90%熱散)＋能量單向 vs 物質循環＋碳氮水循環</td>
-              <td>能量單向不循環、物質才循環利用、動植物不能直吸 N₂ 須靠固氮細菌</td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--sky);">七下 5-2 生物之間的交互關係</strong></td>
-              <td>《森林關係偵探社：五大交互作用》</td>
-              <td>雪兔與猞猁五季掠食動態波動曲線實測</td>
-              <td>掠食波動週期、種間競爭區位分化、豆科根瘤菌互利共生（3 關）</td>
-              <td>五大交互關係符號(＋/－/0)與經典生物實例 8 格圖解</td>
-              <td>競爭＝(－,－)、附生蘭花＝片利共生、菟絲子＝寄生、寄生多不立刻致死</td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--rose);">七下 5-2 生物放大作用</strong></td>
-              <td>《毒物追蹤特務：食物鏈生物放大》</td>
-              <td>五階層海洋重金屬濃度 0.04→400 ppm 累積模擬</td>
-              <td>海洋重金屬放大、DDT 老鷹危機、減塑底食行動（3 關）</td>
-              <td>能量正金字塔 vs 毒物倒金字塔與公害食安 8 格</td>
-              <td>能量遞減 1/10 vs 毒物倍增濃縮、最高級消費者濃度最高</td>
-            </tr>
-            <tr>
-              <td><strong style="color:var(--amber);">七下 3 章 演化與化石</strong></td>
+              <td><strong style="color:var(--amber);">七下 3-1 化石與生物的演化</strong></td>
               <td>《時光化石獵人：達爾文天擇與地層》</td>
               <td>工業革命深色樺尺蛾五世代比例（10%→90%）實測</td>
               <td>達爾文天擇四部曲、抗生素篩選超級細菌、三大地質年代（3 關）</td>
@@ -614,7 +626,15 @@
               <td>先有隨機遺傳變異再經環境篩選、高山珊瑚化石＝古代海底隆起</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--purple);">七下 4-2 原核與原生生物界</strong></td>
+              <td><strong style="color:var(--emerald);">七下 3-2 生物的命名與分類階層</strong></td>
+              <td>《林奈分類特攻隊：二名法與七階層》</td>
+              <td>校園五生態區二分叉檢索表鑑定累計物種數（種）</td>
+              <td>界門綱目科屬種、林奈二名法、騾子非同種檢核、種小名陷阱</td>
+              <td>七階層倒金字塔＋二名法(屬名大寫/種小名小寫)＋同種定義＋五界檢索表</td>
+              <td>判斷親緣看前面【屬名】不看種小名、馬驢生無育力騾屬不同種、病毒不入五界</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--purple);">七下 3-3 原核與原生生物界</strong></td>
               <td>《微觀星球大探索：無核 vs 真核》</td>
               <td>室溫細菌每 20 分鐘二分分裂指數倍增（10→160 萬）</td>
               <td>原核到真核演化、乳酸菌優格發酵、優養化藻華缺氧（3 關）</td>
@@ -622,7 +642,7 @@
               <td>藍綠菌屬原核無葉綠體、海帶昆布屬原生藻類非植物、病毒不屬五界</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--orange);">七下 4-3 真菌界</strong></td>
+              <td><strong style="color:var(--orange);">七下 3-3 真菌界（菌物界）</strong></td>
               <td>《蘑菇分解特攻隊：無葉綠體王國》</td>
               <td>35°C 溫糖水酵母菌五時段 CO₂ 產氣量（4→52 mL）</td>
               <td>吐司發黴孢子繁殖、酵母麵包發酵、弗萊明發現盤尼西林（3 關）</td>
@@ -630,7 +650,7 @@
               <td>香菇無葉綠體非植物、酵母菌唯一單細胞無菌絲、盤尼西林只殺細菌</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--green);">七下 4-4 植物界</strong></td>
+              <td><strong style="color:var(--green);">七下 3-4 植物界</strong></td>
               <td>《綠葉登陸遠征軍：四大植物演化樹》</td>
               <td>校園五微棲地植物四大類群累計物種數（2→26 種）</td>
               <td>植物由水登陸演化樹、四大類群檢索、被子花果散播（3 關）</td>
@@ -638,7 +658,7 @@
               <td>松樹毬果非果實、蘚苔無維管束、單平行散鬚三 vs 雙網環軸四五</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--teal);">七下 4-5 無脊椎動物</strong></td>
+              <td><strong style="color:var(--teal);">七下 3-5 無脊椎動物</strong></td>
               <td>《海底奇兵與昆蟲王國：六大門》</td>
               <td>無脊椎五大代表門全球物種數規模（節肢 120 萬種）</td>
               <td>蝴蝶完全變態、節肢外骨骼蛻皮、六大門構造演進（3 關）</td>
@@ -646,7 +666,7 @@
               <td>蜘蛛 4 對足非昆蟲、章魚海星非魚類、外骨骼不長大必定期蛻皮</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--sky);">七下 4-5 脊索動物門</strong></td>
+              <td><strong style="color:var(--sky);">七下 3-5 脊索動物門</strong></td>
               <td>《脊椎英雄聯盟：水陸空五大綱》</td>
               <td>外溫動物隨環境氣溫 5→35°C 五點體溫起伏（8→34°C）</td>
               <td>五大脊椎演化序、青蛙水陸變態、鳥類飛行五大特化（3 關）</td>
@@ -654,20 +674,52 @@
               <td>魚兩爬外溫 vs 鳥哺內溫、鯨豚蝙蝠＝哺乳類、鴨嘴獸＝卵生哺乳類</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--sky);">七上 1-3 擴散與滲透作用</strong></td>
-              <td>《細胞門衛特攻隊：擴散滲透通道》</td>
-              <td>五水溫（10→50°C）紅墨水自然擴散均勻耗時實測</td>
-              <td>紅墨水動態平衡、大分子分解走蛋白通道、醃漬小黃瓜出水（3 關）</td>
-              <td>擴散/滲透/四通道/紅血球 vs 植物細胞三溶液 8 格</td>
-              <td>動態平衡分子仍持續雙向動、植物泡清水有細胞壁不會破</td>
+              <td><strong style="color:var(--cyan);">七下 4-1 族群估算（抓放與樣區法）</strong></td>
+              <td>《生態數豆大偵探：抓放與樣區採樣》</td>
+              <td>豆子捉放法五輪推算族群總數 N=(M×n)/m（隻）</td>
+              <td>捉放法六步、樣區採樣法、族群動態負荷量、標記脫落陷阱</td>
+              <td>捉放公式與偏大/偏小誤差＋樣區法隨機多點＋四動態與 S 型負荷量</td>
+              <td>標記脫落 m 變小→估算【偏大】、植物用樣區法不可專挑最密處</td>
             </tr>
             <tr>
-              <td><strong style="color:var(--amber);">七上 3-1 年輪如何形成</strong></td>
-              <td>《神木年輪偵探：春材秋材密碼》</td>
-              <td>樹幹連續五年年輪寬度（mm）實測與古氣候乾旱反推</td>
-              <td>木本莖由內而外、一年春材秋材形成、生長錐讀古氣候（3 關）</td>
-              <td>形成層/木質部/春材秋材/中心老外側新/無年輪條件 8 格</td>
-              <td>年輪 100% 全是木質部非韌皮部、中心最老、竹子與熱帶雨林無年輪</td>
+              <td><strong style="color:var(--green);">七下 4-1 生態層次與生物圈</strong></td>
+              <td>《地球生態艦隊：族群群集與生物圈》</td>
+              <td>校園生態池五棲地群集物種豐富度累計實測（種）</td>
+              <td>個體到生物圈 5 層、族群三條件、生態系角色、所有魚陷阱</td>
+              <td>五層次同心圓(個體→族群→群集→生態系→生物圈)＋三大生物角色</td>
+              <td>池塘所有的魚屬【群集】、禿鷹蚯蚓屬消費者、生物圈海平面上下各10km</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--sky);">七下 4-2 生物間的互動關係</strong></td>
+              <td>《森林關係偵探社：五大交互作用》</td>
+              <td>雪兔與猞猁五季掠食動態波動曲線實測</td>
+              <td>掠食波動週期、種間競爭區位分化、豆科根瘤菌互利共生（3 關）</td>
+              <td>五大交互關係符號(＋/－/0)與經典生物實例 8 格圖解</td>
+              <td>競爭＝(－,－)、附生蘭花＝片利共生、菟絲子＝寄生、寄生多不立刻致死</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--teal);">七下 4-3 食物鏈與食物網</strong></td>
+              <td>《森林食物網大偵探：誰吃誰與連動》</td>
+              <td>移除天敵後五季野兔暴增與飢荒崩盤曲線（隻）</td>
+              <td>草原食物鏈箭頭、五大交互作用、海洋生物放大、箭頭反向陷阱</td>
+              <td>草原食物網(被吃→吃者)＋雙重捕食競爭＋互利寄生＋複雜度與生物放大</td>
+              <td>箭頭永遠由被吃→吃者、鷹蛇兼具捕食與競爭、難分解毒素頂端濃度最高</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--amber);">七下 4-3 能量塔與物質循環</strong></td>
+              <td>《十分之一能源塔：能量與碳氮水循環》</td>
+              <td>能量金字塔五階層十分之一定律遞減（10000→1 kcal）</td>
+              <td>能量十分之一單向、碳循環、氮循環固氮菌（3 關）</td>
+              <td>四層能量金字塔(10%傳/90%熱散)＋能量單向 vs 物質循環＋碳氮水循環</td>
+              <td>能量單向不循環、物質才循環利用、動植物不能直吸 N₂ 須靠固氮細菌</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--rose);">七下 5-2 生物放大作用（汙染危機）</strong></td>
+              <td>《毒物追蹤特務：食物鏈生物放大》</td>
+              <td>五階層海洋重金屬濃度 0.04→400 ppm 累積模擬</td>
+              <td>海洋重金屬放大、DDT 老鷹危機、減塑底食行動（3 關）</td>
+              <td>能量正金字塔 vs 毒物倒金字塔與公害食安 8 格</td>
+              <td>能量遞減 1/10 vs 毒物倍增濃縮、最高級消費者濃度最高</td>
             </tr>
           </tbody>
         </table>
@@ -678,7 +730,7 @@
     <section class="skill-banner">
       <div>
         <h3 style="font-size:1.05rem; color:#e9d5ff; margin-bottom:4px;">🧩 給自然科共備夥伴：一鍵產出新單元的「自主學習公開課技能包」</h3>
-        <p style="font-size:0.84rem; color:#cbd5e1;">本教學島嶼九大單元皆透過自製 Antigravity 技能 <code>science-srl-lesson-kit</code> 打造，下載 ZIP 即可快速擴充七下、八九年級自然科單元！</p>
+        <p style="font-size:0.84rem; color:#cbd5e1;">本教學島嶼全 28 單元皆透過自製 Antigravity 技能 <code>science-srl-lesson-kit</code> 打造，下載 ZIP 即可快速擴充七下、八九年級自然科單元！</p>
       </div>
       <div class="btn-row" style="margin:0;">
         <a class="btn purple" href="https://otterlin.github.io/reaction-lesson-hub/downloads/science-srl-lesson-kit.zip" download>⬇️ 下載技能包 ZIP (58 KB)</a>
@@ -709,8 +761,8 @@
 
     const UNITS = [
       {
-        id: 'cell', ch: 'ch1', theme: 'indigo',
-        chap: '第 1 章｜1-2 細胞構造',
+        id: 'cell', omrId: 1, sem: 'g7a', ch: 'h7a-ch2', theme: 'indigo',
+        chap: '翰林七上 Ch2｜2-1～2-2 細胞的構造',
         title: '🔬 細胞構造與細胞學說',
         comic: '🔬 漫畫主題：《顯微鏡特攻隊：細胞基地大解密》',
         desc: '顯微鏡低高倍視野細胞數實測、顯微對焦與細胞學說排序、動植物細胞雙圖 8 格解剖填圖（含各題錯題人數統計）。',
@@ -724,8 +776,23 @@
         pptxUrl: 'https://otterlin.github.io/cell-lesson-hub/downloads/' + encodeURIComponent('01_細胞構造與細胞學說_圖解教學簡報.pptx')
       },
       {
-        id: 'photo', ch: 'ch2', theme: 'emerald',
-        chap: '第 2 章｜2-2 光合作用',
+        id: 'diffusion', omrId: 29, sem: 'g7a', ch: 'h7a-ch2', theme: 'sky',
+        chap: '翰林七上 Ch2｜2-3 物質進出細胞',
+        title: '💧 擴散作用與滲透作用（物質進出細胞）',
+        comic: '💧 人物彩漫：《細胞門衛特攻隊：擴散、滲透與通道蛋白》',
+        desc: '五水溫紅墨水自然擴散耗時實測、3 關動態平衡/通道蛋白/醃漬出水排序、細胞膜四通道與紅血球/植物滲透 8 格填圖！',
+        pills: ['⏱️ 五水溫擴散', '🧠 3關滲透排序', '🩻 細胞膜8格填圖', '📄 雙面漫畫單'],
+        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lab/',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/downloads/' + encodeURIComponent('01_擴散作用與滲透作用（物質進出細胞）_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/downloads/' + encodeURIComponent('02_擴散作用與滲透作用（物質進出細胞）_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/downloads/' + encodeURIComponent('01_擴散作用與滲透作用（物質進出細胞）_圖解教學簡報.pptx')
+      },
+      {
+        id: 'photo', omrId: 2, sem: 'g7a', ch: 'h7a-ch3', theme: 'emerald',
+        chap: '翰林七上 Ch3｜3-3 植物製造養分',
         title: '☀️ 光合作用與葉片澱粉測定',
         comic: '☀️ 漫畫主題：《葉綠體太陽能工廠：澱粉大作戰》',
         desc: '水蘊草五距離產氧氣泡速率探究、澱粉測定與隔水加熱安全排序、葉片橫切面與光暗反應 8 格填圖錯題診斷。',
@@ -739,8 +806,8 @@
         pptxUrl: 'https://otterlin.github.io/photo-lesson-hub/downloads/' + encodeURIComponent('01_光合作用與葉片澱粉測定_圖解教學簡報.pptx')
       },
       {
-        id: 'digest', ch: 'ch2', theme: 'orange',
-        chap: '第 2 章｜2-3 消化系統',
+        id: 'digest', omrId: 3, sem: 'g7a', ch: 'h7a-ch3', theme: 'orange',
+        chap: '翰林七上 Ch3｜3-2・3-4 酵素與消化',
         title: '🍔 人體的消化系統與酵素作用',
         comic: '🍔 漫畫主題：《消化特攻隊：營養分解大冒險》',
         desc: '五溫度唾液澱粉酶鐘形活性曲線、消化道 7 站與膽汁乳化路徑排序、人體消化器官 8 格解剖填圖與錯題看板。',
@@ -754,8 +821,8 @@
         pptxUrl: 'https://otterlin.github.io/digest-lesson-hub/downloads/' + encodeURIComponent('01_人體的消化系統與酵素作用_圖解教學簡報.pptx')
       },
       {
-        id: 'plant', ch: 'ch3', theme: 'green',
-        chap: '第 3 章｜3-1 植物運輸',
+        id: 'plant', omrId: 4, sem: 'g7a', ch: 'h7a-ch4', theme: 'green',
+        chap: '翰林七上 Ch4｜4-1～4-2 植物運輸',
         title: '🌿 植物的運輸作用與維管束',
         comic: '🌿 漫畫主題：《維管束雙向高鐵：蒸散拉水大作戰》',
         desc: '芹菜五時段蒸散吸水量實測、木質部／韌皮部與環狀剝皮陷阱排序、單雙子葉莖切面與年輪 8 格填圖測驗。',
@@ -769,8 +836,23 @@
         pptxUrl: 'https://otterlin.github.io/plant-lesson-hub/downloads/' + encodeURIComponent('01_植物的運輸作用與維管束構造_圖解教學簡報.pptx')
       },
       {
-        id: 'circulatory', ch: 'ch3', theme: 'rose',
-        chap: '第 3 章｜3-2 循環系統',
+        id: 'tree-rings', omrId: 30, sem: 'g7a', ch: 'h7a-ch4', theme: 'amber',
+        chap: '翰林七上 Ch4｜4-1 年輪形成',
+        title: '🪵 年輪如何形成（形成層・春材秋材）',
+        comic: '🪵 人物彩漫：《神木年輪偵探：形成層與古氣候密碼》',
+        desc: '神木連續五年年輪寬度反推古氣候實測、3 關木本莖由內而外/春材秋材形成/生長錐排序、樹幹剖面與年輪 8 格填圖！',
+        pills: ['📏 五年年輪實測', '🧠 3關年輪排序', '🩻 年輪8格填圖', '📄 雙面漫畫單'],
+        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lab/',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/downloads/' + encodeURIComponent('01_年輪如何形成（形成層・春材秋材與樹幹密碼）_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/downloads/' + encodeURIComponent('02_年輪如何形成（形成層・春材秋材與樹幹密碼）_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/downloads/' + encodeURIComponent('01_年輪如何形成（形成層・春材秋材與樹幹密碼）_圖解教學簡報.pptx')
+      },
+      {
+        id: 'circulatory', omrId: 5, sem: 'g7a', ch: 'h7a-ch4', theme: 'rose',
+        chap: '翰林七上 Ch4｜4-3～4-4 血液循環',
         title: '❤️ 人體的循環系統與雙重循環',
         comic: '🚆 漫畫主題：《紅血球特快車：心肺大冒險》',
         desc: '運動前後五時段脈搏實測、體／肺循環與靜脈注射路徑排序、心臟四腔室與四大血管 8 格解剖填圖與錯題統計。',
@@ -784,8 +866,8 @@
         pptxUrl: 'https://otterlin.github.io/circulatory-lesson-hub/downloads/' + encodeURIComponent('01_人體的循環系統與雙重循環_圖解教學簡報.pptx')
       },
       {
-        id: 'immune', ch: 'ch3', theme: 'sky',
-        chap: '第 3 章｜3-3 免疫反應',
+        id: 'immune', omrId: 6, sem: 'g7a', ch: 'h7a-ch4', theme: 'sky',
+        chap: '翰林七上 Ch4｜4-4 淋巴與人體防禦',
         title: '🛡️ 人體的三道防線與免疫反應',
         comic: '🛡️ 漫畫主題：《白血球防衛隊：病毒入侵大作戰》',
         desc: '初次 vs. 再次免疫抗體濃度記憶曲線、發炎吞噬與疫苗路徑排序、三道防線 8 格概念填圖與錯題人數看板。',
@@ -799,8 +881,8 @@
         pptxUrl: 'https://otterlin.github.io/immune-lesson-hub/downloads/' + encodeURIComponent('01_人體的三道防線與免疫反應_圖解教學簡報.pptx')
       },
       {
-        id: 'reaction', ch: 'ch4', theme: 'amber',
-        chap: '第 4 章｜4-1 神經系統',
+        id: 'reaction', omrId: 7, sem: 'g7a', ch: 'h7a-ch5', theme: 'amber',
+        chap: '翰林七上 Ch5｜5-1～5-2 神經系統',
         title: '⚡ 神經系統與反應時間測定',
         comic: '⚡ 漫畫主題：《閃電特務：神經反應大作戰》',
         desc: '六合一旗艦實驗室（實體接尺 × 視覺 × 聽覺 × 神槍手射擊 × 神經排序 × 中樞周圍填圖）＋ 15 頁互動網頁簡報！',
@@ -815,8 +897,8 @@
         pptxUrl: 'https://otterlin.github.io/reaction-lesson-hub/downloads/' + encodeURIComponent('國中自然_神經傳導與反應時間測定_圖解教學簡報.pptx')
       },
       {
-        id: 'endocrine', ch: 'ch4', theme: 'teal',
-        chap: '第 4 章｜4-2 內分泌系統',
+        id: 'endocrine', omrId: 8, sem: 'g7a', ch: 'h7a-ch5', theme: 'teal',
+        chap: '翰林七上 Ch5｜5-3 內分泌系統',
         title: '🧬 內分泌系統與血糖恆定調節',
         comic: '🧬 漫畫主題：《荷爾蒙特攻隊：血糖危機大作戰》',
         desc: '餐後五時段血糖波動登錄、胰島素／升糖素／腎上腺素路徑排序、六大內分泌腺體 8 格解剖填圖與錯題看板。',
@@ -830,8 +912,8 @@
         pptxUrl: 'https://otterlin.github.io/endocrine-lesson-hub/downloads/' + encodeURIComponent('01_內分泌系統與血糖恆定調節_圖解教學簡報.pptx')
       },
       {
-        id: 'homeo', ch: 'ch5', theme: 'purple',
-        chap: '第 5 章｜5-1～5-3 恆定性',
+        id: 'homeo', omrId: 9, sem: 'g7a', ch: 'h7a-ch6', theme: 'purple',
+        chap: '翰林七上 Ch6｜6-1～6-3 生物體恆定',
         title: '🌡️ 生物的恆定性（呼吸・體溫・排泄）',
         comic: '🌡️ 漫畫主題：《恆定守護神：體溫呼吸排泄平衡戰》',
         desc: '運動前後五時段呼吸頻率曲線、吸氣力學與肝腎解毒排泄排序、呼吸／泌尿／體溫與水分恆定 8 格總複習填圖！',
@@ -845,8 +927,8 @@
         pptxUrl: 'https://otterlin.github.io/homeo-lesson-hub/downloads/' + encodeURIComponent('01_生物的恆定性（呼吸・體溫・排泄）_圖解教學簡報.pptx')
       },
       {
-        id: 'division', ch: 'ch7b1', theme: 'indigo',
-        chap: '七下第 1 章｜1-1 生殖與分裂',
+        id: 'division', omrId: 10, sem: 'g7b', ch: 'h7b-ch1', theme: 'indigo',
+        chap: '翰林七下 Ch1｜1-1 細胞的分裂',
         title: '🧬 細胞分裂與減數分裂',
         comic: '🧬 漫畫主題：《染色體雙胞胎特攻隊：分裂大決戰》',
         desc: '人類減數分裂五階段 DNA 曲線（46→92→46→23→46）、細胞分裂 vs. 減數分裂與複製次數陷阱排序、雙圖染色體變化 8 格解剖填圖！',
@@ -860,8 +942,8 @@
         pptxUrl: 'https://otterlin.github.io/division-lesson-hub/downloads/' + encodeURIComponent('01_細胞分裂與減數分裂_圖解教學簡報.pptx')
       },
       {
-        id: 'repro', ch: 'ch7b1', theme: 'rose',
-        chap: '七下第 1 章｜1-2～1-3 生殖方式',
+        id: 'repro', omrId: 11, sem: 'g7b', ch: 'h7b-ch1', theme: 'rose',
+        chap: '翰林七下 Ch1｜1-2～1-3 無性與有性生殖',
         title: '🌸 有性生殖與無性生殖',
         comic: '🌸 AI 彩漫：《生命繁衍大作戰：無性 vs. 有性》',
         desc: '落地生根五時段發芽實測、被子植物受精變果實與動物登陸排序、花朵果實＋生雞蛋胚盤繫帶＋胎盤 8 格解剖填圖！',
@@ -875,8 +957,8 @@
         pptxUrl: 'https://otterlin.github.io/repro-lesson-hub/downloads/' + encodeURIComponent('01_有性生殖與無性生殖_圖解教學簡報.pptx')
       },
       {
-        id: 'genetics', ch: 'ch7b2', theme: 'sky',
-        chap: '七下第 2 章｜2-1～2-2 遺傳法則',
+        id: 'genetics', omrId: 12, sem: 'g7b', ch: 'h7b-ch2', theme: 'sky',
+        chap: '翰林七下 Ch2｜2-1～2-2 遺傳與人類遺傳',
         title: '🧬 孟德爾遺傳法則與人類遺傳',
         comic: '🧬 AI 彩漫：《豌豆密碼偵探：棋盤與血型性別》',
         desc: '雙硬幣模擬 Tt×Tt 五輪大數據逼近 75%（3:1）、ABO 血型破案與性別決定排序、棋盤方格＋XX/XY＋血型 8 格填圖！',
@@ -890,8 +972,8 @@
         pptxUrl: 'https://otterlin.github.io/genetics-lesson-hub/downloads/' + encodeURIComponent('01_遺傳法則（孟德爾・棋盤方格・血型與性別）_圖解教學簡報.pptx')
       },
       {
-        id: 'biotech', ch: 'ch7b2', theme: 'purple',
-        chap: '七下第 2 章｜2-3～2-4 生物科技',
+        id: 'biotech', omrId: 13, sem: 'g7b', ch: 'h7b-ch2', theme: 'purple',
+        chap: '翰林七下 Ch2｜2-3～2-4 突變與生物技術',
         title: '🧪 突變、遺傳諮詢與生物科技',
         comic: '🧪 AI 彩漫：《基因魔法實驗室：突變與複製羊》',
         desc: '轉基因細菌產胰島素五時段曲線、桃莉羊無性複製與重組 DNA 排序、突變誘因＋三母羊桃莉＋DNA指紋 8 格填圖！',
@@ -905,113 +987,8 @@
         pptxUrl: 'https://otterlin.github.io/biotech-lesson-hub/downloads/' + encodeURIComponent('01_突變、遺傳諮詢與生物科技_圖解教學簡報.pptx')
       },
       {
-        id: 'taxonomy', ch: 'ch7b4', theme: 'emerald',
-        chap: '七下第 4 章｜4-1 生物分類',
-        title: '🏷️ 生物的命名與分類階層',
-        comic: '🏷️ AI 彩漫：《林奈分類特攻隊：二名法與七階層》',
-        desc: '校園五區檢索表累計物種鑑定、界門綱目科屬種與騾子同種定義排序、七階層倒金字塔＋二名法＋五界檢索表 8 格填圖！',
-        pills: ['🔎 五區檢索鑑定', '🧠 4關分類排序', '🩻 分類8格填圖', '🎨 AI擬人彩漫'],
-        hubUrl: 'https://otterlin.github.io/taxonomy-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/taxonomy-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/taxonomy-lesson-hub/downloads/' + encodeURIComponent('01_生物的命名與分類階層（二名法・七階層・檢索表）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/taxonomy-lesson-hub/downloads/' + encodeURIComponent('02_生物的命名與分類階層（二名法・七階層・檢索表）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/taxonomy-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/taxonomy-lesson-hub/downloads/' + encodeURIComponent('01_生物的命名與分類階層（二名法・七階層・檢索表）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'pop-est', ch: 'ch7b5', theme: 'sky',
-        chap: '七下第 5 章｜5-1 族群估算',
-        title: '🐾 族群的估算：抓放法與樣區採樣法',
-        comic: '🐾 人物彩漫：《生態數豆大偵探：抓放與樣區採樣》',
-        desc: '豆子捉放法五輪推算 N=(M×n)/m、樣區採樣與標記脫落偏大誤差排序、捉放誤差與環境負荷量 S 型曲線 8 格填圖！',
-        pills: ['🐾 五輪捉放估算', '🧠 4關採樣排序', '🩻 估算8格填圖', '📄 雙面人物彩漫'],
-        hubUrl: 'https://otterlin.github.io/pop-est-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/pop-est-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/pop-est-lesson-hub/downloads/' + encodeURIComponent('01_族群的估算：抓放法與樣區採樣法_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/pop-est-lesson-hub/downloads/' + encodeURIComponent('02_族群的估算：抓放法與樣區採樣法_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/pop-est-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/pop-est-lesson-hub/downloads/' + encodeURIComponent('01_族群的估算：抓放法與樣區採樣法_圖解教學簡報.pptx')
-      },
-      {
-        id: 'eco-levels', ch: 'ch7b5', theme: 'green',
-        chap: '七下第 5 章｜5-1～5-2 生態層次',
-        title: '🌍 族群、群集、生態系與生物圈',
-        comic: '🌍 人物彩漫：《地球生態艦隊：族群群集與生物圈》',
-        desc: '生態池五棲地群集物種豐富度實測、個體→生物圈五層次與「所有魚」陷阱排序、同心圓五層次與三大生物角色 8 格填圖！',
-        pills: ['🌍 五棲地豐富度', '🧠 4關層次排序', '🩻 生態8格填圖', '📄 雙面人物彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/downloads/' + encodeURIComponent('01_族群、群集、生態系與生物圈_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/downloads/' + encodeURIComponent('02_族群、群集、生態系與生物圈_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/downloads/' + encodeURIComponent('01_族群、群集、生態系與生物圈_圖解教學簡報.pptx')
-      },
-      {
-        id: 'foodweb', ch: 'ch7b5', theme: 'teal',
-        chap: '七下第 5 章｜5-2 食物網',
-        title: '🕸️ 食物鏈與食物網（交互作用與生物放大）',
-        comic: '🕸️ 人物彩漫：《森林食物網大偵探：誰吃誰與連動》',
-        desc: '移除天敵五季野兔波動曲線、食物鏈箭頭與五大共生排序、草原食物網＋捕食兼競爭＋生物放大效應 8 格填圖！',
-        pills: ['🐇 五季族群波動', '🧠 4關食網排序', '🩻 食網8格填圖', '📄 雙面人物彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/downloads/' + encodeURIComponent('01_食物鏈與食物網（交互作用與生物放大）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/downloads/' + encodeURIComponent('02_食物鏈與食物網（交互作用與生物放大）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/downloads/' + encodeURIComponent('01_食物鏈與食物網（交互作用與生物放大）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'energy-cycle', ch: 'ch7b5', theme: 'amber',
-        chap: '七下第 5 章｜5-2 能量與循環',
-        title: '🔺 能量塔：能量流動與物質循環',
-        comic: '🔺 人物彩漫：《十分之一能源塔：能量與碳氮水循環》',
-        desc: '能量金字塔五階層十分之一遞減實測（10000→1 kcal）、碳氮循環與能量單向陷阱排序、能量塔與三大循環 8 格填圖！',
-        pills: ['🔺 十分之一遞減', '🧠 3關循環排序', '🩻 循環8格填圖', '📄 雙面人物彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/downloads/' + encodeURIComponent('01_能量塔：能量流動與物質循環（碳・氮・水）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/downloads/' + encodeURIComponent('02_能量塔：能量流動與物質循環（碳・氮・水）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/downloads/' + encodeURIComponent('01_能量塔：能量流動與物質循環（碳・氮・水）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'eco-inter', omrId: 21, ch: 'ch7b5', theme: 'sky',
-        chap: '七下第 5 章｜5-2 種間交互關係',
-        title: '🤝 生物之間的交互關係（掠食・競爭・寄生・共生）',
-        comic: '🤝 AI 彩漫：《森林關係偵探社：五大交互作用＋－0》',
-        desc: '雪兔與猞猁五季掠食滯後波動實測、3 關掠食／競爭區位分化／互利共生排序、五大交互符號與附生蘭花 vs 菟絲子 8 格填圖！',
-        pills: ['🐇 五季掠食波動', '🧠 3關關係排序', '🩻 關係8格填圖', '🎨 AI動漫彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/downloads/' + encodeURIComponent('01_生物之間的交互關係（掠食・競爭・寄生・共生）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/downloads/' + encodeURIComponent('02_生物之間的交互關係（掠食・競爭・寄生・共生）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/downloads/' + encodeURIComponent('01_生物之間的交互關係（掠食・競爭・寄生・共生）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'biomagnify', omrId: 22, ch: 'ch7b5', theme: 'rose',
-        chap: '七下第 5 章｜5-2 生物放大作用',
-        title: '☠️ 生物放大作用（重金屬・農藥與食安）',
-        comic: '☠️ AI 彩漫：《毒物追蹤特務：食物鏈生物放大》',
-        desc: '五階層海洋重金屬 0.04→400 ppm 累積模擬、3 關重金屬/DDT/底食排序、能量正塔 vs 毒物倒塔 8 格圖解填圖！',
-        pills: ['☠️ 萬倍濃縮模擬', '🧠 3關毒物排序', '🩻 正倒塔8格填圖', '🎨 AI動漫彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/downloads/' + encodeURIComponent('01_生物放大作用（重金屬・農藥累積與食安保育）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/downloads/' + encodeURIComponent('02_生物放大作用（重金屬・農藥累積與食安保育）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/downloads/' + encodeURIComponent('01_生物放大作用（重金屬・農藥累積與食安保育）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'evolution', omrId: 23, ch: 'ch7b3', theme: 'amber',
-        chap: '七下第 3 章｜3-1～3-2 演化與化石',
+        id: 'evolution', omrId: 23, sem: 'g7b', ch: 'h7b-ch3', theme: 'amber',
+        chap: '翰林七下 Ch3｜3-1 化石與演化',
         title: '🦖 演化與化石（天擇說・地層與年代）',
         comic: '🦖 AI 彩漫：《時光化石獵人：達爾文天擇與地層》',
         desc: '工業革命深色樺尺蛾五世代比例實測、3 關天擇四部曲/超級細菌/三大年代排序、天擇與沉積岩地層 8 格填圖！',
@@ -1025,8 +1002,23 @@
         pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/evolution-lesson-hub/downloads/' + encodeURIComponent('01_演化與化石（天擇說・化石證據與地質年代）_圖解教學簡報.pptx')
       },
       {
-        id: 'monera-protist', omrId: 24, ch: 'ch7b4', theme: 'purple',
-        chap: '七下第 4 章｜4-2 原核與原生生物界',
+        id: 'taxonomy', omrId: 14, sem: 'g7b', ch: 'h7b-ch3', theme: 'emerald',
+        chap: '翰林七下 Ch3｜3-2 生物的分類',
+        title: '🏷️ 生物的命名與分類階層',
+        comic: '🏷️ AI 彩漫：《林奈分類特攻隊：二名法與七階層》',
+        desc: '校園五區檢索表累計物種鑑定、界門綱目科屬種與騾子同種定義排序、七階層倒金字塔＋二名法＋五界檢索表 8 格填圖！',
+        pills: ['🔎 五區檢索鑑定', '🧠 4關分類排序', '🩻 分類8格填圖', '🎨 AI擬人彩漫'],
+        hubUrl: 'https://otterlin.github.io/taxonomy-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/taxonomy-lab/',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/taxonomy-lesson-hub/downloads/' + encodeURIComponent('01_生物的命名與分類階層（二名法・七階層・檢索表）_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/taxonomy-lesson-hub/downloads/' + encodeURIComponent('02_生物的命名與分類階層（二名法・七階層・檢索表）_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/taxonomy-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/taxonomy-lesson-hub/downloads/' + encodeURIComponent('01_生物的命名與分類階層（二名法・七階層・檢索表）_圖解教學簡報.pptx')
+      },
+      {
+        id: 'monera-protist', omrId: 24, sem: 'g7b', ch: 'h7b-ch3', theme: 'purple',
+        chap: '翰林七下 Ch3｜3-3 原核與原生生物界',
         title: '🦠 原核生物界與原生生物界',
         comic: '🦠 AI 彩漫：《微觀星球大探索：無核 vs 真核》',
         desc: '細菌二分分裂五時段指數倍增、3 關原核演化/優格發酵/藻華優養化排序、無核膜藍綠菌與原生三大類 8 格填圖！',
@@ -1040,8 +1032,8 @@
         pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/monera-protist-lesson-hub/downloads/' + encodeURIComponent('01_原核生物界與原生生物界（細菌・藍綠菌・藻類・原生動物）_圖解教學簡報.pptx')
       },
       {
-        id: 'fungi', omrId: 25, ch: 'ch7b4', theme: 'orange',
-        chap: '七下第 4 章｜4-3 真菌界',
+        id: 'fungi', omrId: 25, sem: 'g7b', ch: 'h7b-ch3', theme: 'orange',
+        chap: '翰林七下 Ch3｜3-3 真菌界（菌物界）',
         title: '🍄 真菌界（酵母・黴菌・蕈類）',
         comic: '🍄 AI 彩漫：《蘑菇分解特攻隊：無葉綠體王國》',
         desc: '35°C 溫糖水酵母菌五時段 CO₂ 產氣實測、3 關孢子發黴/麵包發酵/盤尼西林排序、無葉綠體與三大真菌 8 格填圖！',
@@ -1055,8 +1047,8 @@
         pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/fungi-lesson-hub/downloads/' + encodeURIComponent('01_真菌界（酵母菌・黴菌・蕈類與自然清道夫）_圖解教學簡報.pptx')
       },
       {
-        id: 'plantae', omrId: 26, ch: 'ch7b4', theme: 'green',
-        chap: '七下第 4 章｜4-4 植物界',
+        id: 'plantae', omrId: 26, sem: 'g7b', ch: 'h7b-ch3', theme: 'green',
+        chap: '翰林七下 Ch3｜3-4 植物界',
         title: '🌿 植物界（蘚苔・蕨・裸子・被子）',
         comic: '🌿 AI 彩漫：《綠葉登陸遠征軍：四大植物演化樹》',
         desc: '校園五微棲地植物累計物種數實測、3 關登陸演化/檢索分類/花果散播排序、四大植物與單雙子葉 8 格填圖！',
@@ -1070,8 +1062,8 @@
         pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/plantae-lesson-hub/downloads/' + encodeURIComponent('01_植物界（蘚苔・蕨類・裸子・被子植物演化樹）_圖解教學簡報.pptx')
       },
       {
-        id: 'invertebrates', omrId: 27, ch: 'ch7b4', theme: 'teal',
-        chap: '七下第 4 章｜4-5 無脊椎動物',
+        id: 'invertebrates', omrId: 27, sem: 'g7b', ch: 'h7b-ch3', theme: 'teal',
+        chap: '翰林七下 Ch3｜3-5 動物界－無脊椎',
         title: '🦋 動物界－無脊椎動物（六大門）',
         comic: '🦋 AI 彩漫：《海底奇兵與昆蟲王國：六大門》',
         desc: '無脊椎五大門全球物種數規模實測、3 關蝴蝶完全變態/外骨骼蛻皮/六大門演進排序、六大門與節肢 8 格填圖！',
@@ -1085,8 +1077,8 @@
         pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/invertebrates-lesson-hub/downloads/' + encodeURIComponent('01_動物界－無脊椎動物（刺絲胞・扁形・軟體・環節・節肢・棘皮）_圖解教學簡報.pptx')
       },
       {
-        id: 'chordates', omrId: 28, ch: 'ch7b4', theme: 'indigo',
-        chap: '七下第 4 章｜4-5 脊索動物門',
+        id: 'chordates', omrId: 28, sem: 'g7b', ch: 'h7b-ch3', theme: 'indigo',
+        chap: '翰林七下 Ch3｜3-5 動物界－脊索動物',
         title: '🦅 動物界－脊索動物門（五大脊椎）',
         comic: '🦅 AI 彩漫：《脊椎英雄聯盟：水陸空五大綱》',
         desc: '外溫動物隨環境氣溫 5→35°C 體溫實測、3 關五大脊椎演化/青蛙變態/鳥類飛行排序、內外溫與鯨豚鴨嘴獸 8 格填圖！',
@@ -1100,34 +1092,94 @@
         pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/chordates-lesson-hub/downloads/' + encodeURIComponent('01_動物界－脊索動物門（魚・兩生・爬蟲・鳥・哺乳類）_圖解教學簡報.pptx')
       },
       {
-        id: 'diffusion', omrId: 29, ch: 'ch1', theme: 'sky',
-        chap: '七上第 1 章｜1-3 擴散與滲透',
-        title: '💧 擴散作用與滲透作用（物質進出細胞）',
-        comic: '💧 人物彩漫：《細胞門衛特攻隊：擴散、滲透與通道蛋白》',
-        desc: '五水溫紅墨水自然擴散耗時實測、3 關動態平衡/通道蛋白/醃漬出水排序、細胞膜四通道與紅血球/植物滲透 8 格填圖！',
-        pills: ['⏱️ 五水溫擴散', '🧠 3關滲透排序', '🩻 細胞膜8格填圖', '📄 雙面漫畫單'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lab/',
+        id: 'pop-est', omrId: 15, sem: 'g7b', ch: 'h7b-ch4', theme: 'sky',
+        chap: '翰林七下 Ch4｜4-1 族群個體數調查',
+        title: '🐾 族群的估算：抓放法與樣區採樣法',
+        comic: '🐾 人物彩漫：《生態數豆大偵探：抓放與樣區採樣》',
+        desc: '豆子捉放法五輪推算 N=(M×n)/m、樣區採樣與標記脫落偏大誤差排序、捉放誤差與環境負荷量 S 型曲線 8 格填圖！',
+        pills: ['🐾 五輪捉放估算', '🧠 4關採樣排序', '🩻 估算8格填圖', '📄 雙面人物彩漫'],
+        hubUrl: 'https://otterlin.github.io/pop-est-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/pop-est-lab/',
         orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/downloads/' + encodeURIComponent('01_擴散作用與滲透作用（物質進出細胞）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/downloads/' + encodeURIComponent('02_擴散作用與滲透作用（物質進出細胞）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/downloads/' + encodeURIComponent('01_擴散作用與滲透作用（物質進出細胞）_圖解教學簡報.pptx')
+        wsPdf: 'https://otterlin.github.io/pop-est-lesson-hub/downloads/' + encodeURIComponent('01_族群的估算：抓放法與樣區採樣法_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/pop-est-lesson-hub/downloads/' + encodeURIComponent('02_族群的估算：抓放法與樣區採樣法_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/pop-est-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/pop-est-lesson-hub/downloads/' + encodeURIComponent('01_族群的估算：抓放法與樣區採樣法_圖解教學簡報.pptx')
       },
       {
-        id: 'tree-rings', omrId: 30, ch: 'ch3', theme: 'amber',
-        chap: '七上第 3 章｜3-1 年輪形成',
-        title: '🪵 年輪如何形成（形成層・春材秋材）',
-        comic: '🪵 人物彩漫：《神木年輪偵探：形成層與古氣候密碼》',
-        desc: '神木連續五年年輪寬度反推古氣候實測、3 關木本莖由內而外/春材秋材形成/生長錐排序、樹幹剖面與年輪 8 格填圖！',
-        pills: ['📏 五年年輪實測', '🧠 3關年輪排序', '🩻 年輪8格填圖', '📄 雙面漫畫單'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lab/',
+        id: 'eco-levels', omrId: 16, sem: 'g7b', ch: 'h7b-ch4', theme: 'green',
+        chap: '翰林七下 Ch4｜4-1 族群、群集與生態系',
+        title: '🌍 族群、群集、生態系與生物圈',
+        comic: '🌍 人物彩漫：《地球生態艦隊：族群群集與生物圈》',
+        desc: '生態池五棲地群集物種豐富度實測、個體→生物圈五層次與「所有魚」陷阱排序、同心圓五層次與三大生物角色 8 格填圖！',
+        pills: ['🌍 五棲地豐富度', '🧠 4關層次排序', '🩻 生態8格填圖', '📄 雙面人物彩漫'],
+        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lab/',
         orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/downloads/' + encodeURIComponent('01_年輪如何形成（形成層・春材秋材與樹幹密碼）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/downloads/' + encodeURIComponent('02_年輪如何形成（形成層・春材秋材與樹幹密碼）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/downloads/' + encodeURIComponent('01_年輪如何形成（形成層・春材秋材與樹幹密碼）_圖解教學簡報.pptx')
+        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/downloads/' + encodeURIComponent('01_族群、群集、生態系與生物圈_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/downloads/' + encodeURIComponent('02_族群、群集、生態系與生物圈_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/downloads/' + encodeURIComponent('01_族群、群集、生態系與生物圈_圖解教學簡報.pptx')
+      },
+      {
+        id: 'eco-inter', omrId: 21, sem: 'g7b', ch: 'h7b-ch4', theme: 'sky',
+        chap: '翰林七下 Ch4｜4-2 生物間的互動關係',
+        title: '🤝 生物之間的交互關係（掠食・競爭・寄生・共生）',
+        comic: '🤝 AI 彩漫：《森林關係偵探社：五大交互作用＋－0》',
+        desc: '雪兔與猞猁五季掠食滯後波動實測、3 關掠食／競爭區位分化／互利共生排序、五大交互符號與附生蘭花 vs 菟絲子 8 格填圖！',
+        pills: ['🐇 五季掠食波動', '🧠 3關關係排序', '🩻 關係8格填圖', '🎨 AI動漫彩漫'],
+        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lab/',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/downloads/' + encodeURIComponent('01_生物之間的交互關係（掠食・競爭・寄生・共生）_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/downloads/' + encodeURIComponent('02_生物之間的交互關係（掠食・競爭・寄生・共生）_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/downloads/' + encodeURIComponent('01_生物之間的交互關係（掠食・競爭・寄生・共生）_圖解教學簡報.pptx')
+      },
+      {
+        id: 'foodweb', omrId: 17, sem: 'g7b', ch: 'h7b-ch4', theme: 'teal',
+        chap: '翰林七下 Ch4｜4-3 食物鏈與食物網',
+        title: '🕸️ 食物鏈與食物網（交互作用與生物放大）',
+        comic: '🕸️ 人物彩漫：《森林食物網大偵探：誰吃誰與連動》',
+        desc: '移除天敵五季野兔波動曲線、食物鏈箭頭與五大共生排序、草原食物網＋捕食兼競爭＋生物放大效應 8 格填圖！',
+        pills: ['🐇 五季族群波動', '🧠 4關食網排序', '🩻 食網8格填圖', '📄 雙面人物彩漫'],
+        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lab/',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/downloads/' + encodeURIComponent('01_食物鏈與食物網（交互作用與生物放大）_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/downloads/' + encodeURIComponent('02_食物鏈與食物網（交互作用與生物放大）_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/downloads/' + encodeURIComponent('01_食物鏈與食物網（交互作用與生物放大）_圖解教學簡報.pptx')
+      },
+      {
+        id: 'energy-cycle', omrId: 18, sem: 'g7b', ch: 'h7b-ch4', theme: 'amber',
+        chap: '翰林七下 Ch4｜4-3 能量流動與物質循環',
+        title: '🔺 能量塔：能量流動與物質循環',
+        comic: '🔺 人物彩漫：《十分之一能源塔：能量與碳氮水循環》',
+        desc: '能量金字塔五階層十分之一遞減實測（10000→1 kcal）、碳氮循環與能量單向陷阱排序、能量塔與三大循環 8 格填圖！',
+        pills: ['🔺 十分之一遞減', '🧠 3關循環排序', '🩻 循環8格填圖', '📄 雙面人物彩漫'],
+        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lab/',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/downloads/' + encodeURIComponent('01_能量塔：能量流動與物質循環（碳・氮・水）_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/downloads/' + encodeURIComponent('02_能量塔：能量流動與物質循環（碳・氮・水）_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/downloads/' + encodeURIComponent('01_能量塔：能量流動與物質循環（碳・氮・水）_圖解教學簡報.pptx')
+      },
+      {
+        id: 'biomagnify', omrId: 22, sem: 'g7b', ch: 'h7b-ch5', theme: 'rose',
+        chap: '翰林七下 Ch5｜5-2 生物多樣性危機',
+        title: '☠️ 生物放大作用（重金屬・農藥與食安）',
+        comic: '☠️ AI 彩漫：《毒物追蹤特務：食物鏈生物放大》',
+        desc: '五階層海洋重金屬 0.04→400 ppm 累積模擬、3 關重金屬/DDT/底食排序、能量正塔 vs 毒物倒塔 8 格圖解填圖！',
+        pills: ['☠️ 萬倍濃縮模擬', '🧠 3關毒物排序', '🩻 正倒塔8格填圖', '🎨 AI動漫彩漫'],
+        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/',
+        labUrl: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lab/',
+        orderParam: 'order', labelParam: 'label', slidesUrl: '',
+        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/downloads/' + encodeURIComponent('01_生物放大作用（重金屬・農藥累積與食安保育）_漫畫任務自主學習單.pdf'),
+        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/downloads/' + encodeURIComponent('02_生物放大作用（重金屬・農藥累積與食安保育）_漫畫任務自主學習單_教師參考答案版.pdf'),
+        signPdf: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
+        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/downloads/' + encodeURIComponent('01_生物放大作用（重金屬・農藥累積與食安保育）_圖解教學簡報.pptx')
       }
     ];
 
@@ -1168,7 +1220,7 @@
         pill.textContent = '⚪ 雲端試算表：未綁定（可單獨於各單元設定）';
       }
 
-      const shown = activeChapter === 'all' ? UNITS : UNITS.filter(u => u.ch === activeChapter);
+      const shown = activeChapter === 'all' ? UNITS : (activeChapter === 'g7a' || activeChapter === 'g7b') ? UNITS.filter(u => u.sem === activeChapter) : UNITS.filter(u => u.ch === activeChapter);
       const grid = document.getElementById('unitsGrid');
       grid.innerHTML = shown.map(u => {
         const idx = UNITS.indexOf(u);
@@ -1245,7 +1297,10 @@
     document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         activeChapter = btn.dataset.ch;
-        document.querySelectorAll('#filterBar .filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('#filterBar .filter-btn').forEach(b => {
+          b.classList.remove('active', 'active-g7b');
+          if (b === btn) b.classList.add((activeChapter === 'g7b' || activeChapter.startsWith('h7b-')) ? 'active-g7b' : 'active');
+        });
         renderUnits();
       });
     });
@@ -1284,8 +1339,8 @@
     // Modal
     document.getElementById('openMasterQrBtn').addEventListener('click', () => {
       openQrModal(
-        '🏝️ 國中生物自主學習總入口網（18 大核心單元全收錄）',
-        globalApi ? '✅ 已自動綁定 Google Sheet！掃碼即可選擇七上～七下 18 大核心單元開始探究' : '掃碼選擇七上～七下 18 大核心單元進入自主學習！',
+        '🏝️ 國中生物自主學習總入口網（翰林版 28 單元全收錄）',
+        globalApi ? '✅ 已自動綁定 Google Sheet！掃碼即可依翰林版章節選擇七上～七下 28 單元開始探究' : '掃碼依翰林版章節選擇七上～七下 28 單元進入自主學習！',
         getMasterUrl()
       );
     });
