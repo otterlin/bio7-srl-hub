@@ -5,7 +5,7 @@
  * 搭配網站：
  *  1. OMR 讀卡與學生診斷後台：https://otterlin.github.io/bio7-srl-hub/omr-scanner/
  *  2. 學生線上掃碼答題系統：https://otterlin.github.io/bio7-srl-hub/omr-scanner/quiz.html
- * 涵蓋全部 28 個單元（生物 26 單元＋理化 2 單元）
+ * 涵蓋全部 30 個單元（生物 28 單元＋理化 2 單元）
  * ============================================================
  * 【3 步驟快速部署】
  * 1. 開啟一份 Google 試算表 →「擴充功能」→「Apps Script」。

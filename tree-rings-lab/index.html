@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>年輪如何形成（形成層・春材秋材與樹幹密碼）｜學生互動實驗室 × 排序遊戲 × 填圖錯題診斷</title>
+  <style>
+    :root {
+      --bg:#0b1120; --card:rgba(18,26,42,0.95); --text:#f8fafc; --muted:#94a3b8;
+      --blue:#38bdf8; --green:#4ade80; --pink:#f472b6; --teal:#2dd4bf; --amber:#facc15; --red:#ff3b5c;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif; background:radial-gradient(circle at 50% 0%,#172554 0%,#0b1120 68%); color:var(--text); min-height:100vh; padding-bottom:40px; }
+    header { background:rgba(10,15,28,0.96); border-bottom:1px solid rgba(255,255,255,0.12); padding:12px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    header h1 { font-size:1.15rem; color:#fff; }
+    header p { font-size:0.76rem; color:var(--muted); }
+    .bar { background:rgba(15,23,42,0.94); border-bottom:1px solid rgba(255,255,255,0.1); padding:9px 18px; display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; }
+    .mode-switch { display:inline-flex; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:4px; gap:4px; flex-wrap:wrap; }
+    .mode-btn { border:none; background:transparent; color:var(--muted); padding:7px 15px; border-radius:999px; font-size:0.86rem; font-weight:700; cursor:pointer; font-family:inherit; }
+    .mode-btn.act-exp { background:linear-gradient(135deg,#22c55e,#16a34a); color:#052e16; }
+    .mode-btn.act-ord { background:linear-gradient(135deg,#f472b6,#ec4899); color:#2b0518; }
+    .mode-btn.act-lbl { background:linear-gradient(135deg,#2dd4bf,#0d9488); color:#042f2e; }
+    .student-bar { display:inline-flex; gap:6px; align-items:center; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:4px 10px; }
+    .student-bar input { background:transparent; border:none; color:#fff; outline:none; font-size:0.84rem; font-weight:700; }
+    .wrap { max-width:980px; margin:18px auto; padding:0 16px; }
+    .panel { display:none; background:var(--card); border:1px solid rgba(255,255,255,0.14); border-radius:18px; padding:20px 22px; box-shadow:0 18px 50px rgba(0,0,0,0.6); }
+    .panel.active { display:block; }
+    .btn { display:inline-flex; align-items:center; gap:5px; padding:8px 14px; border-radius:9px; border:none; font-size:0.84rem; font-weight:700; cursor:pointer; font-family:inherit; }
+    .btn.primary { background:linear-gradient(135deg,#38bdf8,#2563eb); color:#fff; }
+    .btn.green { background:linear-gradient(135deg,#22c55e,#16a34a); color:#052e16; }
+    .btn.pink { background:linear-gradient(135deg,#f472b6,#ec4899); color:#2b0518; }
+    .btn.teal { background:linear-gradient(135deg,#2dd4bf,#0d9488); color:#042f2e; }
+    .btn.outline { background:rgba(255,255,255,0.08); color:#f8fafc; border:1px solid rgba(255,255,255,0.18); }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; justify-content:center; }
+    .grid-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:14px 0; }
+    .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:12px 0; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin:12px 0; }
+    .trial-box { background:rgba(255,255,255,0.04); border:1px solid rgba(74,222,128,0.35); border-radius:12px; padding:10px; text-align:center; }
+    .trial-box input { width:100%; background:#0b1120; border:1px solid rgba(255,255,255,0.22); border-radius:8px; color:#fff; font-size:1.1rem; font-weight:800; text-align:center; padding:6px; margin-top:6px; }
+    .kpi { background:rgba(15,23,42,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:10px; text-align:center; }
+    .kpi .k-v { font-size:1.35rem; font-weight:800; margin-top:3px; color:var(--blue); }
+    .slots-wrap { display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:rgba(10,15,28,0.75); border:1px dashed rgba(244,114,182,0.45); border-radius:12px; padding:12px; margin:10px 0; min-height:78px; }
+    .slot { flex:1 1 115px; min-height:62px; background:rgba(255,255,255,0.04); border:1.5px dashed rgba(148,163,184,0.4); border-radius:10px; padding:6px; text-align:center; cursor:pointer; }
+    .slot.filled { border-style:solid; border-color:var(--pink); background:rgba(236,72,153,0.15); }
+    .slot.ok { border-color:var(--green)!important; background:rgba(34,197,94,0.2)!important; }
+    .slot.err { border-color:var(--red)!important; background:rgba(239,68,68,0.22)!important; }
+    .bank { display:flex; flex-wrap:wrap; gap:8px; padding:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; margin:10px 0; }
+    .chip { background:#1e293b; border:1.5px solid rgba(56,189,248,0.5); color:#fff; border-radius:9px; padding:7px 12px; font-size:0.84rem; font-weight:700; cursor:pointer; }
+    .chip:hover { border-color:var(--amber); }
+    .feedback { padding:11px 14px; border-radius:11px; margin:10px 0; font-size:0.86rem; line-height:1.5; display:none; }
+    .feedback.show { display:block; }
+    .feedback.ok { background:rgba(34,197,94,0.16); border:1px solid var(--green); color:#dcfce7; }
+    .feedback.err { background:rgba(239,68,68,0.16); border:1px solid var(--red); color:#fee2e2; }
+    .lbl-card { background:rgba(15,23,42,0.85); border:1px solid rgba(45,212,191,0.3); border-radius:14px; padding:12px; }
+    .lbl-slot { background:rgba(15,23,42,0.92); border:1.8px dashed rgba(45,212,191,0.6); border-radius:10px; padding:8px 10px; margin-bottom:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .lbl-slot.sel { border-style:solid; border-color:var(--amber); box-shadow:0 0 10px rgba(250,204,21,0.4); }
+    .lbl-slot.filled { border-style:solid; border-color:var(--teal); background:rgba(13,148,136,0.22); }
+    .lbl-slot.ok { border-color:var(--green)!important; background:rgba(34,197,94,0.22)!important; }
+    .lbl-slot.err { border-color:var(--red)!important; background:rgba(239,68,68,0.24)!important; }
+    .modal-bg { position:fixed; inset:0; background:rgba(5,10,22,0.9); display:none; align-items:center; justify-content:center; z-index:70; padding:16px; }
+    .modal-bg.open { display:flex; }
+    .dash { background:#0f172a; border:1px solid rgba(56,189,248,0.45); border-radius:18px; width:min(98vw,1080px); max-height:92vh; overflow-y:auto; padding:18px 20px; }
+    table { width:100%; border-collapse:collapse; font-size:0.8rem; margin-top:10px; }
+    th, td { padding:7px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.08); white-space:nowrap; }
+    th { background:rgba(30,41,59,0.9); color:#7dd3fc; }
+    @media (max-width:760px) { .grid-5,.grid-4,.grid-2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1 id="labTitle"></h1><p id="labSub"></p></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn primary" id="openDashBtn" type="button">📊 全班統計與錯題人數看板</button>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="mode-switch">
+      <button class="mode-btn act-exp" data-mode="exp">📏 實驗五次登錄</button>
+      <button class="mode-btn" data-mode="order">🧠 科學路徑排序遊戲</button>
+      <button class="mode-btn" data-mode="label">🩻 8 格圖解填圖測驗</button>
+    </div>
+    <div class="student-bar">
+      <span>👤</span>
+      <input id="seatInput" style="width:66px;" placeholder="座號" maxlength="10" />
+      <input id="nameInput" style="width:108px;" placeholder="請輸入姓名" maxlength="16" />
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- MODE 1: 5-Trial Experiment Logger -->
+    <section class="panel active" id="panel-exp">
+      <h2 id="expTitle" style="color:var(--green);"></h2>
+      <p id="expDesc" style="font-size:0.86rem; color:var(--muted); margin-top:4px;"></p>
+      <div class="grid-5" id="expInputs"></div>
+      <div class="grid-4">
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">五次平均</div><div class="k-v" id="expAvg" style="color:var(--green);">--</div></div>
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">標準差 SD</div><div class="k-v" id="expSd">--</div></div>
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">第 5 － 第 1 次</div><div class="k-v" id="expDiff">--</div></div>
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">趨勢判讀</div><div class="k-v" id="expHint" style="font-size:0.86rem;color:var(--amber);">輸入 5 次計算</div></div>
+      </div>
+      <div class="feedback" id="expMsg"></div>
+      <div class="btn-row">
+        <button class="btn green" id="uploadExpBtn" type="button">☁️ 上傳五次數據至全班看板</button>
+        <button class="btn outline" id="fillSampleBtn" type="button">🧪 填入範例數值</button>
+        <button class="btn outline" id="clearExpBtn" type="button">🧹 清空</button>
+      </div>
+    </section>
+
+    <!-- MODE 2: 4-Stage Ordering Game -->
+    <section class="panel" id="panel-order">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="color:var(--pink);">🧠 科學流程／路徑排序大挑戰（3 關）</h2>
+        <button class="btn outline" id="ordOpenDashBtn" type="button" style="border-color:var(--pink); color:#fbcfe8;">📊 查看全班正確率</button>
+      </div>
+      <div id="ordTabs" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px;"></div>
+      <div style="background:rgba(15,23,42,0.85); border:1px solid rgba(244,114,182,0.3); border-radius:12px; padding:12px;">
+        <strong id="ordTitle" style="font-size:1rem; color:#fff;"></strong>
+        <p id="ordDesc" style="font-size:0.85rem; color:#cbd5e1; margin-top:4px;"></p>
+        <div id="ordTrap" style="font-size:0.78rem; color:var(--amber); margin-top:4px;"></div>
+      </div>
+      <div class="slots-wrap" id="ordSlots"></div>
+      <div class="bank" id="ordBank"></div>
+      <div class="feedback" id="ordFb"></div>
+      <div class="btn-row">
+        <button class="btn pink" id="ordCheckBtn" type="button">✅ 送出本關排序檢查</button>
+        <button class="btn outline" id="ordClearBtn" type="button">🧹 清空重排</button>
+        <button class="btn green" id="ordNextBtn" type="button" style="display:none;">➡️ 下一關</button>
+        <button class="btn primary" id="ordUploadBtn" type="button" style="display:none;">☁️ 送出 3 關成績至全班看板</button>
+      </div>
+    </section>
+
+    <!-- MODE 3: 8-Blank Labeling Quiz -->
+    <section class="panel" id="panel-label">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 id="lblMainTitle" style="color:var(--teal);"></h2>
+        <button class="btn outline" id="lblOpenDashBtn" type="button" style="border-color:var(--teal); color:#99f6e4;">🚨 查看各題錯題人數統計</button>
+      </div>
+      <div class="grid-2">
+        <div class="lbl-card">
+          <strong id="lblLeftTitle" style="color:#99f6e4; display:block; margin-bottom:10px;"></strong>
+          <div id="lblLeftSlots"></div>
+        </div>
+        <div class="lbl-card">
+          <strong id="lblRightTitle" style="color:#7dd3fc; display:block; margin-bottom:10px;"></strong>
+          <div id="lblRightSlots"></div>
+        </div>
+      </div>
+      <div style="font-size:0.8rem; color:#fde047; margin-top:6px;">🏷️ 名詞牌庫（點選標籤即可依序填入選中空格；點已填空格可收回）：</div>
+      <div class="bank" id="lblBank"></div>
+      <div class="feedback" id="lblFb"></div>
+      <div class="btn-row">
+        <button class="btn teal" id="lblCheckBtn" type="button">✅ 送出 8 格填圖批改</button>
+        <button class="btn primary" id="lblUploadBtn" type="button" style="display:none;">☁️ 送出至全班錯題人數統計</button>
+        <button class="btn outline" id="lblClearBtn" type="button">🧹 清空重填</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Unified Class Dashboard Modal -->
+  <div class="modal-bg" id="dashModal">
+    <div class="dash">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h2 style="font-size:1.15rem;">📊 全班即時統計看板（實驗趨勢 × 路徑正確率 × 填圖錯題人數）</h2>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn outline" id="dashRefreshBtn" type="button">⟳ 同步雲端</button>
+          <button class="btn outline" id="dashDemoBtn" type="button">🧪 預覽 20 人示範數據</button>
+          <button class="btn outline" id="dashCsvBtn" type="button">📥 匯出錯題 CSV</button>
+          <button class="btn outline" id="closeDashBtn" type="button" style="border-color:var(--red); color:#ff7b93;">✕ 關閉</button>
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:flex-start; margin-bottom:12px;" id="dashTabs">
+        <button class="btn primary" data-dt="label" type="button">🩻 填圖各題錯題人數</button>
+        <button class="btn outline" data-dt="order" type="button">🧠 排序測驗正確率</button>
+        <button class="btn outline" data-dt="exp" type="button">📏 實驗五次趨勢</button>
+      </div>
+      <div id="dashContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const UNIT_CONFIG = {"unit_id": "bio7a-ch3-1-tree-rings", "grade": "國中自然科學第一冊（七上生物）", "chapter": "第 3 章 生物的運輸作用｜3-1 植物莖的加粗與年輪如何形成", "title": "年輪如何形成（形成層・春材秋材與樹幹密碼）", "subtitle": "科技輔助自主學習四學模式公開授課完整套件", "comic_theme": "神木年輪偵探：形成層、春材秋材與古氣候密碼", "teacher_placeholder": "____________", "class_placeholder": "七年 ____ 班", "online_urls": {"portal": "https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/", "lab": "https://otterlin.github.io/bio7-srl-hub/tree-rings-lab/"}, "learning_objectives": ["能說明年輪的真正組成來源：多年生木本雙子葉植物（與裸子植物）莖內的【形成層】不斷向【內】分裂產生新的【木質部】細胞，因四季氣候變化造成細胞大小與顏色深淺交替而形成年輪（韌皮部在形成層外側成為樹皮，不構成年輪！）。", "能精準比較【春材（早材：春夏溫暖雨量豐沛 → 生長快 → 細胞大、壁薄、顏色淺）】與【秋材（晚材：秋冬寒冷乾燥 → 生長慢 → 細胞小、壁厚、顏色深）】，並正確判讀「1 圈淺＋1 圈深 ＝ 1 歲」及「越靠近樹幹中心越古老、越靠近形成層越年輕」。", "能解釋為何「單子葉植物（玉米、竹子，維管束散生無形成層）」與「終年四季如夏的熱帶雨林樹木」不會有明顯年輪，並能從年輪寬窄反推過去歷年的氣候雨量變遷。"], "misconceptions": [{"myth": "樹幹橫切面一圈淺、一圈深的年輪，是「淺色＝木質部、深色＝韌皮部」交替排列形成的？", "truth": "會考超級頭號大陷阱！年輪【100% 全部都是木質部】！淺色是春夏長得快、體積大的【春材木質部】，深色是秋冬長得慢、壁厚體積小的【秋材木質部】；韌皮部在最外側樹皮裡，根本不在年輪中！"}, {"myth": "樹幹年輪由中心往外長，所以「最外圈靠近樹皮的年輪」年代最古老、「正中央樹心」最年輕？", "truth": "完全相反！形成層不斷向內新增木質部並把舊木質部推向中心，因此【越靠近樹幹正中心越早形成（最古老）】、【越靠近外側形成層越晚形成（最年輕）】！"}, {"myth": "所有長得很高大的植物（例如熱帶雨林大樹、高聳的竹子與椰子樹）切開來一定都有清晰明顯的年輪？", "truth": "兩處陷阱！①竹子與椰子樹屬【單子葉植物】，維管束散生缺乏環狀形成層 ➔ 無年輪！②【熱帶雨林】終年高溫多雨缺乏四季冷暖乾濕變化，細胞全年長得一樣快 ➔ 年輪極不明顯！"}], "four_learning_flow": [{"phase": "學生自學", "minutes": 5, "color": "#0284C7", "title": "神木偵探・年輪深淺謎團定標", "student_action": "閱讀《神木年輪偵探》彩漫，觀察圓木切片猜測「一淺一深到底是哪種組織？哪一圈最老？哪一年大乾旱？」並定標。", "teacher_action": "展示阿里山紅檜年輪切片高清圖，拋出震撼問題：「淺色是木質部、深色是韌皮部嗎？其實全都是木質部！」"}, {"phase": "組內共學", "minutes": 18, "color": "#16A34A", "title": "神木近五年年輪寬度與古氣候雨量反推實測", "student_action": "分組以直尺量測樹輪標本近 5 年各環寬度（第1年乾旱 1.8 → 第2年正常 3.5 → 第3年暖濕 6.2 → 第4年酷寒乾旱 1.4 → 第5年暖雨 5.4 mm），登錄互動實驗室全班看板，反推哪一年爆發嚴重乾旱！", "teacher_action": "巡視引導學生確認量測方向由中心往外（舊→新），並連結春材細胞大小與雨量溫度的因果關係。"}, {"phase": "組間互學", "minutes": 12, "color": "#7C3AED", "title": "3 關年輪形成排序 × 8 格木本莖與年輪填圖", "student_action": "挑戰 3 關「木本莖由內而外構造／一年春材秋材年輪形成／樹輪偵探古氣候判讀」排序與「8 格年輪形成填圖測驗」，依錯題人數跨組釐清。", "teacher_action": "大螢幕投影全班排序正確率與「各題錯題人數」，聚焦「全是木質部」與「中心最老、外側最新」。"}, {"phase": "教師導學", "minutes": 10, "color": "#D97706", "title": "高錯題收斂・無害「生長錐」取樣與神木保育", "student_action": "了解現代科學家如何不砍倒千年紅檜，改用細長「生長錐」取一根牙籤粗細木芯就能解讀千年氣候史，完成學習單自評。", "teacher_action": "針對紅字高錯題收斂講解，並補充「北半球向陽南側年輪較寬、北側較密」的野外辨向冷知識。"}], "observation_dimensions": [{"title": "維度一：自主定標自學", "desc": "學生能辨識年輪形成與形成層向內分裂木質部的關係，破除「深色是韌皮部」迷思。"}, {"title": "維度二：五環寬度反推共學", "desc": "小組合作精準量測 5 個年輪寬度上傳看板，能從窄環與寬環正確推論歷史乾旱與豐雨年份。"}, {"title": "維度三：排序與 8 格填圖互學", "desc": "能透過 3 關因果排序與 8 格填圖看板，熟記春材vs秋材特徵、新舊順序與熱帶/單子葉無年輪條件。"}, {"title": "維度四：樹輪氣候學與護林素養", "desc": "能認識無傷害生長錐調查技術，珍惜台灣珍貴千年紅檜神木資源。"}], "discussion_prompts": ["學生對「深色秋材與淺色春材【全部都是木質部】」這項核心觀念，經過 8 格填圖與排序互學後是否徹底釐清？", "為什麼家具用的木材主要來自「老木質部（心材）」，而活樹幹運輸水分主要靠「外側年輕木質部（邊材）」？", "結合地理與自然跨科素養，讓學生從 5 年年輪寬度反推乾旱年份，對提升圖表判讀力有何幫助？", "搭配十分鐘線上掃碼測驗與 GAS 診斷，哪一道陷阱題（如單子葉竹子／熱帶雨林無明顯年輪）最值得延伸複習？"], "experiment": {"name": "樹幹標本連續五年年輪寬度實測與古氣候推論（單位：mm）", "unit_label": "mm", "instruction": "以直尺由內（較早年份）往外（較近年份）量測雙子葉喬木切片連續 5 個年輪的厚度（第 1 年偏乾 1.8 → 第 2 年正常 3.5 → 第 3 年暖濕豐雨 6.2 → 第 4 年嚴重乾旱寒害 1.4 → 第 5 年溫暖多雨 5.4 mm），上傳看板反推古氣候變遷！", "sample_values": [1.8, 3.5, 6.2, 1.4, 5.4], "trend_hint": "第 3 年最寬（6.2 mm＝溫暖多雨豐年），第 4 年最窄（1.4 mm＝乾旱寒冷災年），年輪就是樹木寫下的天然氣象日記！"}, "ordering_stages": [{"id": "Q1", "shortName": "Q1 木本莖由內而外", "title": "關卡 1 / 3｜🪵 多年生木本雙子葉植物樹幹橫切面：由中心往外五層構造", "desc": "從老神木最中心一路往外走到粗糙樹皮，會依序經過哪 5 層關鍵構造？由內到外排出順序！", "trapNote": "💡 必考位置口訣：「內木（老木→新木）、中形（形成層）、外韌（韌皮部）、最外樹皮」！", "answer": ["pith_core", "old_xylem", "new_xylem", "cambium", "phloem_bark"], "cards": [{"id": "pith_core", "label": "🎯 樹幹正中心（髓）：最早形成的起點", "sub": "年代最古老的樹心核心區"}, {"id": "old_xylem", "label": "🟤 老木質部（心材）：年代較久、提供堅固支撐", "sub": "構成內圈較古老的年輪，已漸失運水力"}, {"id": "new_xylem", "label": "🟡 新木質部（邊材）：年代較新、負責向上運水", "sub": "構成外圈最年輕的年輪，輸水主力！"}, {"id": "cambium", "label": "⚡ 【形成層】：夾在木韌間不斷分裂使莖加粗", "sub": "向內生新木質部、向外生新韌皮部"}, {"id": "phloem_bark", "label": "🛡️ 外側【韌皮部】與保護表皮合稱【樹皮】", "sub": "雙向運送養分（不在年輪裡面！）"}], "explain": "由內而外：「中心髓 → 老木質部 → 新木質部 → 形成層 → 外側韌皮部與樹皮」！"}, {"id": "Q2", "shortName": "Q2 一年年輪形成過程", "title": "關卡 2 / 3｜🍂 一圈年輪怎麼長出來？春夏秋材交替五步形成過程", "desc": "為什麼溫帶樹木每過一年就會多出一圈清晰的深淺環紋？請依季節先後排出 5 步！", "trapNote": "⚠️ 鐵律：春材（大薄淺）與秋材（小厚深）【兩者全都是形成層向內分裂產生的木質部】！", "answer": ["spring_warm", "spring_wood", "autumn_cold", "autumn_wood", "ring_line"], "cards": [{"id": "spring_warm", "label": "🌸 春夏季氣候溫暖、陽光與雨量充沛", "sub": "樹木光合旺盛、生長速度達到巔峰"}, {"id": "spring_wood", "label": "⬜ 形成層向內快速產出大、壁薄、淺色【春材木質部】", "sub": "外觀形成寬闊明亮的淺色環帶"}, {"id": "autumn_cold", "label": "🍂 秋冬季氣溫驟降、日照縮短且乾燥少雨", "sub": "形成層細胞分裂速度明顯減緩"}, {"id": "autumn_wood", "label": "🟫 形成層向內產出小、壁厚、深色【秋材木質部】", "sub": "細胞排列緊密形成較窄的深色環帶"}, {"id": "ring_line", "label": "⭕ 明年淺色春材緊鄰去年深色秋材 ➔ 清晰【年輪界線】", "sub": "1 淺 ＋ 1 深 完整記錄樹木成長 1 歲！"}], "explain": "春夏暖濕產淺寬「春材」→ 秋冬乾冷產深窄「秋材」→ 隔年春材緊貼去年秋材形成清晰 1 年環界線！"}, {"id": "Q3", "shortName": "Q3 樹輪偵探讀古氣候", "title": "關卡 3 / 3｜🔎 樹輪氣候學家：不砍倒神木就能解讀百年氣候（5 步）", "desc": "科學家如何用神木年輪重建幾百年前的乾旱與豐雨紀錄？請排出 5 步科學探究步驟！", "trapNote": "💡 寬窄密碼：寬環＝當年溫暖多雨；窄環＝當年乾旱或酷寒；北半球南側向陽生長較寬！", "answer": ["core_drill", "count_age", "check_old", "meas_width", "rebuild_clim"], "cards": [{"id": "core_drill", "label": "🧪 以無害「生長錐」鑽取細長木芯標本（不砍樹！）", "sub": "保護活體神木健康又能觀察完整年輪"}, {"id": "count_age", "label": "🔢 計算「一淺一深」組數精準判定神木樹齡", "sub": "一組春材＋秋材代表 1 年"}, {"id": "check_old", "label": "🧭 確認時序：靠近【中心最古老】、靠近【外側最年輕】", "sub": "將每一圈精準對應到西元年份"}, {"id": "meas_width", "label": "📏 逐圈精準量測各年份年輪寬度（mm）", "sub": "寬環代表生長旺盛、窄環代表逆境受阻"}, {"id": "rebuild_clim", "label": "🌦️ 重建該區域數百年來的暖濕豐年與大乾旱歷史", "sub": "提供氣候變遷研究的珍貴天然證據！"}], "explain": "無害鑽取木芯 → 數一淺一深定樹齡 → 中心老外側新定年份 → 量寬窄 → 重建古氣候變遷史！"}], "labeling_quiz": {"title": "木本莖構造・形成層與木質部・春材秋材與年輪判讀 8 格圖解填圖測驗", "left_panel_title": "年輪形成構造與春材秋材（①～④）", "right_panel_title": "樹齡新舊、形成條件與樹皮辨識（⑤～⑧）", "items": [{"id": "cambium", "num": "①", "label": "形成層（向內分裂木質部使莖加粗）", "hint": "位於木質部與韌皮部之間，是植物莖逐年加粗的引擎"}, {"id": "xylem_all", "num": "②", "label": "木質部（構成年輪 100% 主體！）", "hint": "淺色春材與深色秋材【全部都是木質部】，絕非韌皮部！"}, {"id": "springwood", "num": "③", "label": "春材／早材（暖濕・細胞大壁薄色淺）", "hint": "春夏氣候溫暖雨量足、生長快所形成之淺色寬環"}, {"id": "autumnwood", "num": "④", "label": "秋材／晚材（乾冷・細胞小壁厚色深）", "hint": "秋冬寒冷乾燥、生長慢所形成之深色窄環"}, {"id": "age_order", "num": "⑤", "label": "中心最古老 ➔ 外側最年輕", "hint": "新木質部持續在形成層內側生成，越靠中心年代越久遠！"}, {"id": "one_year", "num": "⑥", "label": "1 年（1 歲）＝ 1 淺環 ＋ 1 深環", "hint": "寬環代表當年溫暖多雨；窄環代表當年乾旱寒冷"}, {"id": "cond_ring", "num": "⑦", "label": "必要條件：木本雙子葉/裸子 ＋ 四季分明", "hint": "單子葉（竹/玉米無形成層）與熱帶雨林（四季如夏）皆無明顯年輪！"}, {"id": "bark_phloem", "num": "⑧", "label": "樹皮（形成層外側：含韌皮部與表皮）", "hint": "環狀剝皮會截斷樹皮內的韌皮部，但不構成年輪主體"}]}, "slides": [{"title": "年輪如何形成（形成層・春材秋材與樹幹密碼）", "subtitle": "七上生物 3-1｜科技輔助自主學習四學模式公開授課", "bullets": ["《神木年輪偵探》：一圈淺、一圈深到底是誰長出來的？怎麼靠年輪讀出百年前大乾旱？", "自主學習四學：自學年輪定標 → 共學五環寬度量測 → 互學 3 關排序與 8 格填圖 → 導學無害生長錐保育"], "callout": "🪵 掃描 QR Code 進入互動實驗室，破譯神木寫下的百年氣象日記！"}, {"title": "會考第一名陷阱：年輪全部都是「木質部」！", "subtitle": "千萬別再以為「一圈木質部、一圈韌皮部」啦！", "bullets": ["【形成層】：夾在木質部（內）與韌皮部（外）之間，不斷細胞分裂使樹幹逐年加粗", "【木質部（向內生成）】：構成【年輪 100% 主體】！老化後累積成堅硬實用的木材（心材）", "【韌皮部（向外生成）】：位於形成層外側，與表皮共同組成【樹皮】，老化脫落不會形成年輪！"], "callout": "🚨 必考口訣：年輪＝春材木質部＋秋材木質部，跟韌皮部沒關係！"}, {"title": "春材（早材）vs. 秋材（晚材）與新舊順序", "subtitle": "氣候冷暖乾濕，直接刻在細胞大小裡！", "bullets": ["【春材（春夏暖濕）】：生長快 ➔ 細胞【體積大、細胞壁薄、顏色淺】（淺色寬環）", "【秋材（秋冬乾冷）】：生長慢 ➔ 細胞【體積小、細胞壁厚、顏色深】（深色窄環）", "【樹齡計算】：1 圈淺 ＋ 1 圈深 ＝ 1 歲！", "【新舊順序】：【越靠近樹心越古老】、【越靠近外側形成層越年輕】！"], "callout": "🧭 進階酷知識：北半球山坡樹木南側向陽生長快 ➔ 南側年輪較寬疏、北側較窄密！"}, {"title": "為什麼竹子、玉米和熱帶雨林大樹沒有明顯年輪？", "subtitle": "形成明顯年輪必須同時滿足「兩大條件」", "bullets": ["【條件一：構造】必須是具有環狀【形成層】的多年生木本雙子葉植物（榕樹、楓樹）或裸子植物（紅檜、松樹）", "  ➔ 單子葉植物（玉米、水稻、竹子、椰子樹）維管束散生、無形成層 ➔ 【沒有年輪】！", "【條件二：氣候】必須生長在【四季分明（或乾濕季分明）】的溫帶或高山地區", "  ➔ 熱帶雨林終年高溫多雨、全年長得一樣快 ➔ 【年輪極不明顯】！"], "callout": "🌴 會考最愛考：同一棵紅檜移到四季分明溫帶年輪清晰，移到終年如夏熱帶則年輪模糊！"}, {"title": "組內共學：神木連續五年年輪寬度實測與氣候反推", "subtitle": "從毫米（mm）寬窄差異揪出歷史乾旱災年", "bullets": ["依序由內（早年）往外（近年）量測 5 環寬度（1.8 → 3.5 → 6.2 → 1.4 → 5.4 mm）上傳看板", "小組推論：哪一年是溫暖豐雨年（第 3 年 6.2 mm）？哪一年發生酷寒乾旱（第 4 年 1.4 mm）？"], "callout": "📏 立刻登錄 5 年寬度數據，化身樹輪氣候偵探！"}, {"title": "組間互學：3 關排序 × 8 格年輪填圖", "subtitle": "即時統計全班錯題人數，徹底消滅韌皮部與新舊迷思", "bullets": ["3 關排序：Q1 木本莖由內而外 → Q2 一年春材秋材形成 → Q3 樹輪偵探讀古氣候", "8 格填圖：形成層／木質部／春材／秋材／中心老外側新／1淺1深／形成兩條件／樹皮", "大螢幕檢視紅字高錯題並跨組示範解說"], "callout": "🎮 挑戰 3 關排序與 8 格填圖滿分通關！"}, {"title": "保育科技：用「生長錐」免砍樹讀出千年紅檜歷史", "subtitle": "既守護神木生命，又獲得最珍貴的氣候變遷證據", "bullets": ["現代林學家不需鋸倒神木，改用細長空心「生長錐」取出鉛筆芯般細小的木柱即可判讀千年年輪", "取出後孔洞會由樹木樹脂自然癒合，兼顧科學研究與永續森林保育", "課末完成十分鐘線上掃碼測驗，立即獲得個人年輪診斷報告！"], "callout": "🌲 每一圈年輪，都是大自然寫給人類的時光信件！"}]};
+    const STORAGE_API = 'srl_gas_api_url_' + (UNIT_CONFIG.unit_id || 'default');
+    const LKEY_EXP = 'srl_loc_exp_' + (UNIT_CONFIG.unit_id || 'default');
+    const LKEY_ORD = 'srl_loc_ord_' + (UNIT_CONFIG.unit_id || 'default');
+    const LKEY_LBL = 'srl_loc_lbl_' + (UNIT_CONFIG.unit_id || 'default');
+
+    let gasApiUrl = '';
+    let cloudData = { experiment:{records:[]}, pathway:{records:[]}, labeling:{records:[]} };
+    let dashTab = 'label';
+
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const shuffle = a => { const x = a.slice(); for (let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];} return x; };
+    const getLoc = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch(_) { return []; } };
+    const saveLoc = (k, rec) => { const l = getLoc(k); l.unshift(rec); localStorage.setItem(k, JSON.stringify(l.slice(0, 100))); };
+
+    // Init Header & Mode Switch
+    document.getElementById('labTitle').textContent = `⚡ ${UNIT_CONFIG.title}｜互動實驗室`;
+    document.getElementById('labSub').textContent = `${UNIT_CONFIG.grade} • ${UNIT_CONFIG.chapter}`;
+    function setMode(m) {
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.className = 'mode-btn' + (b.dataset.mode === m ? (m==='exp'?' act-exp':(m==='order'?' act-ord':' act-lbl')) : '');
+      });
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${m}`));
+    }
+    document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+    // --- MODE 1: Experiment ---
+    const expCfg = UNIT_CONFIG.experiment || { name:'實驗登錄', unit_label:'', instruction:'', sample_values:[10,9,8,7,6], trend_hint:'' };
+    document.getElementById('expTitle').textContent = `📏 ${expCfg.name}`;
+    document.getElementById('expDesc').textContent = expCfg.instruction;
+    document.getElementById('expInputs').innerHTML = [0,1,2,3,4].map(i => `<div class="trial-box"><label style="font-size:0.8rem;color:#bbf7d0;">第 ${i+1} 次 (${esc(expCfg.unit_label)})</label><input type="number" step="any" id="ev-${i}" placeholder="數值" /></div>`).join('');
+    const evInputs = [0,1,2,3,4].map(i => document.getElementById(`ev-${i}`));
+    function recalcExp() {
+      const vs = evInputs.map(el => parseFloat(el.value));
+      if (vs.every(v => !isNaN(v))) {
+        const avg = vs.reduce((a,b)=>a+b,0)/5;
+        const sd = Math.sqrt(vs.reduce((a,v)=>a+Math.pow(v-avg,2),0)/5);
+        const diff = vs[4] - vs[0];
+        document.getElementById('expAvg').textContent = `${avg.toFixed(1)} ${expCfg.unit_label}`;
+        document.getElementById('expSd').textContent = `±${sd.toFixed(1)}`;
+        document.getElementById('expDiff').textContent = `${diff>0?'+':''}${diff.toFixed(1)}`;
+        document.getElementById('expHint').textContent = expCfg.trend_hint || '已計算完成';
+      }
+    }
+    evInputs.forEach(el => el.addEventListener('input', recalcExp));
+    document.getElementById('fillSampleBtn').addEventListener('click', () => { (expCfg.sample_values||[240,225,212,200,190]).forEach((v,i)=>{ evInputs[i].value = v; }); recalcExp(); });
+    document.getElementById('clearExpBtn').addEventListener('click', () => { evInputs.forEach(e=>e.value=''); document.getElementById('expAvg').textContent='--'; });
+    document.getElementById('uploadExpBtn').addEventListener('click', async () => {
+      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      const times = evInputs.map(el => parseFloat(el.value));
+      const msg = document.getElementById('expMsg');
+      if (!name || times.some(isNaN)) { msg.className='feedback err show'; msg.textContent='⚠️ 請填妥姓名與全部 5 次數值！'; return; }
+      const avg = Number((times.reduce((a,b)=>a+b,0)/5).toFixed(1)), diff51 = Number((times[4]-times[0]).toFixed(1));
+      const rec = { seat, name, modeLabel: expCfg.name, times, avg, diff51 };
+      saveLoc(LKEY_EXP, rec);
+      if (gasApiUrl) {
+        try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ ...rec, mode:'experiment' }) }); } catch(_) {}
+      }
+      msg.className='feedback ok show'; msg.textContent=`✅ ${name} 的五次實驗數據（平均 ${avg} ${expCfg.unit_label}）已送出！`;
+    });
+
+    // --- MODE 2: Ordering Game (4 Stages) ---
+    const STAGES = UNIT_CONFIG.ordering_stages || [];
+    let ordIdx = 0, ordBanks = STAGES.map(s => shuffle(s.cards)), ordPlaced = STAGES.map(s => new Array(s.answer.length).fill(null));
+    let ordChecked = STAGES.map(() => false), ordFirst = STAGES.map(() => null), ordStart = Date.now();
+    function renderOrder() {
+      const st = STAGES[ordIdx]; if (!st) return;
+      const cmap = Object.fromEntries(st.cards.map(c => [c.id, c]));
+      document.getElementById('ordTabs').innerHTML = STAGES.map((s,i) => {
+        const icon = ordFirst[i]===true?'✅':(ordFirst[i]===false?'❌':(i===ordIdx?'🔵':'⚪'));
+        return `<button class="btn ${i===ordIdx?'pink':'outline'}" data-os="${i}" type="button" style="justify-content:space-between;"><span>${esc(s.shortName)}</span><span>${icon}</span></button>`;
+      }).join('');
+      document.querySelectorAll('[data-os]').forEach(b => b.addEventListener('click', () => { ordIdx = Number(b.dataset.os); renderOrder(); }));
+      document.getElementById('ordTitle').textContent = st.title;
+      document.getElementById('ordDesc').textContent = st.desc;
+      document.getElementById('ordTrap').textContent = st.trapNote || '';
+      const pl = ordPlaced[ordIdx], chk = ordChecked[ordIdx];
+      document.getElementById('ordSlots').innerHTML = pl.map((cid, i) => {
+        const c = cid ? cmap[cid] : null;
+        const cls = 'slot' + (c?' filled':'') + (chk?(cid===st.answer[i]?' ok':' err'):'');
+        return `${i>0?'<span style="color:var(--pink);font-weight:900;">➔</span>':''}<div class="${cls}" data-rm="${i}"><div style="font-size:0.7rem;color:var(--muted);">步驟 ${i+1}</div><div style="font-weight:800;font-size:0.84rem;">${c?esc(c.label):'點下方卡片'}</div></div>`;
+      }).join('');
+      document.querySelectorAll('[data-rm]').forEach(el => el.addEventListener('click', () => { pl[Number(el.dataset.rm)] = null; ordChecked[ordIdx] = false; renderOrder(); }));
+      const used = new Set(pl.filter(Boolean));
+      document.getElementById('ordBank').innerHTML = ordBanks[ordIdx].filter(c => !used.has(c.id)).map(c =>
+        `<button class="chip" data-add="${c.id}" type="button">${esc(c.label)}<div style="font-size:0.7rem;color:var(--muted);">${esc(c.sub||'')}</div></button>`
+      ).join('') || '<span style="color:var(--muted);font-size:0.82rem;">卡片已全部填入空格！</span>';
+      document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+        const ei = pl.indexOf(null); if (ei >= 0) { pl[ei] = b.dataset.add; ordChecked[ordIdx] = false; renderOrder(); }
+      }));
+      const fb = document.getElementById('ordFb');
+      if (chk) {
+        const ok = pl.every((id, i) => id === st.answer[i]);
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'err');
+        fb.innerHTML = (ok ? '<strong>🎉 本關排序完全正確！</strong> ' : '<strong>❌ 部分順序有誤！</strong> ') + `<br/>💡 解析：${esc(st.explain)}`;
+      } else fb.className = 'feedback';
+      document.getElementById('ordNextBtn').style.display = (chk && ordIdx < STAGES.length - 1) ? 'inline-flex' : 'none';
+      document.getElementById('ordUploadBtn').style.display = ordFirst.every(v => v !== null) ? 'inline-flex' : 'none';
+    }
+    document.getElementById('ordCheckBtn').addEventListener('click', () => {
+      const st = STAGES[ordIdx], pl = ordPlaced[ordIdx];
+      if (pl.some(v => v === null)) { const fb=document.getElementById('ordFb'); fb.className='feedback show err'; fb.textContent='⚠️ 請將全部空格排滿再送出檢查！'; return; }
+      const ok = pl.every((id, i) => id === st.answer[i]);
+      ordChecked[ordIdx] = true;
+      if (ordFirst[ordIdx] === null) ordFirst[ordIdx] = ok;
+      renderOrder();
+    });
+    document.getElementById('ordClearBtn').addEventListener('click', () => { ordPlaced[ordIdx] = new Array(STAGES[ordIdx].answer.length).fill(null); ordChecked[ordIdx] = false; renderOrder(); });
+    document.getElementById('ordNextBtn').addEventListener('click', () => { if (ordIdx < STAGES.length - 1) { ordIdx++; renderOrder(); } });
+    document.getElementById('ordUploadBtn').addEventListener('click', async () => {
+      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      const fb = document.getElementById('ordFb');
+      if (!name) { fb.className='feedback show err'; fb.textContent='⚠️ 請先於上方輸入姓名！'; return; }
+      const results = ordFirst.map(Boolean), cc = results.filter(Boolean).length, acc = Math.round((cc / STAGES.length) * 100);
+      const mis = STAGES.filter((_,i)=>!results[i]).map(s=>s.shortName).join('、') || '✨ 全對';
+      const rec = { seat, name, results, correctCount: cc, accuracy: acc, durationSec: Math.floor((Date.now()-ordStart)/1000), misconception: mis };
+      saveLoc(LKEY_ORD, rec);
+      if (gasApiUrl) { try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ type:'pathway', ...rec }) }); } catch(_) {} }
+      fb.className='feedback show ok'; fb.textContent=`🎉 ${name} 的排序測驗（${cc}/${STAGES.length} 題正確，${acc}%）已送出至全班看板！`;
+    });
+
+    // --- MODE 3: 8-Blank Labeling Quiz (With Wrong-Count Analytics) ---
+    const LCFG = UNIT_CONFIG.labeling_quiz || { title:'8 格填圖測驗', items:[] };
+    const LITEMS = LCFG.items || [];
+    const LMAP = Object.fromEntries(LITEMS.map(it => [it.id, it]));
+    let lblBank = shuffle(LITEMS), lblPlaced = new Array(LITEMS.length).fill(null), lblSel = 0, lblChecked = false, lblFirst = null, lblStart = Date.now();
+    document.getElementById('lblMainTitle').textContent = `🩻 ${LCFG.title}`;
+    document.getElementById('lblLeftTitle').textContent = LCFG.left_panel_title || '區塊一（①～③ ＋ ⑦）';
+    document.getElementById('lblRightTitle').textContent = LCFG.right_panel_title || '區塊二（④～⑥ ＋ ⑧）';
+
+    function renderLabelQuiz() {
+      const makeSlotHtml = idx => {
+        const it = LITEMS[idx]; if (!it) return '';
+        const pid = lblPlaced[idx], pObj = pid ? LMAP[pid] : null;
+        const ok = lblChecked && pid === it.id, err = lblChecked && pid !== it.id;
+        const cls = 'lbl-slot' + (pObj?' filled':'') + (idx===lblSel&&!lblChecked?' sel':'') + (ok?' ok':'') + (err?' err':'');
+        return `<div class="${cls}" data-ls="${idx}"><div><strong style="color:#5eead4;">${esc(it.num)}</strong> <span style="font-size:0.76rem;color:var(--muted);">(${esc(it.hint)})</span></div><div style="text-align:right;"><strong style="color:#fff;">${pObj?esc(pObj.label):'點擊填入'}</strong>${err?`<div style="font-size:0.7rem;color:#fde047;">正解：${esc(it.label)}</div>`:''}</div></div>`;
+      };
+      document.getElementById('lblLeftSlots').innerHTML = [0,1,2,6].map(makeSlotHtml).join('');
+      document.getElementById('lblRightSlots').innerHTML = [3,4,5,7].map(makeSlotHtml).join('');
+      document.querySelectorAll('[data-ls]').forEach(el => el.addEventListener('click', () => {
+        const i = Number(el.dataset.ls);
+        if (lblPlaced[i]) { lblPlaced[i] = null; lblSel = i; lblChecked = false; } else { lblSel = i; }
+        renderLabelQuiz();
+      }));
+      const used = new Set(lblPlaced.filter(Boolean));
+      document.getElementById('lblBank').innerHTML = lblBank.filter(it => !used.has(it.id)).map(it =>
+        `<button class="chip" data-lc="${it.id}" type="button">${esc(it.label)}</button>`
+      ).join('') || '<span style="color:var(--muted);font-size:0.82rem;">全部 8 張標籤已填入，請點「✅ 送出 8 格填圖批改」！</span>';
+      document.querySelectorAll('[data-lc]').forEach(b => b.addEventListener('click', () => {
+        const target = (lblSel >= 0 && !lblPlaced[lblSel]) ? lblSel : lblPlaced.indexOf(null);
+        if (target >= 0) { lblPlaced[target] = b.dataset.lc; lblChecked = false; const nx = lblPlaced.indexOf(null); lblSel = nx >= 0 ? nx : -1; renderLabelQuiz(); }
+      }));
+    }
+    document.getElementById('lblCheckBtn').addEventListener('click', () => {
+      const fb = document.getElementById('lblFb');
+      if (lblPlaced.some(v => v === null)) { fb.className='feedback show err'; fb.textContent='⚠️ 請將全部 8 格填完再批改！'; return; }
+      lblChecked = true;
+      const res = LITEMS.map((it, i) => lblPlaced[i] === it.id);
+      if (!lblFirst) lblFirst = res;
+      const cc = res.filter(Boolean).length, wc = res.length - cc;
+      const missed = LITEMS.filter((_,i)=>!res[i]).map(it=>it.short).join('、');
+      fb.className = 'feedback show ' + (wc === 0 ? 'ok' : 'err');
+      fb.innerHTML = wc === 0 ? '<strong>🎉 全部 8 格完全正確（100 分）！</strong> 請點擊送出匯入全班看板！' : `<strong>📋 批改完成：答對 ${cc}/8 格，錯 ${wc} 題（${esc(missed)}）</strong>，紅框處已顯示正確答案！`;
+      document.getElementById('lblUploadBtn').style.display = 'inline-flex';
+      renderLabelQuiz();
+    });
+    document.getElementById('lblClearBtn').addEventListener('click', () => { lblPlaced.fill(null); lblSel=0; lblChecked=false; lblFirst=null; document.getElementById('lblFb').className='feedback'; document.getElementById('lblUploadBtn').style.display='none'; renderLabelQuiz(); });
+    document.getElementById('lblUploadBtn').addEventListener('click', async () => {
+      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      const fb = document.getElementById('lblFb');
+      if (!name) { fb.className='feedback show err'; fb.textContent='⚠️ 請先於上方輸入姓名！'; return; }
+      const results = lblFirst.slice(0, 8), cc = results.filter(Boolean).length, wc = 8 - cc, score = Number(((cc/8)*100).toFixed(1));
+      const wrongSummary = wc ? '錯：' + LITEMS.filter((_,i)=>!results[i]).map(it=>it.short).join('、') : '✨ 8格全對';
+      const rec = { seat, name, results, correctCount: cc, wrongCount: wc, score, durationSec: Math.floor((Date.now()-lblStart)/1000), wrongSummary };
+      saveLoc(LKEY_LBL, rec);
+      if (gasApiUrl) { try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ type:'labeling', ...rec }) }); } catch(_) {} }
+      fb.className='feedback show ok'; fb.textContent=`🎉 ${name} 的填圖成績（答對 ${cc}/8、錯 ${wc} 題）已計入全班錯題人數統計！`;
+    });
+
+    // --- Unified Class Dashboard Modal ---
+    async function syncCloud() {
+      if (!gasApiUrl) { renderDash(); return; }
+      try {
+        const sep = gasApiUrl.includes('?') ? '&' : '?';
+        const d = await (await fetch(`${gasApiUrl}${sep}type=admin_summary&_t=${Date.now()}`, { redirect:'follow' })).json();
+        if (d.ok) cloudData = d;
+      } catch(_) {}
+      renderDash();
+    }
+    const getList = (key, locKey) => (cloudData[key] && cloudData[key].records && cloudData[key].records.length) ? cloudData[key].records : getLoc(locKey);
+    function renderDash() {
+      document.querySelectorAll('#dashTabs button').forEach(b => b.className = 'btn ' + (b.dataset.dt===dashTab?'primary':'outline'));
+      const box = document.getElementById('dashContent');
+      if (dashTab === 'label') {
+        const list = getList('labeling', LKEY_LBL), n = list.length;
+        const wc = [0,0,0,0,0,0,0,0], wNames = [[],[],[],[],[],[],[],[]];
+        list.forEach(r => (r.results||[]).slice(0,8).forEach((ok,i)=>{ if(!ok){ wc[i]++; wNames[i].push(r.name); } }));
+        const ranked = LITEMS.map((it,i)=>({ it, w:wc[i], pct:n?Math.round((wc[i]/n)*100):0, names:wNames[i] })).sort((a,b)=>b.w-a.w);
+        box.innerHTML = `<div class="grid-4"><div class="kpi"><div>作答人數</div><div class="k-v" style="color:var(--teal);">${n} 人</div></div><div class="kpi"><div>平均得分</div><div class="k-v" style="color:var(--green);">${n?(list.reduce((a,r)=>a+Number(r.score||0),0)/n).toFixed(1):'--'} 分</div></div><div class="kpi"><div>🚨 錯題最多</div><div class="k-v" style="color:#ff7b93;font-size:1rem;">${ranked[0]&&ranked[0].w>0?`${ranked[0].it.short}(錯${ranked[0].w}人)`:'無錯題'}</div></div><div class="kpi"><div>8 格全對</div><div class="k-v">${list.filter(r=>r.wrongCount===0).length} 人</div></div></div>` +
+          `<div class="grid-2">${ranked.map(x=>`<div style="background:rgba(30,41,59,0.85);border-left:4px solid ${x.pct>=30?'#ff3b5c':(x.pct>=15?'#facc15':'#4ade80')};border-radius:9px;padding:8px 10px;font-size:0.82rem;"><div style="display:flex;justify-content:space-between;"><strong>${esc(x.it.short)}</strong><strong>錯 ${x.w} 人 (${x.pct}%)</strong></div><div style="font-size:0.74rem;color:var(--muted);margin-top:3px;">答錯名單：${x.names.length?esc(x.names.join('、')):'全員答對！'}</div></div>`).join('')}</div>` +
+          (n ? `<table><thead><tr><th>座號</th><th>姓名</th>${LITEMS.map(it=>`<th>${it.num}</th>`).join('')}<th>錯題數</th><th>得分</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.results||[]).slice(0,8).map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:#ff7b93;font-weight:800;">錯${r.wrongCount}題</td><td>${r.score}</td></tr>`).join('')}</tbody></table>` : '');
+      } else if (dashTab === 'order') {
+        const list = getList('pathway', LKEY_ORD), n = list.length;
+        box.innerHTML = n ? `<table><thead><tr><th>座號</th><th>姓名</th>${STAGES.map(s=>`<th>${esc(s.shortName)}</th>`).join('')}<th>正確率</th><th>診斷</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.results||[]).map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:var(--pink);font-weight:800;">${r.accuracy}%</td><td>${esc(r.misconception)}</td></tr>`).join('')}</tbody></table>` : '<p style="text-align:center;color:var(--muted);padding:20px;">尚無排序測驗紀錄，可點上方「🧪 預覽 20 人示範數據」。</p>';
+      } else {
+        const list = getList('experiment', LKEY_EXP), n = list.length;
+        box.innerHTML = n ? `<table><thead><tr><th>座號</th><th>姓名</th><th>第1次</th><th>第2次</th><th>第3次</th><th>第4次</th><th>第5次</th><th>平均</th><th>第5-第1</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.times||[]).map(t=>`<td>${t}</td>`).join('')}<td style="color:var(--green);font-weight:800;">${r.avg}</td><td>${r.diff51}</td></tr>`).join('')}</tbody></table>` : '<p style="text-align:center;color:var(--muted);padding:20px;">尚無實驗數據。</p>';
+      }
+    }
+
+    function openDash(t) { dashTab = t || dashTab; document.getElementById('dashModal').classList.add('open'); syncCloud(); }
+    document.getElementById('openDashBtn').addEventListener('click', () => openDash());
+    document.getElementById('ordOpenDashBtn').addEventListener('click', () => openDash('order'));
+    document.getElementById('lblOpenDashBtn').addEventListener('click', () => openDash('label'));
+    document.getElementById('closeDashBtn').addEventListener('click', () => document.getElementById('dashModal').classList.remove('open'));
+    document.querySelectorAll('#dashTabs button').forEach(b => b.addEventListener('click', () => { dashTab = b.dataset.dt; renderDash(); }));
+    document.getElementById('dashRefreshBtn').addEventListener('click', syncCloud);
+    document.getElementById('dashDemoBtn').addEventListener('click', () => {
+      const names = ['陳品睿','林宥廷','黃語彤','張子軒','李品妍','王冠宇','吳思妤','劉承翰','蔡宜臻','楊柏翰','許芷晴','鄭宇辰','謝心語','郭秉宸','曾詠晴','洪楷翔','邱沛珊','周彥廷','徐子晴','孫浩宇'];
+      cloudData.labeling.records = names.map((nm,i)=>{ const r=[i%10!==0,i%7!==1,i%5!==2,i%4!==0,i%3!==1,i%3!==2,i%4!==1,i%4!==1]; const cc=r.filter(Boolean).length; return { seat:`${i+1}號`, name:nm, results:r, correctCount:cc, wrongCount:8-cc, score:Number(((cc/8)*100).toFixed(1)) }; });
+      cloudData.pathway.records = names.map((nm,i)=>{ const r=[i%6!==0,i%8!==1,i%4!==2,i%3!==0]; const cc=r.filter(Boolean).length; return { seat:`${i+1}號`, name:nm, results:r, correctCount:cc, accuracy:Math.round((cc/4)*100), misconception:cc===4?'✨全對':'部分順序有誤' }; });
+      cloudData.experiment.records = names.map((nm,i)=>{ const sv=expCfg.sample_values||[240,225,212,200,190]; const ts=sv.map(v=>Math.round(v+(i%5)*6)); const avg=Number((ts.reduce((a,b)=>a+b,0)/5).toFixed(1)); return { seat:`${i+1}號`, name:nm, times:ts, avg, diff51:ts[4]-ts[0] }; });
+      renderDash();
+    });
+    document.getElementById('dashCsvBtn').addEventListener('click', () => {
+      const list = getList('labeling', LKEY_LBL); if (!list.length) return;
+      const wc = [0,0,0,0,0,0,0,0]; list.forEach(r => (r.results||[]).slice(0,8).forEach((ok,i)=>{ if(!ok) wc[i]++; }));
+      const rows = ['題號部位,錯題人數,錯誤率(%)', ...LITEMS.map((it,i)=>`${it.short},${wc[i]},${((wc[i]/list.length)*100).toFixed(1)}%`), '', '座號,姓名,錯題數,得分', ...list.map(r=>`${r.seat},${r.name},${r.wrongCount},${r.score}`)];
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\r\n')],{type:'text/csv;charset=utf-8;'})); a.download = `${UNIT_CONFIG.title}_錯題人數統計.csv`; a.click();
+    });
+
+    // Boot
+    const ps = new URLSearchParams(window.location.search);
+    if (ps.get('api') && ps.get('api').startsWith('https://script.google.com/')) { gasApiUrl = ps.get('api').trim(); localStorage.setItem(STORAGE_API, gasApiUrl); }
+    else gasApiUrl = (localStorage.getItem(STORAGE_API) || '').trim();
+    renderOrder(); renderLabelQuiz();
+    if (['exp','order','label'].includes(ps.get('mode'))) setMode(ps.get('mode'));
+  </script>
+</body>
+</html>
