@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>植物界（蘚苔・蕨類・裸子・被子植物演化樹）｜公開授課入口網 × 線上議課表 × 教師管理後台</title>
+  <style>
+    :root {
+      --bg: #0b1120; --card: rgba(30, 41, 59, 0.92); --border: rgba(148, 163, 184, 0.25);
+      --text: #f8fafc; --muted: #94a3b8; --cyan: #38bdf8; --green: #4ade80;
+      --amber: #facc15; --purple: #c084fc; --teal: #2dd4bf; --red: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #172554 0%, #0b1120 65%);
+      color: var(--text); min-height: 100vh; line-height: 1.55; padding-bottom: 48px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 18px 18px 40px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,58,138,0.88));
+      border: 1px solid rgba(56,189,248,0.45); border-radius: 20px; padding: 22px 26px;
+      display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.5); margin-bottom: 16px;
+    }
+    .hero-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.45); color: #7dd3fc; font-size: 0.78rem; font-weight: 700; margin-bottom: 6px; }
+    .hero h1 { font-size: 1.55rem; color: #fff; margin-bottom: 4px; }
+    .hero p { font-size: 0.88rem; color: #cbd5e1; }
+    .hero-qr {
+      display: flex; align-items: center; gap: 12px; background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(56,189,248,0.4); border-radius: 14px; padding: 10px 14px; cursor: pointer;
+    }
+    .hero-qr img { width: 72px; height: 72px; background: #fff; padding: 4px; border-radius: 8px; }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #cbd5e1;
+      padding: 9px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .tab-btn.active { background: var(--cyan); color: #082f49; border-color: var(--cyan); }
+    .tab-btn.fb-tab { border-color: rgba(250,204,21,0.55); color: #fde047; }
+    .tab-btn.fb-tab.active { background: var(--amber); color: #1c1002; }
+    .tab-btn.admin-tab { border-color: rgba(45,212,191,0.6); color: #5eead4; background: rgba(13,148,136,0.14); }
+    .tab-btn.admin-tab.active { background: linear-gradient(135deg,#2dd4bf,#0d9488); color: #042f2e; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-bottom: 16px;
+    }
+    .card.cyan { border-top: 4px solid var(--cyan); }
+    .card.green { border-top: 4px solid var(--green); }
+    .card.amber { border-top: 4px solid var(--amber); }
+    .card.purple { border-top: 4px solid var(--purple); }
+    .card.teal { border-top: 4px solid var(--teal); }
+    .card h2 { font-size: 1.15rem; margin-bottom: 8px; color: #fff; }
+    .card h3 { font-size: 1rem; margin-bottom: 6px; color: var(--cyan); }
+    .card p { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 10px;
+      text-decoration: none; font-size: 0.84rem; font-weight: 700; cursor: pointer; border: none; font-family: inherit;
+    }
+    .btn.primary { background: linear-gradient(135deg,#38bdf8,#2563eb); color: #fff; }
+    .btn.green { background: linear-gradient(135deg,#22c55e,#16a34a); color: #052e16; }
+    .btn.amber { background: linear-gradient(135deg,#facc15,#f59e0b); color: #1c1002; }
+    .btn.outline { background: rgba(255,255,255,0.06); color: #f8fafc; border: 1px solid var(--border); }
+    .btn.danger { background: rgba(239,68,68,0.2); color: #fecaca; border: 1px solid rgba(248,113,113,0.55); }
+    .time-bar { display: flex; height: 38px; border-radius: 10px; overflow: hidden; margin: 12px 0; border: 1px solid var(--border); font-size: 0.78rem; font-weight: 700; }
+    .time-seg { display: flex; align-items: center; justify-content: center; color: #fff; padding: 0 4px; text-align: center; }
+    .dl-item { background: rgba(15,23,42,0.75); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .form-input, .form-textarea { width: 100%; background: rgba(15,23,42,0.92); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; color: #fff; padding: 9px 12px; font-size: 0.9rem; font-family: inherit; outline: none; }
+    .form-textarea { min-height: 74px; resize: vertical; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 5px; }
+    .star-row { background: rgba(15,23,42,0.68); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .star-btn { background: transparent; border: none; font-size: 1.45rem; cursor: pointer; color: #475569; }
+    .star-btn.lit { color: #facc15; }
+    .dim-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.84rem; }
+    .dim-bar-lbl { width: 175px; font-weight: 700; flex-shrink: 0; }
+    .dim-bar-track { flex: 1; height: 13px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+    .dim-bar-fill { height: 100%; background: linear-gradient(90deg,#facc15,#4ade80); border-radius: 999px; }
+    .fb-card { background: rgba(15,23,42,0.8); border: 1px solid rgba(255,255,255,0.12); border-left: 4px solid var(--amber); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.86rem; }
+    .status-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: rgba(248,113,113,0.16); border: 1px solid rgba(248,113,113,0.45); color: #fca5a5; }
+    .status-pill.ok { background: rgba(34,197,94,0.18); border-color: rgba(74,222,128,0.6); color: #86efac; }
+    .status-banner { padding: 10px 14px; border-radius: 10px; font-size: 0.84rem; margin-top: 10px; display: none; }
+    .status-banner.show { display: block; }
+    .kpi-card { background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px; text-align: center; cursor: pointer; }
+    .kpi-card.selected { border-color: var(--teal); background: rgba(13,148,136,0.2); }
+    .qr-card { background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .qr-card img { width: 126px; height: 126px; background: #fff; padding: 5px; border-radius: 10px; }
+    .table-wrap { overflow-x: auto; background: rgba(15,23,42,0.75); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { padding: 7px 8px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.08); white-space: nowrap; }
+    th { background: rgba(30,41,59,0.9); color: #7dd3fc; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(5,10,22,0.9); display: none; align-items: center; justify-content: center; z-index: 80; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .qr-modal { background: #0f172a; border: 2px solid var(--cyan); border-radius: 20px; padding: 24px 28px; text-align: center; max-width: 440px; width: 100%; }
+    .qr-modal img { width: 250px; height: 250px; background: #fff; padding: 10px; border-radius: 14px; margin: 12px 0; }
+    @media (max-width: 860px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="hero-tag" id="heroTag"></span>
+        <h1 id="heroTitle"></h1>
+        <p id="heroSub"></p>
+      </div>
+      <div class="hero-qr" id="openBigQrBtn" title="點擊放大投影 QR Code">
+        <img id="heroQrImg" src="" alt="本站 QR Code" />
+        <div>
+          <strong style="display:block; font-size:0.88rem; color:var(--cyan);">📱 掃碼進入本站</strong>
+          <span style="font-size:0.74rem; color:var(--muted);">點擊放大投影 QR Code</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">🏠 總覽與線上工具</button>
+      <button class="tab-btn" data-tab="flow">📋 說課與觀課流程</button>
+      <button class="tab-btn" data-tab="downloads">📂 教案／簡報／講義下載</button>
+      <button class="tab-btn fb-tab" data-tab="feedback">📝 線上議課建議表</button>
+      <button class="tab-btn" data-tab="wall">📊 議課回饋總覽牆</button>
+      <button class="tab-btn admin-tab" data-tab="admin">⚙️ 教師管理後台（直連 Sheet）</button>
+    </nav>
+
+    <!-- TAB 1: Overview -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="grid-3">
+        <div class="card green">
+          <h3>🧪 學生互動實驗室 × 排序遊戲 × 填圖測驗</h3>
+          <p>學生在同一頁面完成 5 次實驗數據上傳、4 關科學路徑／流程排序遊戲，以及 8 格圖解填圖測驗，即時彙整全班趨勢圖與各題錯題人數！</p>
+          <div class="btn-row" id="labQuickLinks"></div>
+        </div>
+        <div class="card cyan">
+          <h3>🎯 本節學習目標</h3>
+          <ul id="objList" style="padding-left:18px; font-size:0.86rem; color:#e2e8f0; display:flex; flex-direction:column; gap:6px;"></ul>
+        </div>
+        <div class="card amber">
+          <h3>📝 線上議課建議表 ＆ 教師管理後台</h3>
+          <p>觀課教師掃碼即可即時評星與留建議；授課教師可進入「⚙️ 教師管理後台」直連 Google Sheet、派發自動連線 QR Code 與檢視四張工作表！</p>
+          <div class="btn-row">
+            <button class="btn amber" onclick="switchTab('feedback')">✍️ 填寫議課建議</button>
+            <button class="btn outline" onclick="switchTab('admin')" style="border-color:#2dd4bf; color:#5eead4;">⚙️ 進入管理後台</button>
+          </div>
+        </div>
+      </div>
+      <div class="card purple">
+        <h2>💡 學生常見迷思與課堂破除策略</h2>
+        <div class="grid-3" id="mythGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Flow -->
+    <section class="tab-panel" id="tab-flow">
+      <div class="card cyan">
+        <h2>📋 45 分鐘自主學習四學模式流程</h2>
+        <div class="time-bar" id="timeBar"></div>
+        <div class="grid-2" id="flowCards"></div>
+      </div>
+      <div class="card amber">
+        <h2>💬 課後 30 分鐘議課焦點提綱</h2>
+        <ol id="promptList" style="padding-left:20px; font-size:0.9rem; color:#e2e8f0; display:flex; flex-direction:column; gap:8px;"></ol>
+      </div>
+    </section>
+
+    <!-- TAB 3: Downloads -->
+    <section class="tab-panel" id="tab-downloads">
+      <div class="card cyan">
+        <h2>📂 公開授課完整檔案下載區（說課・觀課・議課・簽到單・教案・學習單・簡報・雲端程式）</h2>
+        <div id="downloadList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Feedback Form -->
+    <section class="tab-panel" id="tab-feedback">
+      <div class="card amber">
+        <h2>📝 公開授課線上議課建議表</h2>
+        <form id="feedbackForm">
+          <div class="grid-2">
+            <div class="form-group"><label>觀課教師姓名（必填）</label><input class="form-input" id="fbTeacherName" required placeholder="例如：王小明 老師" /></div>
+            <div class="form-group"><label>服務學校／任教領域</label><input class="form-input" id="fbSchool" placeholder="例如：自然領域／教務處" /></div>
+          </div>
+          <div id="starDimensions"></div>
+          <div class="form-group"><label>✨ 最值得肯定的課堂亮點</label><textarea class="form-textarea" id="fbHighlight" placeholder="記錄您觀察到學生投入或教學設計精彩處..."></textarea></div>
+          <div class="form-group"><label>🔍 觀察到的學生困難或迷思</label><textarea class="form-textarea" id="fbDifficulty" placeholder="記錄學生卡關或需要鷹架協助處..."></textarea></div>
+          <div class="form-group"><label>💡 議課精進與共備建議</label><textarea class="form-textarea" id="fbSuggestion" placeholder="對本單元或未來推廣之具體建議..."></textarea></div>
+          <div class="btn-row">
+            <button type="submit" class="btn amber" id="submitFbBtn">☁️ 送出線上議課建議</button>
+            <button type="button" class="btn outline" onclick="switchTab('wall')">📊 查看議課回饋牆</button>
+          </div>
+          <div class="status-banner" id="fbStatusBanner"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 5: Feedback Wall -->
+    <section class="tab-panel" id="tab-wall">
+      <div class="card purple">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h2 style="margin:0;">📊 線上議課回饋總覽牆</h2>
+          <div class="btn-row" style="margin:0;">
+            <button class="btn outline" id="refreshWallBtn" type="button">⟳ 立即同步</button>
+            <button class="btn green" id="exportFbCsvBtn" type="button">📥 匯出 CSV</button>
+          </div>
+        </div>
+        <div id="dimBarsBox" style="background:rgba(15,23,42,0.65); border-radius:12px; padding:12px 14px; margin-bottom:14px;"></div>
+        <div id="feedbackWallList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: Teacher Cloud Admin Panel -->
+    <section class="tab-panel" id="tab-admin">
+      <div class="card teal">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 style="margin:0; color:#5eead4;">⚙️ 教師雲端管理後台｜Apps Script 直連 Google Sheet</h2>
+          <span class="status-pill" id="adminStatusPill">🔴 尚未連線 Google Sheet</span>
+        </div>
+        <div style="background:rgba(15,23,42,0.8); border:1px solid rgba(45,212,191,0.35); border-radius:12px; padding:14px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="adminApiInput" class="form-input" style="flex:1; min-width:250px;" placeholder="貼上 Google Apps Script 部署後的 https://script.google.com/macros/s/.../exec 網址" />
+            <button class="btn green" id="adminConnectBtn" type="button">🔌 儲存並測試直連</button>
+            <button class="btn outline" id="adminClearApiBtn" type="button">✕ 斷開</button>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" id="adminOpenSheetBtn" href="#" target="_blank" style="display:none;">📄 直接開啟 Google 試算表</a>
+            <button class="btn outline" id="adminInitBtn" type="button" style="border-color:#2dd4bf; color:#99f6e4;">🛠️ 遠端建立 4 張工作表</button>
+            <button class="btn outline" id="adminSyncBtn" type="button">⟳ 立即同步</button>
+            <button class="btn outline" id="adminAutoBtn" type="button">🔄 自動同步：關</button>
+            <a class="btn outline" href="https://sheets.new" target="_blank">📄 新增空白試算表</a>
+            <button class="btn outline" id="copyCodeGsBtn" type="button" style="border-color:#facc15; color:#fde047;">📋 一鍵複製 Code.gs</button>
+          </div>
+          <div class="status-banner" id="adminStatusBanner"></div>
+        </div>
+      </div>
+
+      <div class="card cyan">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 style="margin:0;">📱 課堂免設定連線 QR Code 派發中心</h2>
+          <span id="qrBindBadge" class="status-pill">⚠️ 尚未綁定雲端</span>
+        </div>
+        <div class="grid-4" id="qrDispatchGrid"></div>
+      </div>
+
+      <div class="card purple">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 style="margin:0;">📊 Google Sheet 四張工作表即時監控</h2>
+          <span id="adminLastSync" style="font-size:0.8rem; color:var(--muted);">尚未同步</span>
+        </div>
+        <div class="grid-4" id="adminKpis" style="margin-bottom:12px;">
+          <div class="kpi-card selected" data-sh="experiment"><div style="font-size:0.78rem; color:var(--muted);">⚡ 實驗數據紀錄</div><div id="ak-exp" style="font-size:1.4rem; font-weight:900; color:#4ade80;">0 筆</div></div>
+          <div class="kpi-card" data-sh="pathway"><div style="font-size:0.78rem; color:var(--muted);">🧠 路徑排序測驗</div><div id="ak-pw" style="font-size:1.4rem; font-weight:900; color:#f472b6;">0 筆</div></div>
+          <div class="kpi-card" data-sh="labeling"><div style="font-size:0.78rem; color:var(--muted);">🩻 圖解填圖錯題</div><div id="ak-lb" style="font-size:1.4rem; font-weight:900; color:#2dd4bf;">0 筆</div></div>
+          <div class="kpi-card" data-sh="feedback"><div style="font-size:0.78rem; color:var(--muted);">📝 議課建議紀錄</div><div id="ak-fb" style="font-size:1.4rem; font-weight:900; color:#facc15;">0 筆</div></div>
+        </div>
+        <div id="adminSummaryStrip" style="margin-bottom:10px;"></div>
+        <div class="table-wrap" id="adminTableWrap"><p style="text-align:center; color:var(--muted); padding:18px;">貼上 Apps Script 網址並點「🔌 儲存並測試直連」即可讀取 Google Sheet 四張工作表！</p></div>
+        <div class="btn-row" style="justify-content:flex-end; margin-top:12px;">
+          <button class="btn danger" data-clr="experiment" type="button">🧹 清空實驗數據</button>
+          <button class="btn danger" data-clr="pathway" type="button">🧹 清空排序測驗</button>
+          <button class="btn danger" data-clr="labeling" type="button">🧹 清空填圖測驗</button>
+          <button class="btn danger" data-clr="feedback" type="button">🧹 清空議課紀錄</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-bg" id="bigQrModal">
+    <div class="qr-modal">
+      <h2 id="bigQrTitle" style="font-size:1.2rem; color:var(--cyan);"></h2>
+      <p id="bigQrSub" style="font-size:0.84rem; color:var(--muted); margin-top:4px;"></p>
+      <img id="bigQrImg" src="" alt="QR Code" />
+      <div id="bigQrUrl" style="font-size:0.75rem; color:#cbd5e1; word-break:break-all; margin-bottom:12px;"></div>
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn primary" id="copyBigQrBtn" type="button">🔗 複製連結</button>
+        <button class="btn outline" id="closeBigQrBtn" type="button">✕ 關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const UNIT_CONFIG = {"unit_id": "bio7b-ch4-4-plantae", "grade": "國中自然科學第二冊（七下生物）", "chapter": "第 4 章 生物的多樣性｜4-4 植物界（蘚苔・蕨類・裸子・被子）", "title": "植物界（蘚苔・蕨類・裸子・被子植物演化樹）", "subtitle": "科技輔助自主學習四學模式公開授課完整套件", "comic_theme": "綠葉登陸遠征軍：四大植物家族演化大對決", "teacher_placeholder": "____________", "class_placeholder": "七年 ____ 班", "online_urls": {"portal": "https://otterlin.github.io/bio7-srl-hub/plantae-lesson-hub/", "lab": "https://otterlin.github.io/bio7-srl-hub/plantae-lab/"}, "learning_objectives": ["能以三大演化關鍵特徵（①有無維管束、②是否產生種子、③是否開花結果）建立【植物界四大類群】分類樹：蘚苔植物 → 蕨類植物 → 裸子植物 → 被子植物（開花植物）。", "能精準分辨【無種子孢子繁殖（蘚苔無維管束、蕨類有維管束且幼葉捲曲背有孢子囊堆）】與【種子植物（裸子毬果裸露無果實；被子開花且子房包覆成真正果實）】。", "能以「子葉數、葉脈、維管束排列、花瓣倍數與根系」一秒區分被子植物中的【單子葉植物（平行脈・散生・鬚根・3的倍數）】與【雙子葉植物（網狀脈・環狀・軸根・4或5倍數）】。"], "misconceptions": [{"myth": "松樹與柏樹結出來的「毬果」外殼硬硬的，所以毬果屬於「果實」，松樹會開花結果？", "truth": "會考超級魔王題！松、杉、柏、蘇鐵、銀杏屬於【裸子植物】——它們【不會開花也沒有果實】，毬果只是鱗片狀生殖構造，種子裸露於鱗片上無果實包覆！"}, {"myth": "只要長在陸地上、綠綠的「蘚苔植物（地錢、土馬騌）」體內就一定有維管束可以高高長大？", "truth": "錯！蘚苔植物【沒有維管束】也沒有真正的根莖葉，只能靠擴散作用慢速運輸水分養分，因此植株極矮小且必須生活在陰濕地面！"}, {"myth": "蕨類植物（如山蘇、腎蕨）葉背那一排排褐色小點點是害蟲的卵，或是蕨類的種子？", "truth": "錯！蕨類屬於【有維管束但無種子】的植物，葉背褐色小點是【孢子囊堆】，內含無數微小的【孢子】行孢子繁殖！"}], "four_learning_flow": [{"phase": "學生自學", "minutes": 5, "color": "#0284C7", "title": "綠葉遠征・三大演進關卡定標", "student_action": "閱讀《綠葉登陸遠征軍》彩漫，用「有無維管束→有無種子→有無果實」三道關卡替地錢、腎蕨、台灣紅檜、百合花找家族並定標。", "teacher_action": "展示真實松果、腎蕨捲曲嫩芽與百合/榕樹葉片，提問：「松果算水果嗎？為什麼地錢永遠長不高？」"}, {"phase": "組內共學", "minutes": 18, "color": "#16A34A", "title": "校園五區植物四大類群多樣性調查實測", "student_action": "分組模擬或實地清點校園 5 個微棲地（潮濕牆角、樹蔭蕨區、針葉林帶、草皮單子葉區、花圃雙子葉區）觀察到的植物物種累計數（2 → 6 → 10 → 16 → 26 種）上傳全班看板，印證被子植物稱霸陸地！", "teacher_action": "巡視引導以葉脈（平行 vs 網狀）與花瓣數快速現場鑑定單、雙子葉被子植物。"}, {"phase": "組間互學", "minutes": 12, "color": "#7C3AED", "title": "3 關植物演化排序 × 8 格四大植物填圖", "student_action": "挑戰 3 關「植物由水登陸演化 5 步／四大類群檢索表分類 5 步／單雙子葉鑑定 5 步」排序與「8 格植物界填圖測驗」，依錯題人數跨組釐清。", "teacher_action": "大螢幕投影全班排序正確率與「各題錯題人數」，聚焦「毬果非果實」與「單雙子葉 5 項特徵對照」。"}, {"phase": "教師導學", "minutes": 10, "color": "#D97706", "title": "高錯題收斂・台灣紅檜神木與被子植物稱霸之謎", "student_action": "比較台灣高海拔紅檜（裸子）與平地榕樹水稻（被子）如何適應不同氣候，完成學習單自評。", "teacher_action": "針對紅字高錯題收斂講解，點出被子植物因「花粉管免水受精＋花朵引蟲授粉＋果實助種子傳播」成為地球最大植物家族。"}], "observation_dimensions": [{"title": "維度一：自主定標自學", "desc": "學生能以維管束、種子、花果三大關鍵特徵建立植物界四類群演化架構。"}, {"title": "維度二：校園五區調查共學", "desc": "小組合作完成五棲地植物種類累計登錄，並能解釋被子植物種類最繁盛的原因。"}, {"title": "維度三：排序與 8 格填圖互學", "desc": "能透過 3 關排序與 8 格填圖看板，熟記單／雙子葉五大差異並破除毬果與孢子囊堆迷思。"}, {"title": "維度四：台灣森林保育素養", "desc": "能認識台灣特有裸子神木（紅檜、台灣杉）與原生蕨類，培養護林素養。"}], "discussion_prompts": ["學生常誤以為「毬果＝果實」、「所有長葉子的植物都有維管束」，8 格填圖錯題看板是否清楚揭露這些盲點？", "運用口訣「單平行散鬚三、雙網環軸四五」記憶單雙子葉特徵，對學生辨識玉米、百合、向日葵、榕樹的效果如何？", "從水生綠藻演化至蘚苔、蕨類、裸子再到被子植物，學生能否說出植物如何一步步「擺脫受精對水的依賴」？", "結合十分鐘線上掃碼測驗，全班對四大植物類群代表物種的配對正確率是否達到 85% 以上？"], "experiment": {"name": "校園五微棲地植物界四大類群累計物種數實測（單位：種）", "unit_label": "種", "instruction": "依序調查校園 5 類植物棲地累計辨識之不同植物物種數：①潮濕牆角蘚苔(2) → ②陰涼花台蕨類(累計6) → ③校園松柏裸子(累計10) → ④草皮單子葉被子(累計16) → ⑤喬木花圃雙子葉被子(累計26 種)，上傳全班看板分析各類群佔比！", "sample_values": [2, 6, 10, 16, 26], "trend_hint": "數據顯示被子植物（單＋雙子葉合計 16 種，佔比逾 60%）因花果演化優勢，穩居陸地植物霸主！"}, "ordering_stages": [{"id": "Q1", "shortName": "Q1 植物登陸演化樹", "title": "關卡 1 / 3｜🌿 植物征服陸地億萬年史詩：從水生綠藻到開花植物（5 步）", "desc": "植物是如何從水裡一步步長出角質層、維管束、種子與花果稱霸地球？請由原始到高等排出 5 步！", "trapNote": "💡 演化主軸：角質層防失水 → 維管束撐高運水 → 種子花粉管免水受精 → 花果擴散稱霸！", "answer": ["green_algae", "bryophyte", "fern", "gymnosperm", "angiosperm"], "cards": [{"id": "green_algae", "label": "🌊 祖先：水中多細胞【綠藻】（原生生物界）", "sub": "無角質層與維管束，完全生活在水中"}, {"id": "bryophyte", "label": "🟢 【蘚苔植物】具角質層登陸，仍無維管束", "sub": "矮小陰濕、假根固著、行孢子繁殖"}, {"id": "fern", "label": "🌿 【蕨類植物】首度演化出【維管束】長高大", "sub": "具真根莖葉、捲曲幼葉、仍行孢子繁殖"}, {"id": "gymnosperm", "label": "🌲 【裸子植物】首度出現【種子與花粉管】", "sub": "受精免靠水、結毬果（無花無果實！）"}, {"id": "angiosperm", "label": "🌸 【被子植物】演化出【花朵與果實】稱霸", "sub": "子房包覆種子成真正果實，種類最繁盛！"}], "explain": "植物演化鐵序：綠藻祖先 → 蘚苔（無維管） → 蕨類（有維管無種子） → 裸子（有種子無果實） → 被子（開花結果）！"}, {"id": "Q2", "shortName": "Q2 四大類群檢索步驟", "title": "關卡 2 / 3｜🔎 植物獵人二分檢索：依序篩出四大類群（5 步）", "desc": "拿到一株未知陸生植物標本，該依哪 5 步檢索順序精準鑑定出它屬於哪一類群？", "trapNote": "", "answer": ["check_vasc", "check_seed", "check_fruit", "check_coty", "confirm_id"], "cards": [{"id": "check_vasc", "label": "1️⃣ 先看有無【維管束】：無 ➔ 蘚苔植物", "sub": "如地錢、土馬騌，矮小貼地"}, {"id": "check_seed", "label": "2️⃣ 有維管束再看有無【種子】：無 ➔ 蕨類", "sub": "如腎蕨、山蘇，葉背有孢子囊堆"}, {"id": "check_fruit", "label": "3️⃣ 有種子再看有無【花與果實】：無 ➔ 裸子", "sub": "如松、杉、紅檜、蘇鐵，結毬果"}, {"id": "check_coty", "label": "4️⃣ 開花結果（被子）再看【葉脈與子葉數】", "sub": "平行脈單子葉 vs 網狀脈雙子葉"}, {"id": "confirm_id", "label": "5️⃣ 完成植物界精準分類與學名對照紀錄", "sub": "從大類群到單雙子葉零失誤！"}], "explain": "檢索四關卡：「維管束(分蘚苔) → 種子(分蕨類) → 花果(分裸子) → 子葉葉脈(分單雙子葉)」！"}, {"id": "Q3", "shortName": "Q3 種子植物受精優勢", "title": "關卡 3 / 3｜🌸 為什麼開花植物（被子植物）能稱霸整個陸地？（5 步）", "desc": "從開花授粉到果實散播下一代，請排出被子植物大獲成功的 5 步繁衍流程！", "trapNote": "💡 關鍵突破：花粉管直接將精細胞送到胚珠，徹底擺脫「精細胞須游泳靠水受精」的環境束縛！", "answer": ["flower_attr", "pollen_tube", "fert_seed", "ovary_fruit", "animal_disp"], "cards": [{"id": "flower_attr", "label": "🌺 鮮豔花瓣與花蜜吸引昆蟲鳥類精準授粉", "sub": "比單靠風力授粉效率高出許多"}, {"id": "pollen_tube", "label": "🧬 花粉萌發【花粉管】免水輸送精細胞", "sub": "突破乾燥陸地限制，無需水媒介！"}, {"id": "fert_seed", "label": "🌰 受精胚珠發育為具保護殼與養分的【種子】", "sub": "可休眠度過乾旱與寒冬"}, {"id": "ovary_fruit", "label": "🍎 子房膨大包覆種子形成香甜多汁【果實】", "sub": "這是裸子植物沒有的專屬優勢！"}, {"id": "animal_disp", "label": "🐦 動物取食果實協助將種子散播至遠方", "sub": "開拓新棲地使被子植物遍布全球"}], "explain": "花朵引蟲授粉 → 花粉管免水受精 → 胚珠成種子 → 子房成果實 → 動物助散播，造就陸地霸主！"}], "labeling_quiz": {"title": "植物界四大類群（蘚苔・蕨・裸子・被子）× 單雙子葉 8 格圖解填圖測驗", "left_panel_title": "四大植物類群演化階梯（①～④）", "right_panel_title": "單雙子葉對照與關鍵構造辨識（⑤～⑧）", "items": [{"id": "moss", "num": "①", "label": "蘚苔植物（無維管束・孢子）", "hint": "地錢、土馬騌；矮小貼生陰濕處，靠假根固著、擴散運水"}, {"id": "fern", "num": "②", "label": "蕨類植物（有維管束・無種子）", "hint": "腎蕨、山蘇、筆筒樹；幼葉捲曲，葉背具褐色孢子囊堆"}, {"id": "gymno", "num": "③", "label": "裸子植物（種子裸露・結毬果）", "hint": "松、杉、柏、紅檜、蘇鐵、銀杏；無花無果實，毬果非果實！"}, {"id": "angio", "num": "④", "label": "被子植物（開花・真正果實）", "hint": "種子包覆於果實內，種類最多、分布最廣（稻米、榕樹、玫瑰）"}, {"id": "monocot", "num": "⑤", "label": "單子葉（平行脈・散生・鬚根・3倍）", "hint": "水稻、玉米、百合、竹子、蔥（維管束散生無明顯年輪）"}, {"id": "dicot", "num": "⑥", "label": "雙子葉（網狀脈・環狀・軸根・4/5倍）", "hint": "榕樹、向日葵、花生、玫瑰（具形成層木本莖可長出年輪）"}, {"id": "cuticle", "num": "⑦", "label": "角質層（防植物體水分散失）", "hint": "所有陸生植物表皮外層皆具的蠟質防水保護構造"}, {"id": "pollen_t", "num": "⑧", "label": "花粉管與種子（免水受精與休眠）", "hint": "裸子與被子植物共同擁有的陸地繁殖致勝關鍵！"}]}, "slides": [{"title": "植物界（蘚苔・蕨類・裸子・被子植物演化樹）", "subtitle": "七下生物 4-4｜科技輔助自主學習四學模式公開授課", "bullets": ["《綠葉登陸遠征軍》：用三大演化關卡（維管束・種子・花果）秒懂全部陸地植物！", "自主學習四學：自學分類定標 → 共學五區調查 → 互學 3 關排序與 8 格填圖 → 導學台灣神木保育"], "callout": "🌿 掃描 QR Code 進入互動實驗室，解鎖植物界演化樹！"}, {"title": "三大演化階梯：四大植物家族總整理", "subtitle": "全部皆為多細胞真核、有細胞壁、有葉綠體、具角質層", "bullets": ["【① 蘚苔植物】：無維管束、無真根莖葉、孢子繁殖（地錢、土馬騌、泥炭蘚）", "【② 蕨類植物】：有維管束、無種子、幼葉捲曲、葉背孢子囊堆（腎蕨、山蘇、台灣桫欏）", "【③ 裸子植物】：有維管束、有種子、無花無果實、結毬果（松、杉、柏、紅檜、蘇鐵、銀杏）", "【④ 被子植物】：有維管束、有種子、會開花結果（地球種類最多的陸地植物霸主！）"], "callout": "⚠️ 會考超愛考：松樹的「毬果」與銀杏的「白果」都不是真正的果實！"}, {"title": "被子植物兩大陣營：單子葉 vs. 雙子葉", "subtitle": "超級口訣：「單平行散鬚三；雙網環軸四五」！", "bullets": ["【單子葉（1枚子葉）】：平行脈、莖維管束散生、鬚根系、花瓣 3 的倍數（水稻、玉米、竹子、百合、蘭花）", "【雙子葉（2枚子葉）】：網狀脈、莖維管束環狀排列（具形成層）、軸根系、花瓣 4 或 5 倍數（榕樹、玫瑰、花生、向日葵）", "生活應用：為什麼竹子（單子葉）不會像榕樹（雙子葉）一樣長出明顯年輪？因為缺少環狀形成層！"], "callout": "🌺 記住口訣，路邊隨手撿一片葉子就能 1 秒鑑定單雙子葉！"}, {"title": "組內共學：校園五區植物多樣性調查實測", "subtitle": "從牆角小地錢一路觀察到高大喬木花圃", "bullets": ["依序登錄 5 區累計物種數（蘚苔2 → 蕨類6 → 裸子10 → 單子葉16 → 雙子葉26 種）", "上傳互動實驗室全班看板，分析各類群在校園生態系的比例分布", "小組討論：為什麼乾燥向陽的操場旁找不到蘚苔，卻長滿各種被子植物雜草？"], "callout": "🔎 立刻登錄 5 區數據，親眼驗證被子植物的陸地優勢！"}, {"title": "組間互學：3 關排序 × 8 格植物界填圖", "subtitle": "即時統計全班錯題人數，破解毬果與單雙子葉陷阱", "bullets": ["3 關排序：Q1 植物登陸演化樹 → Q2 四大類群檢索步驟 → Q3 被子植物受精散播優勢", "8 格填圖：蘚苔／蕨類／裸子／被子／單子葉／雙子葉／角質層／花粉管種子", "大螢幕檢視紅字高錯題並跨組示範解說"], "callout": "🎮 挑戰 3 關排序與 8 格填圖滿分通關！"}, {"title": "台灣森林之寶：守護紅檜神木與原生蕨類王國", "subtitle": "台灣小小島嶼竟擁有全球罕見的「蕨類王國」美譽", "bullets": ["台灣擁有超過 700 種蕨類與珍貴冰河孑遺裸子神木（阿里山紅檜、拉拉山台灣扁柏）", "護林行動：不盜採野生蘭花與山蘇、珍惜紙張與森林棲地", "課末完成十分鐘線上掃碼測驗，立即獲得個人植物界診斷報告！"], "callout": "🌲 每一片綠葉都是地球氧氣與食物網的基石！"}]};
+    const DOWNLOAD_ITEMS = [{"title": "📢 公開授課說課講稿與備課重點 (.docx)", "desc": "5 分鐘說課稿、迷思概念與觀課聚焦指標", "file": "01_公開授課說課講稿與備課重點.docx"}, {"title": "📘 自主學習一節課完整教案 (.docx)", "desc": "45 分鐘四學模式教學活動與評量設計", "file": "02_植物界（蘚苔・蕨類・裸子・被子植物演化樹）_自主學習一節課教案.docx"}, {"title": "📋 公開觀課流程與重點報告 (.docx)", "desc": "內嵌高解析四學流程圖、觀課檢核表與 QR Code", "file": "01_植物界（蘚苔・蕨類・裸子・被子植物演化樹）_公開觀課流程與重點報告.docx"}, {"title": "💬 課後議課引導提綱與共備紀錄表 (.docx)", "desc": "30 分鐘議課流程與焦點提問共備紀錄", "file": "02_課後議課引導提綱與共備紀錄表.docx"}, {"title": "✍️ 公開授課觀課簽到單 (.docx)", "desc": "精準 1 頁 A4、16 列手寫簽名欄＋雙 QR Code", "file": "03_公開授課觀課簽到單.docx"}, {"title": "📊 圖解教學簡報 (.pptx)", "desc": "6 頁深色科技風課堂教學簡報", "file": "01_植物界（蘚苔・蕨類・裸子・被子植物演化樹）_圖解教學簡報.pptx"}, {"title": "🦸 漫畫任務自主學習單 — 學生版 (.docx)", "desc": "《綠葉登陸遠征軍：四大植物家族演化大對決》四關自主學習任務單", "file": "01_植物界（蘚苔・蕨類・裸子・被子植物演化樹）_漫畫任務自主學習單.docx"}, {"title": "✅ 漫畫任務自主學習單 — 教師參考答案版 (.docx)", "desc": "含完整詳解與評分診斷重點", "file": "02_植物界（蘚苔・蕨類・裸子・被子植物演化樹）_漫畫任務自主學習單_教師參考答案版.docx"}, {"title": "☁️ Google Apps Script 整合後端 (Code.gs)", "desc": "直連 Google Sheet 四張工作表與教師管理後台", "file": "Code.gs"}];
+    const STORAGE_API = 'srl_gas_api_url_' + (UNIT_CONFIG.unit_id || 'default');
+    const STORAGE_FB = 'srl_local_fb_' + (UNIT_CONFIG.unit_id || 'default');
+
+    let gasApiUrl = '';
+    let selectedScores = [5, 5, 5, 5];
+    let feedbacks = [];
+    let adminActiveSheet = 'experiment';
+    let adminAutoTimer = null;
+    let adminData = { experiment:{records:[]}, pathway:{qRates:[0,0,0,0],records:[]}, labeling:{wrongCounts:[0,0,0,0,0,0,0,0],records:[]}, feedback:{dimMeans:[0,0,0,0],feedbacks:[]} };
+    let currentBigUrl = '';
+
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+    // Populate static unit info from UNIT_CONFIG
+    document.getElementById('heroTag').textContent = `${UNIT_CONFIG.grade} • ${UNIT_CONFIG.chapter}`;
+    document.getElementById('heroTitle').textContent = `⚡ ${UNIT_CONFIG.title}｜公開授課入口網`;
+    document.getElementById('heroSub').textContent = `${UNIT_CONFIG.subtitle}｜漫畫主題《${UNIT_CONFIG.comic_theme}》`;
+    document.getElementById('objList').innerHTML = (UNIT_CONFIG.learning_objectives || []).map(o => `<li>${esc(o)}</li>`).join('');
+    document.getElementById('mythGrid').innerHTML = (UNIT_CONFIG.misconceptions || []).map(m =>
+      `<div style="background:rgba(15,23,42,0.7); border-radius:12px; padding:12px;"><strong style="color:#fda4af; display:block; margin-bottom:5px;">❓ ${esc(m.myth)}</strong><p style="font-size:0.84rem; margin:0;">✅ ${esc(m.truth)}</p></div>`
+    ).join('');
+
+    const totalMin = (UNIT_CONFIG.four_learning_flow || []).reduce((a, b) => a + Number(b.minutes || 10), 0) || 45;
+    document.getElementById('timeBar').innerHTML = (UNIT_CONFIG.four_learning_flow || []).map(f =>
+      `<div class="time-seg" style="width:${(f.minutes/totalMin)*100}%; background:${f.color || '#0284c7'};">${esc(f.phase)} ${f.minutes}分</div>`
+    ).join('');
+    document.getElementById('flowCards').innerHTML = (UNIT_CONFIG.four_learning_flow || []).map(f =>
+      `<div style="background:rgba(15,23,42,0.72); border-left:4px solid ${f.color}; border-radius:12px; padding:12px 14px;">
+        <strong style="color:#fff;">${esc(f.phase)}（${f.minutes} 分鐘）｜${esc(f.title)}</strong>
+        <p style="font-size:0.84rem; margin:6px 0 4px;">👩‍🎓 學生：${esc(f.student_action)}</p>
+        <p style="font-size:0.84rem; margin:0; color:#93c5fd;">👨‍🏫 教師：${esc(f.teacher_action)}</p>
+      </div>`
+    ).join('');
+    document.getElementById('promptList').innerHTML = (UNIT_CONFIG.discussion_prompts || []).map(p => `<li>${esc(p)}</li>`).join('');
+    document.getElementById('downloadList').innerHTML = DOWNLOAD_ITEMS.map(d =>
+      `<div class="dl-item"><div><strong>${esc(d.title)}</strong><div style="font-size:0.78rem; color:var(--muted);">${esc(d.desc)}</div></div><a class="btn primary" href="downloads/${encodeURIComponent(d.file)}" download>⬇️ 下載</a></div>`
+    ).join('');
+
+    // Build 4 Star Pickers
+    const dims = UNIT_CONFIG.observation_dimensions || [];
+    const starBox = document.getElementById('starDimensions');
+    dims.slice(0, 4).forEach((d, idx) => {
+      const row = document.createElement('div');
+      row.className = 'star-row';
+      row.innerHTML = `<div><strong>${esc(d.title)}</strong><div style="font-size:0.78rem; color:var(--muted);">${esc(d.desc)}</div></div><div id="stars-${idx}"></div>`;
+      starBox.appendChild(row);
+      const renderStars = () => {
+        const el = document.getElementById(`stars-${idx}`);
+        el.innerHTML = '';
+        for (let s = 1; s <= 5; s++) {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'star-btn' + (s <= selectedScores[idx] ? ' lit' : ''); b.textContent = '★';
+          b.addEventListener('click', () => { selectedScores[idx] = s; renderStars(); });
+          el.appendChild(b);
+        }
+      };
+      renderStars();
+    });
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+      if (name === 'wall') loadFeedbackWall();
+      if (name === 'admin') { renderQrDispatch(); if (gasApiUrl) syncAdmin(false); }
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    function getPortalUrl(hash = '') {
+      const base = window.location.protocol === 'file:' ? (UNIT_CONFIG.online_urls.portal || window.location.href.split('#')[0]) : (window.location.origin + window.location.pathname);
+      return base + (gasApiUrl ? `?api=${encodeURIComponent(gasApiUrl)}` : '') + hash;
+    }
+    function getLabUrl(mode = '') {
+      const isFile = window.location.protocol === 'file:';
+      const base = isFile ? '../interactive-lab/index.html' : (UNIT_CONFIG.online_urls.lab || '../interactive-lab/index.html');
+      const p = new URLSearchParams();
+      if (mode) p.set('mode', mode);
+      if (gasApiUrl) p.set('api', gasApiUrl);
+      const qs = p.toString();
+      return qs ? `${base}?${qs}` : base;
+    }
+
+    function openBigQr(title, sub, url) {
+      currentBigUrl = url;
+      document.getElementById('bigQrTitle').textContent = title;
+      document.getElementById('bigQrSub').textContent = sub;
+      document.getElementById('bigQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(url)}`;
+      document.getElementById('bigQrUrl').textContent = url;
+      document.getElementById('bigQrModal').classList.add('open');
+    }
+    document.getElementById('openBigQrBtn').addEventListener('click', () => openBigQr(`📱 ${UNIT_CONFIG.title}｜公開授課入口網`, '掃碼下載教案講義或填寫線上議課建議', getPortalUrl('')));
+    document.getElementById('closeBigQrBtn').addEventListener('click', () => document.getElementById('bigQrModal').classList.remove('open'));
+    document.getElementById('copyBigQrBtn').addEventListener('click', () => navigator.clipboard.writeText(currentBigUrl).then(() => alert('✅ 已複製網址！')));
+
+    function renderQrDispatch() {
+      const portalUrl = getPortalUrl('');
+      document.getElementById('heroQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(portalUrl)}`;
+      document.getElementById('labQuickLinks').innerHTML = `
+        <a class="btn green" href="${getLabUrl('')}" target="_blank">🚀 開啟互動實驗室</a>
+        <a class="btn outline" href="${getLabUrl('order')}" target="_blank" style="border-color:#f472b6; color:#fbcfe8;">🧠 路徑排序遊戲</a>
+        <a class="btn outline" href="${getLabUrl('label')}" target="_blank" style="border-color:#2dd4bf; color:#99f6e4;">🩻 圖解填圖測驗</a>`;
+
+      const badge = document.getElementById('qrBindBadge');
+      badge.className = 'status-pill' + (gasApiUrl ? ' ok' : '');
+      badge.textContent = gasApiUrl ? '✅ 已自動綁定 Google Sheet（掃碼免設定）' : '⚠️ 尚未綁定雲端（掃碼為離線模式）';
+
+      const cards = [
+        { t: '🧪 學生綜合互動實驗室', u: getLabUrl('') },
+        { t: '🧠 科學流程排序遊戲', u: getLabUrl('order') },
+        { t: '🩻 8 格圖解填圖測驗', u: getLabUrl('label') },
+        { t: '📝 線上議課建議表', u: getPortalUrl('#feedback') }
+      ];
+      document.getElementById('qrDispatchGrid').innerHTML = cards.map((c, i) => `
+        <div class="qr-card">
+          <strong>${c.t}</strong>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(c.u)}" alt="${c.t}" />
+          <div class="btn-row" style="justify-content:center;">
+            <button class="btn primary" data-proj="${i}" type="button" style="padding:5px 10px; font-size:0.76rem;">📱 放大</button>
+            <a class="btn outline" href="${c.u}" target="_blank" style="padding:5px 10px; font-size:0.76rem;">🚀 開啟</a>
+          </div>
+        </div>`).join('');
+      document.querySelectorAll('[data-proj]').forEach(b => {
+        const c = cards[Number(b.dataset.proj)];
+        b.addEventListener('click', () => openBigQr(c.t, gasApiUrl ? '✅ 已自動綁定 Google Sheet！掃碼即可作答上傳' : '掃碼開啟網頁', c.u));
+      });
+    }
+
+    function showBanner(elId, msg, ok) {
+      const el = document.getElementById(elId);
+      el.textContent = msg;
+      el.style.background = ok ? 'rgba(34,197,94,0.16)' : 'rgba(248,113,113,0.18)';
+      el.style.border = ok ? '1px solid #4ade80' : '1px solid #f87171';
+      el.style.color = ok ? '#bbf7d0' : '#fecaca';
+      el.classList.add('show');
+    }
+
+    // Feedback submission & wall
+    document.getElementById('feedbackForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const teacherName = document.getElementById('fbTeacherName').value.trim();
+      if (!teacherName) return;
+      const payload = {
+        type: 'feedback', timestamp: new Date().toLocaleString('zh-TW', { hour12: false }),
+        teacherName, school: document.getElementById('fbSchool').value.trim(),
+        d1: selectedScores[0], d2: selectedScores[1], d3: selectedScores[2], d4: selectedScores[3],
+        scores: [...selectedScores],
+        highlight: document.getElementById('fbHighlight').value.trim(),
+        difficulty: document.getElementById('fbDifficulty').value.trim(),
+        suggestion: document.getElementById('fbSuggestion').value.trim()
+      };
+      feedbacks.unshift(payload);
+      localStorage.setItem(STORAGE_FB, JSON.stringify(feedbacks));
+      if (gasApiUrl) {
+        try {
+          const r = await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
+          const d = await r.json();
+          if (!d.ok) throw new Error(d.error || '失敗');
+          showBanner('fbStatusBanner', `🎉 感謝 ${teacherName}！議課建議已寫入 Google Sheet 與回饋牆！`, true);
+        } catch (err) {
+          showBanner('fbStatusBanner', `⚠️ 已暫存於本機回饋牆，雲端寫入異常：${err.message}`, false);
+        }
+      } else {
+        showBanner('fbStatusBanner', `✅ 感謝 ${teacherName}！已記錄至本機議課回饋牆。`, true);
+      }
+    });
+
+    async function loadFeedbackWall() {
+      if (gasApiUrl) {
+        try {
+          const sep = gasApiUrl.includes('?') ? '&' : '?';
+          const r = await fetch(`${gasApiUrl}${sep}type=feedback&_t=${Date.now()}`, { redirect: 'follow' });
+          const d = await r.json();
+          if (d.ok && Array.isArray(d.feedbacks)) feedbacks = d.feedbacks;
+        } catch (_) {}
+      }
+      const sums = [0,0,0,0];
+      feedbacks.forEach(f => { const sc = f.scores || [5,5,5,5]; for (let i=0;i<4;i++) sums[i] += Number(sc[i]); });
+      document.getElementById('dimBarsBox').innerHTML = dims.slice(0, 4).map((d, i) => {
+        const avg = feedbacks.length ? (sums[i] / feedbacks.length) : 0;
+        return `<div class="dim-bar-row"><span class="dim-bar-lbl">${esc(d.title)}</span><div class="dim-bar-track"><div class="dim-bar-fill" style="width:${(avg/5)*100}%"></div></div><span style="width:52px; text-align:right; color:#facc15; font-weight:800;">${feedbacks.length ? avg.toFixed(2)+'★' : '--'}</span></div>`;
+      }).join('');
+      document.getElementById('feedbackWallList').innerHTML = feedbacks.length
+        ? feedbacks.map(f => `<div class="fb-card"><strong>👩‍🏫 ${esc(f.teacherName)}（${esc(f.school || '觀課教師')}）</strong> <span style="float:right; color:var(--muted); font-size:0.78rem;">${esc(f.timestamp)}</span><div style="margin-top:6px;">✨ ${esc(f.highlight || '-')}</div><div>🔍 ${esc(f.difficulty || '-')}</div><div>💡 ${esc(f.suggestion || '-')}</div></div>`).join('')
+        : '<p style="text-align:center; color:var(--muted); padding:18px;">尚無議課回饋紀錄。</p>';
+    }
+    document.getElementById('refreshWallBtn').addEventListener('click', loadFeedbackWall);
+    document.getElementById('exportFbCsvBtn').addEventListener('click', () => {
+      if (!feedbacks.length) return;
+      const rows = [['時間','教師','單位','維度1','維度2','維度3','維度4','亮點','困難','建議'].join(',')];
+      feedbacks.forEach(f => { const sc = f.scores || [5,5,5,5]; rows.push([f.timestamp,f.teacherName,f.school,...sc,f.highlight,f.difficulty,f.suggestion].map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')); });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\r\n')], {type:'text/csv;charset=utf-8;'})); a.download = `${UNIT_CONFIG.title}_議課建議.csv`; a.click();
+    });
+
+    // Teacher Admin Panel
+    async function syncAdmin(showMsg = false) {
+      if (!gasApiUrl) { if (showMsg) showBanner('adminStatusBanner', '⚠️ 請先貼上 Apps Script /exec 網址！', false); return; }
+      const pill = document.getElementById('adminStatusPill');
+      pill.className = 'status-pill'; pill.textContent = '⏳ 直連 Google Sheet 中...';
+      const t0 = performance.now();
+      try {
+        const sep = gasApiUrl.includes('?') ? '&' : '?';
+        const r = await fetch(`${gasApiUrl}${sep}type=admin_summary&_t=${Date.now()}`, { redirect: 'follow' });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error || '讀取失敗');
+        adminData = d;
+        const ms = Math.round(performance.now() - t0);
+        pill.className = 'status-pill ok'; pill.textContent = `🟢 已直連《${d.sheetName || 'Google 試算表'}》（${ms}ms）`;
+        if (d.sheetUrl) { const btn = document.getElementById('adminOpenSheetBtn'); btn.href = d.sheetUrl; btn.style.display = 'inline-flex'; }
+        document.getElementById('adminLastSync').textContent = `✅ 上次同步：${d.updatedAt || new Date().toLocaleTimeString()}`;
+        if (showMsg) showBanner('adminStatusBanner', `🎉 直連成功！已讀取四張工作表（實驗 ${d.counts.experiment}、排序 ${d.counts.pathway}、填圖 ${d.counts.labeling}、議課 ${d.counts.feedback}）。`, true);
+        renderAdminView();
+      } catch (err) {
+        pill.className = 'status-pill'; pill.textContent = '🔴 連線失敗';
+        showBanner('adminStatusBanner', `❌ 連線失敗：${err.message}`, false);
+      }
+    }
+
+    function renderAdminView() {
+      const eL = (adminData.experiment && adminData.experiment.records) || [];
+      const pL = (adminData.pathway && adminData.pathway.records) || [];
+      const lL = (adminData.labeling && adminData.labeling.records) || [];
+      const fL = (adminData.feedback && adminData.feedback.feedbacks) || [];
+      document.getElementById('ak-exp').textContent = `${eL.length} 筆`;
+      document.getElementById('ak-pw').textContent = `${pL.length} 筆`;
+      document.getElementById('ak-lb').textContent = `${lL.length} 筆`;
+      document.getElementById('ak-fb').textContent = `${fL.length} 筆`;
+
+      const strip = document.getElementById('adminSummaryStrip');
+      const wrap = document.getElementById('adminTableWrap');
+      if (adminActiveSheet === 'experiment') {
+        strip.innerHTML = '';
+        wrap.innerHTML = eL.length ? `<table><thead><tr><th>座號</th><th>姓名</th><th>第1次</th><th>第2次</th><th>第3次</th><th>第4次</th><th>第5次</th><th>平均</th><th>第5-第1</th></tr></thead><tbody>` +
+          eL.slice(0, 50).map(r => `<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${r.times.map(t=>`<td>${t}</td>`).join('')}<td style="color:#4ade80;font-weight:800;">${r.avg}</td><td>${r.diff51}</td></tr>`).join('') + '</tbody></table>' : '<p style="text-align:center;color:var(--muted);padding:16px;">尚無實驗數據。</p>';
+      } else if (adminActiveSheet === 'pathway') {
+        const qr = (adminData.pathway && adminData.pathway.qRates) || [0,0,0,0];
+        strip.innerHTML = `<div class="btn-row" style="margin:0;">${(UNIT_CONFIG.ordering_stages||[]).map((s,i)=>`<span class="status-pill ok">${esc(s.shortName)}：${qr[i]}%</span>`).join('')}</div>`;
+        wrap.innerHTML = pL.length ? `<table><thead><tr><th>座號</th><th>姓名</th><th>Q1</th><th>Q2</th><th>Q3</th><th>正確率</th><th>診斷</th></tr></thead><tbody>` +
+          pL.slice(0, 50).map(r => `<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${r.results.map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:#f472b6;font-weight:800;">${r.accuracy}%</td><td>${esc(r.misconception)}</td></tr>`).join('') + '</tbody></table>' : '<p style="text-align:center;color:var(--muted);padding:16px;">尚無排序測驗紀錄。</p>';
+      } else if (adminActiveSheet === 'labeling') {
+        const wc = (adminData.labeling && adminData.labeling.wrongCounts) || [0,0,0,0,0,0,0,0];
+        const items = (UNIT_CONFIG.labeling_quiz && UNIT_CONFIG.labeling_quiz.items) || [];
+        strip.innerHTML = `<div class="grid-4">${items.map((it,i)=>`<div style="background:rgba(15,23,42,0.8);border-left:3px solid ${wc[i]>0?'#f87171':'#4ade80'};border-radius:8px;padding:6px 9px;font-size:0.8rem;display:flex;justify-content:space-between;"><strong>${esc(it.short)}</strong><strong style="color:${wc[i]>0?'#fca5a5':'#4ade80'};">錯 ${wc[i]} 人</strong></div>`).join('')}</div>`;
+        wrap.innerHTML = lL.length ? `<table><thead><tr><th>座號</th><th>姓名</th>${items.map(it=>`<th>${esc(it.num)}</th>`).join('')}<th>錯題數</th><th>得分</th></tr></thead><tbody>` +
+          lL.slice(0, 50).map(r => `<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${r.results.slice(0,8).map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:#fca5a5;font-weight:800;">錯${r.wrongCount}題</td><td style="color:#2dd4bf;font-weight:800;">${r.score}</td></tr>`).join('') + '</tbody></table>' : '<p style="text-align:center;color:var(--muted);padding:16px;">尚無填圖測驗紀錄。</p>';
+      } else {
+        strip.innerHTML = '';
+        wrap.innerHTML = fL.length ? `<table><thead><tr><th>時間</th><th>教師</th><th>單位</th><th>四維度</th><th>亮點</th><th>建議</th></tr></thead><tbody>` +
+          fL.slice(0, 40).map(f => `<tr><td>${esc(f.timestamp)}</td><td>${esc(f.teacherName)}</td><td>${esc(f.school)}</td><td>${(f.scores||[]).join('★/')}★</td><td>${esc(f.highlight)}</td><td>${esc(f.suggestion)}</td></tr>`).join('') + '</tbody></table>' : '<p style="text-align:center;color:var(--muted);padding:16px;">尚無議課建議。</p>';
+      }
+    }
+
+    document.getElementById('adminConnectBtn').addEventListener('click', () => {
+      gasApiUrl = document.getElementById('adminApiInput').value.trim();
+      localStorage.setItem(STORAGE_API, gasApiUrl);
+      renderQrDispatch(); syncAdmin(true);
+    });
+    document.getElementById('adminClearApiBtn').addEventListener('click', () => {
+      gasApiUrl = ''; localStorage.removeItem(STORAGE_API);
+      document.getElementById('adminApiInput').value = '';
+      document.getElementById('adminOpenSheetBtn').style.display = 'none';
+      renderQrDispatch();
+    });
+    document.getElementById('adminSyncBtn').addEventListener('click', () => syncAdmin(true));
+    document.getElementById('adminAutoBtn').addEventListener('click', e => {
+      if (adminAutoTimer) { clearInterval(adminAutoTimer); adminAutoTimer = null; e.target.textContent = '🔄 自動同步：關'; }
+      else if (gasApiUrl) { e.target.textContent = '🔄 自動同步：每 10 秒'; syncAdmin(false); adminAutoTimer = setInterval(() => syncAdmin(false), 10000); }
+    });
+    document.getElementById('copyCodeGsBtn').addEventListener('click', async e => {
+      try { const t = await (await fetch('downloads/Code.gs')).text(); await navigator.clipboard.writeText(t); showBanner('adminStatusBanner', '✅ 已複製完整 Code.gs！請貼上試算表 Apps Script 並部署。', true); }
+      catch (err) { showBanner('adminStatusBanner', '請至「下載區」開啟 Code.gs 複製。', false); }
+    });
+    document.getElementById('adminInitBtn').addEventListener('click', async () => {
+      if (!gasApiUrl) return showBanner('adminStatusBanner', '⚠️ 請先貼上 Apps Script 網址！', false);
+      const r = await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ type:'admin_action', action:'init_sheets' }) });
+      const d = await r.json(); showBanner('adminStatusBanner', d.message || d.error, !!d.ok); syncAdmin(false);
+    });
+    document.querySelectorAll('#adminKpis .kpi-card').forEach(c => c.addEventListener('click', () => {
+      document.querySelectorAll('#adminKpis .kpi-card').forEach(x => x.classList.remove('selected'));
+      c.classList.add('selected'); adminActiveSheet = c.dataset.sh; renderAdminView();
+    }));
+    document.querySelectorAll('[data-clr]').forEach(b => b.addEventListener('click', async () => {
+      if (!gasApiUrl) return;
+      if (!confirm('確定要清空該工作表所有測試資料列嗎？（保留標題列）')) return;
+      const r = await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ type:'admin_action', action:'clear_sheet', target: b.dataset.clr, confirm:'CLEAR' }) });
+      const d = await r.json(); showBanner('adminStatusBanner', d.message || d.error, !!d.ok); syncAdmin(false);
+    }));
+
+    // Boot
+    const pApi = new URLSearchParams(window.location.search).get('api');
+    gasApiUrl = (pApi && pApi.startsWith('https://script.google.com/')) ? pApi.trim() : (localStorage.getItem(STORAGE_API) || '').trim();
+    if (pApi) localStorage.setItem(STORAGE_API, gasApiUrl);
+    document.getElementById('adminApiInput').value = gasApiUrl;
+    try { feedbacks = JSON.parse(localStorage.getItem(STORAGE_FB) || '[]'); } catch (_) {}
+    renderQrDispatch();
+    if (window.location.hash === '#feedback') switchTab('feedback');
+    else if (window.location.hash === '#wall') switchTab('wall');
+    else if (window.location.hash === '#admin') switchTab('admin');
+  </script>
+</body>
+</html>
