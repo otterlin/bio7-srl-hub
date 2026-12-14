@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>動物行為與植物的感應（向性與膨壓運動）｜學生互動實驗室 × 排序遊戲 × 填圖錯題診斷</title>
+  <style>
+    :root {
+      --bg:#0b1120; --card:rgba(18,26,42,0.95); --text:#f8fafc; --muted:#94a3b8;
+      --blue:#38bdf8; --green:#4ade80; --pink:#f472b6; --teal:#2dd4bf; --amber:#facc15; --red:#ff3b5c;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif; background:radial-gradient(circle at 50% 0%,#172554 0%,#0b1120 68%); color:var(--text); min-height:100vh; padding-bottom:40px; }
+    header { background:rgba(10,15,28,0.96); border-bottom:1px solid rgba(255,255,255,0.12); padding:12px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    header h1 { font-size:1.15rem; color:#fff; }
+    header p { font-size:0.76rem; color:var(--muted); }
+    .bar { background:rgba(15,23,42,0.94); border-bottom:1px solid rgba(255,255,255,0.1); padding:9px 18px; display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; }
+    .mode-switch { display:inline-flex; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:4px; gap:4px; flex-wrap:wrap; }
+    .mode-btn { border:none; background:transparent; color:var(--muted); padding:7px 15px; border-radius:999px; font-size:0.86rem; font-weight:700; cursor:pointer; font-family:inherit; }
+    .mode-btn.act-exp { background:linear-gradient(135deg,#22c55e,#16a34a); color:#052e16; }
+    .mode-btn.act-ord { background:linear-gradient(135deg,#f472b6,#ec4899); color:#2b0518; }
+    .mode-btn.act-lbl { background:linear-gradient(135deg,#2dd4bf,#0d9488); color:#042f2e; }
+    .student-bar { display:inline-flex; gap:6px; align-items:center; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:4px 10px; }
+    .student-bar input { background:transparent; border:none; color:#fff; outline:none; font-size:0.84rem; font-weight:700; }
+    .wrap { max-width:980px; margin:18px auto; padding:0 16px; }
+    .panel { display:none; background:var(--card); border:1px solid rgba(255,255,255,0.14); border-radius:18px; padding:20px 22px; box-shadow:0 18px 50px rgba(0,0,0,0.6); }
+    .panel.active { display:block; }
+    .btn { display:inline-flex; align-items:center; gap:5px; padding:8px 14px; border-radius:9px; border:none; font-size:0.84rem; font-weight:700; cursor:pointer; font-family:inherit; }
+    .btn.primary { background:linear-gradient(135deg,#38bdf8,#2563eb); color:#fff; }
+    .btn.green { background:linear-gradient(135deg,#22c55e,#16a34a); color:#052e16; }
+    .btn.pink { background:linear-gradient(135deg,#f472b6,#ec4899); color:#2b0518; }
+    .btn.teal { background:linear-gradient(135deg,#2dd4bf,#0d9488); color:#042f2e; }
+    .btn.outline { background:rgba(255,255,255,0.08); color:#f8fafc; border:1px solid rgba(255,255,255,0.18); }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; justify-content:center; }
+    .grid-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:14px 0; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0; }
+    .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:12px 0; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin:12px 0; }
+    .trial-box { background:rgba(255,255,255,0.04); border:1px solid rgba(74,222,128,0.35); border-radius:12px; padding:10px; text-align:center; }
+    .trial-box input { width:100%; background:#0b1120; border:1px solid rgba(255,255,255,0.22); border-radius:8px; color:#fff; font-size:1.1rem; font-weight:800; text-align:center; padding:6px; margin-top:6px; }
+    .kpi { background:rgba(15,23,42,0.85); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:10px; text-align:center; }
+    .kpi .k-v { font-size:1.35rem; font-weight:800; margin-top:3px; color:var(--blue); }
+    .slots-wrap { display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:rgba(10,15,28,0.75); border:1px dashed rgba(244,114,182,0.45); border-radius:12px; padding:12px; margin:10px 0; min-height:78px; }
+    .slot { flex:1 1 115px; min-height:62px; background:rgba(255,255,255,0.04); border:1.5px dashed rgba(148,163,184,0.4); border-radius:10px; padding:6px; text-align:center; cursor:pointer; }
+    .slot.filled { border-style:solid; border-color:var(--pink); background:rgba(236,72,153,0.15); }
+    .slot.ok { border-color:var(--green)!important; background:rgba(34,197,94,0.2)!important; }
+    .slot.err { border-color:var(--red)!important; background:rgba(239,68,68,0.22)!important; }
+    .bank { display:flex; flex-wrap:wrap; gap:8px; padding:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; margin:10px 0; }
+    .chip { background:#1e293b; border:1.5px solid rgba(56,189,248,0.5); color:#fff; border-radius:9px; padding:7px 12px; font-size:0.84rem; font-weight:700; cursor:pointer; }
+    .chip:hover { border-color:var(--amber); }
+    .feedback { padding:11px 14px; border-radius:11px; margin:10px 0; font-size:0.86rem; line-height:1.5; display:none; }
+    .feedback.show { display:block; }
+    .feedback.ok { background:rgba(34,197,94,0.16); border:1px solid var(--green); color:#dcfce7; }
+    .feedback.err { background:rgba(239,68,68,0.16); border:1px solid var(--red); color:#fee2e2; }
+    .lbl-card { background:rgba(15,23,42,0.85); border:1px solid rgba(45,212,191,0.3); border-radius:14px; padding:12px; }
+    .lbl-slot { background:rgba(15,23,42,0.92); border:1.8px dashed rgba(45,212,191,0.6); border-radius:10px; padding:8px 10px; margin-bottom:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .lbl-slot.sel { border-style:solid; border-color:var(--amber); box-shadow:0 0 10px rgba(250,204,21,0.4); }
+    .lbl-slot.filled { border-style:solid; border-color:var(--teal); background:rgba(13,148,136,0.22); }
+    .lbl-slot.ok { border-color:var(--green)!important; background:rgba(34,197,94,0.22)!important; }
+    .lbl-slot.err { border-color:var(--red)!important; background:rgba(239,68,68,0.24)!important; }
+    .modal-bg { position:fixed; inset:0; background:rgba(5,10,22,0.9); display:none; align-items:center; justify-content:center; z-index:70; padding:16px; }
+    .modal-bg.open { display:flex; }
+    .dash { background:#0f172a; border:1px solid rgba(56,189,248,0.45); border-radius:18px; width:min(98vw,1080px); max-height:92vh; overflow-y:auto; padding:18px 20px; }
+    table { width:100%; border-collapse:collapse; font-size:0.8rem; margin-top:10px; }
+    th, td { padding:7px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.08); white-space:nowrap; }
+    th { background:rgba(30,41,59,0.9); color:#7dd3fc; }
+    @media (max-width:760px) { .grid-5,.grid-4,.grid-2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1 id="labTitle"></h1><p id="labSub"></p></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn primary" id="openDashBtn" type="button">📊 全班統計與錯題人數看板</button>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="mode-switch">
+      <button class="mode-btn act-exp" data-mode="exp">📏 實驗五次登錄</button>
+      <button class="mode-btn" data-mode="order">🧠 科學路徑排序遊戲</button>
+      <button class="mode-btn" data-mode="label">🩻 8 格圖解填圖測驗</button>
+    </div>
+    <div class="student-bar">
+      <span>👤</span>
+      <input id="seatInput" style="width:66px;" placeholder="座號" maxlength="10" />
+      <input id="nameInput" style="width:108px;" placeholder="請輸入姓名" maxlength="16" />
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- MODE 1: 5-Trial Experiment Logger -->
+    <section class="panel active" id="panel-exp">
+      <h2 id="expTitle" style="color:var(--green);"></h2>
+      <p id="expDesc" style="font-size:0.86rem; color:var(--muted); margin-top:4px;"></p>
+      <div class="grid-5" id="expInputs"></div>
+      <div class="grid-4">
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">五次平均</div><div class="k-v" id="expAvg" style="color:var(--green);">--</div></div>
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">標準差 SD</div><div class="k-v" id="expSd">--</div></div>
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">第 5 － 第 1 次</div><div class="k-v" id="expDiff">--</div></div>
+        <div class="kpi"><div style="font-size:0.75rem;color:var(--muted);">趨勢判讀</div><div class="k-v" id="expHint" style="font-size:0.86rem;color:var(--amber);">輸入 5 次計算</div></div>
+      </div>
+      <div class="feedback" id="expMsg"></div>
+      <div class="btn-row">
+        <button class="btn green" id="uploadExpBtn" type="button">☁️ 上傳五次數據至全班看板</button>
+        <button class="btn outline" id="fillSampleBtn" type="button">🧪 填入範例數值</button>
+        <button class="btn outline" id="clearExpBtn" type="button">🧹 清空</button>
+      </div>
+    </section>
+
+    <!-- MODE 2: 4-Stage Ordering Game -->
+    <section class="panel" id="panel-order">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="color:var(--pink);">🧠 科學流程／路徑排序大挑戰（3 關）</h2>
+        <button class="btn outline" id="ordOpenDashBtn" type="button" style="border-color:var(--pink); color:#fbcfe8;">📊 查看全班正確率</button>
+      </div>
+      <div class="grid-3" id="ordTabs"></div>
+      <div style="background:rgba(15,23,42,0.85); border:1px solid rgba(244,114,182,0.3); border-radius:12px; padding:12px;">
+        <strong id="ordTitle" style="font-size:1rem; color:#fff;"></strong>
+        <p id="ordDesc" style="font-size:0.85rem; color:#cbd5e1; margin-top:4px;"></p>
+        <div id="ordTrap" style="font-size:0.78rem; color:var(--amber); margin-top:4px;"></div>
+      </div>
+      <div class="slots-wrap" id="ordSlots"></div>
+      <div class="bank" id="ordBank"></div>
+      <div class="feedback" id="ordFb"></div>
+      <div class="btn-row">
+        <button class="btn pink" id="ordCheckBtn" type="button">✅ 送出本關排序檢查</button>
+        <button class="btn outline" id="ordClearBtn" type="button">🧹 清空重排</button>
+        <button class="btn green" id="ordNextBtn" type="button" style="display:none;">➡️ 下一關</button>
+        <button class="btn primary" id="ordUploadBtn" type="button" style="display:none;">☁️ 送出 3 關成績至全班看板</button>
+      </div>
+    </section>
+
+    <!-- MODE 3: 8-Blank Labeling Quiz -->
+    <section class="panel" id="panel-label">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 id="lblMainTitle" style="color:var(--teal);"></h2>
+        <button class="btn outline" id="lblOpenDashBtn" type="button" style="border-color:var(--teal); color:#99f6e4;">🚨 查看各題錯題人數統計</button>
+      </div>
+            <div class="lbl-card" style="margin:12px 0; padding:12px; background:linear-gradient(135deg,#0c1829,#15281c); border:1px solid rgba(74,222,128,0.4);">
+        <div style="font-size:0.86rem; font-weight:800; color:#86efac; margin-bottom:8px; text-align:center;">🌻 動物本能與學習行為 × 植物向性（生長素）vs. 膨壓運動（水分）8 格對照圖</div>
+        <svg viewBox="0 0 900 320" style="width:100%; height:auto; max-height:320px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="900" height="320" rx="14" fill="#091522"/>
+          <rect x="18" y="16" width="278" height="288" rx="12" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+          <text x="157" y="42" fill="#7dd3fc" font-size="14" font-weight="bold" text-anchor="middle">動物行為光譜（①～③）</text>
+          <rect x="32" y="56" width="250" height="72" rx="10" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.6"/>
+          <circle cx="54" cy="78" r="13" fill="#0284c7"/><text x="54" y="83" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">①</text>
+          <text x="76" y="81" fill="#e0f2fe" font-size="12.5" font-weight="bold">本能行為（天生免學）</text>
+          <text x="76" y="102" fill="#bae6fd" font-size="10.8">蜘蛛結網・候鳥遷徙・蜜蜂8字舞</text>
+          <text x="76" y="119" fill="#93c5fd" font-size="10.5">求偶築巢・鮭魚洄游（基因決定）</text>
+
+          <rect x="32" y="138" width="250" height="72" rx="10" fill="#0f3d4c" stroke="#2dd4bf" stroke-width="1.6"/>
+          <circle cx="54" cy="160" r="13" fill="#0d9488"/><text x="54" y="165" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">②</text>
+          <text x="76" y="163" fill="#ccfbf1" font-size="12.5" font-weight="bold">趨性（動物移動方向）</text>
+          <text x="76" y="184" fill="#99f6e4" font-size="10.8">飛蛾＝正趨光性・蚯蚓＝負趨光性</text>
+          <text x="76" y="201" fill="#fde047" font-size="10.5">⚠️ 動物叫「趨性」・植物才叫「向性」</text>
+
+          <rect x="32" y="220" width="250" height="72" rx="10" fill="#3b0764" stroke="#c084fc" stroke-width="1.6"/>
+          <circle cx="54" cy="242" r="13" fill="#7c3aed"/><text x="54" y="247" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">③</text>
+          <text x="76" y="245" fill="#f3e8ff" font-size="12.5" font-weight="bold">學習行為（後天經驗）</text>
+          <text x="76" y="266" fill="#e9d5ff" font-size="10.8">老鼠走迷宮・黑猩猩用樹枝釣白蟻</text>
+          <text x="76" y="283" fill="#d8b4fe" font-size="10.5">大腦越發達，學習能力越強！</text>
+
+          <rect x="310" y="16" width="286" height="288" rx="12" fill="#064e3b" stroke="#4ade80" stroke-width="2"/>
+          <text x="453" y="42" fill="#86efac" font-size="14" font-weight="bold" text-anchor="middle">植物向性：生長素・慢・不可逆（④～⑥）</text>
+          <rect x="324" y="56" width="258" height="94" rx="10" fill="#052e16" stroke="#facc15" stroke-width="1.8"/>
+          <circle cx="346" cy="78" r="13" fill="#16a34a"/><text x="346" y="83" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">④</text>
+          <text x="368" y="81" fill="#fef08a" font-size="12.5" font-weight="bold">向光性（背光側生長素多!）</text>
+          <text x="368" y="102" fill="#dcfce7" font-size="11">背光側細胞長較快 ➔ 莖推向光源!</text>
+          <text x="368" y="122" fill="#86efac" font-size="10.5">太陽照右邊 ➔ 左側(背光)長較快</text>
+          <text x="368" y="139" fill="#fde047" font-size="10.5">★ 必考：與光方向有關・慢且不可逆</text>
+
+          <rect x="324" y="160" width="258" height="62" rx="10" fill="#065f46" stroke="#34d399" stroke-width="1.6"/>
+          <circle cx="346" cy="191" r="13" fill="#059669"/><text x="346" y="196" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">⑤</text>
+          <text x="368" y="185" fill="#ecfdf5" font-size="12" font-weight="bold">向地性（暗室橫倒盆栽）</text>
+          <text x="368" y="205" fill="#a7f3d0" font-size="10.8">根正向地(向下) ・ 莖負向地(向上)</text>
+
+          <rect x="324" y="232" width="258" height="60" rx="10" fill="#065f46" stroke="#34d399" stroke-width="1.6"/>
+          <circle cx="346" cy="262" r="13" fill="#10b981"/><text x="346" y="267" fill="#022c22" font-size="12" font-weight="bold" text-anchor="middle">⑥</text>
+          <text x="368" y="256" fill="#ecfdf5" font-size="12" font-weight="bold">向觸性（絲瓜／葡萄捲鬚）</text>
+          <text x="368" y="276" fill="#a7f3d0" font-size="10.8">接觸側慢・外側快 ➔ 纏繞攀爬(生長素)</text>
+
+          <rect x="610" y="16" width="272" height="288" rx="12" fill="#431407" stroke="#fb923c" stroke-width="2"/>
+          <text x="746" y="42" fill="#fdba74" font-size="14" font-weight="bold" text-anchor="middle">膨壓運動：水分・極快・可逆（⑦～⑧）</text>
+          <rect x="624" y="64" width="244" height="106" rx="10" fill="#7c2d12" stroke="#f97316" stroke-width="1.8"/>
+          <circle cx="646" cy="88" r="13" fill="#ea580c"/><text x="646" y="93" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">⑦</text>
+          <text x="668" y="91" fill="#ffedd5" font-size="12.5" font-weight="bold">觸發運動 ＆ 捕蟲運動</text>
+          <text x="668" y="114" fill="#fed7aa" font-size="11">• 含羞草：葉枕失水膨壓降秒閉合</text>
+          <text x="668" y="134" fill="#fed7aa" font-size="11">• 捕蠅草：昆蟲觸毛瞬間夾合</text>
+          <text x="668" y="156" fill="#fde047" font-size="10.8" font-weight="bold">⚠️ 與生長素無關！十多分鐘後恢復</text>
+
+          <rect x="624" y="184" width="244" height="106" rx="10" fill="#78350f" stroke="#facc15" stroke-width="1.8"/>
+          <circle cx="646" cy="208" r="13" fill="#ca8a04"/><text x="646" y="213" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">⑧</text>
+          <text x="668" y="211" fill="#fef9c3" font-size="12.5" font-weight="bold">睡眠運動 ＆ 氣孔開閉</text>
+          <text x="668" y="234" fill="#fef08a" font-size="11">• 酢漿草／合歡：夜閉日開</text>
+          <text x="668" y="254" fill="#fef08a" font-size="11">• 氣孔保衛細胞：吸水開・失水關</text>
+          <text x="668" y="276" fill="#fed7aa" font-size="10.8" font-weight="bold">皆屬水分進出改變【膨壓】之可逆運動</text>
+        </svg>
+      </div>
+      <div class="grid-2">
+        <div class="lbl-card">
+          <strong id="lblLeftTitle" style="color:#99f6e4; display:block; margin-bottom:10px;"></strong>
+          <div id="lblLeftSlots"></div>
+        </div>
+        <div class="lbl-card">
+          <strong id="lblRightTitle" style="color:#7dd3fc; display:block; margin-bottom:10px;"></strong>
+          <div id="lblRightSlots"></div>
+        </div>
+      </div>
+      <div style="font-size:0.8rem; color:#fde047; margin-top:6px;">🏷️ 名詞牌庫（點選標籤即可依序填入選中空格；點已填空格可收回）：</div>
+      <div class="bank" id="lblBank"></div>
+      <div class="feedback" id="lblFb"></div>
+      <div class="btn-row">
+        <button class="btn teal" id="lblCheckBtn" type="button">✅ 送出 8 格填圖批改</button>
+        <button class="btn primary" id="lblUploadBtn" type="button" style="display:none;">☁️ 送出至全班錯題人數統計</button>
+        <button class="btn outline" id="lblClearBtn" type="button">🧹 清空重填</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Unified Class Dashboard Modal -->
+  <div class="modal-bg" id="dashModal">
+    <div class="dash">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h2 style="font-size:1.15rem;">📊 全班即時統計看板（實驗趨勢 × 路徑正確率 × 填圖錯題人數）</h2>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn outline" id="dashRefreshBtn" type="button">⟳ 同步雲端</button>
+          <button class="btn outline" id="dashDemoBtn" type="button">🧪 預覽 20 人示範數據</button>
+          <button class="btn outline" id="dashCsvBtn" type="button">📥 匯出錯題 CSV</button>
+          <button class="btn outline" id="closeDashBtn" type="button" style="border-color:var(--red); color:#ff7b93;">✕ 關閉</button>
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:flex-start; margin-bottom:12px;" id="dashTabs">
+        <button class="btn primary" data-dt="label" type="button">🩻 填圖各題錯題人數</button>
+        <button class="btn outline" data-dt="order" type="button">🧠 排序測驗正確率</button>
+        <button class="btn outline" data-dt="exp" type="button">📏 實驗五次趨勢</button>
+      </div>
+      <div id="dashContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const UNIT_CONFIG = {"unit_id": "bio7a-ch5-4-behavior-tropism", "grade": "國中自然科學第一冊（七上生物・翰林版）", "chapter": "翰林七上第 5 章 生物體的協調作用｜5-4 動物行為與植物的感應", "title": "動物行為與植物的感應（向性與膨壓運動）", "subtitle": "科技輔助自主學習四學模式公開授課完整套件", "comic_theme": "動植物感應特務：向光生長素 vs. 含羞草膨壓密碼", "teacher_placeholder": "____________", "class_placeholder": "七年 ____ 班", "online_urls": {"portal": "https://otterlin.github.io/bio7-srl-hub/behavior-tropism-lesson-hub/", "lab": "https://otterlin.github.io/bio7-srl-hub/behavior-tropism-lab/"}, "learning_objectives": ["能區分動物【本能行為】（與生俱來不需學習：反射、飛蛾正趨光性、渦蟲負趨光性、蜘蛛結網、候鳥遷徙、孔雀求偶）與【學習行為】（後天經驗練習且大腦越發達能力越強：老鼠走迷宮、黑猩猩用樹枝釣白蟻）。", "能說明植物【向性（Tropism）】機制：受【生長素】分布不均造成兩側生長速率不同，反應【較慢、與刺激方向有關、不可逆】（莖正向光性／負向地性、根正向地性、絲瓜捲鬚向觸性）。", "能比較植物【膨壓運動（傾性）】機制：因局部細胞【水分進出改變膨壓】所致，反應【極快、與刺激方向無關、可逆恢復】（含羞草觸發運動、捕蠅草捕蟲運動、酢漿草睡眠運動、氣孔開閉）。"], "misconceptions": [{"myth": "向光性是因為照到陽光那一側的莖長得特別快，所以莖才會彎向陽光？", "truth": "會考超級地雷！剛好相反！陽光會使【生長素移往背光側】，導致【背光側生長素濃度高、細胞伸長較快】，進而將莖推向光源方向彎曲！"}, {"myth": "含羞草一碰就瞬間垂下合攏，和絲瓜藤蔓捲住竹竿一樣，都屬於「向觸性」且受生長素控制？", "truth": "大錯特錯！含羞草葉片閉合是【觸發運動（膨壓變化）】，反應極快且不久會恢復（無關生長素）；絲瓜捲鬚纏繞竹竿才是【向觸性（生長素分布不均）】，速度慢且不可逆！"}, {"myth": "動物看到光就飛過去（飛蛾撲火）稱為「向光性」，跟植物莖朝向陽光彎曲一樣？", "truth": "名詞切勿混用！動物整體移動靠近或遠離刺激稱為【趨性（Taxis）】——飛蛾是正趨光性、蟑螂蚯蚓是負趨光性；植物固定在原地生長彎曲才叫【向性（Tropism）】！"}], "four_learning_flow": [{"phase": "學生自學", "minutes": 5, "color": "#0284C7", "title": "感應特務・向性與膨壓運動定標", "student_action": "閱讀《動植物感應特務》漫畫，預測「含羞草閉合、捕蠅草夾蟲、綠豆向窗邊彎、飛蛾撲火」背後的四大機制差異並定標。", "teacher_action": "播放 30 秒縮時攝影（綠豆向光彎曲 vs 含羞草瞬間閉合），讓學生直觀對比「慢不可逆 vs 快可逆」。"}, {"phase": "組內共學", "minutes": 18, "color": "#16A34A", "title": "綠豆幼苗單側照光五日向光彎曲角度實測", "student_action": "分組將綠豆幼苗置於單側開孔黑箱，每日量測莖頂端朝光源孔彎曲的角度（0° → 14° → 31° → 52° → 68°），上傳互動實驗室全班看板，推論背光側與向光側細胞伸長速率差異！", "teacher_action": "巡視引導學生繪出背光側生長素聚集推擠示意圖，徹底破解「向光側長較快」之常見迷思。"}, {"phase": "組間互學", "minutes": 12, "color": "#7C3AED", "title": "3 關感應行為排序 × 8 格向性膨壓填圖", "student_action": "挑戰 3 關「莖向光性生長素機制／含羞草觸發膨壓運動／動物本能趨性 vs 學習行為」排序與「8 格動物行為與植物感應填圖測驗」，依錯題人數跨組釐清。", "teacher_action": "投影全班「各題錯題人數」看板，重點突破「背光側長較快」、「含羞草非向觸性」、「趨性(動) vs 向性(植)」。"}, {"phase": "教師導學", "minutes": 10, "color": "#D97706", "title": "高錯題收斂・橫放盆栽根莖向地性實戰", "student_action": "預測將盆栽橫倒在暗室中 3 天後，莖（背地向上）與根（向地向下）的彎曲方向，並完成自評。", "teacher_action": "針對紅字高錯題收斂講解，總結 Ch5 神經・內分泌・行為感應完整協調單元！"}], "observation_dimensions": [{"title": "維度一：自主定標自學", "desc": "學生能以速度、可逆性與作用機制初步區分植物向性與膨壓運動。"}, {"title": "維度二：向光彎曲實測共學", "desc": "小組完成 5 日單側照光彎曲角度數據上傳，能正確畫出背光側生長素推擠方向。"}, {"title": "維度三：排序與 8 格填圖互學", "desc": "能透過 3 關排序與 8 格填圖看板，確實區別「向觸性 vs 觸發運動」與「本能 vs 學習」。"}, {"title": "維度四：感應協調素養遷移", "desc": "能正確判斷暗室橫倒盆栽的根莖彎曲方向，並完成十分鐘診斷測驗達標。"}], "discussion_prompts": ["學生在解釋植物向光性時，是否能流暢說出「背光側生長素較多 → 背光側長得快 → 推向光源彎曲」的因果鏈？", "「8 格填圖錯題看板」是否反映學生容易混淆『向觸性（絲瓜藤）』與『觸發運動（含羞草）』？", "對於動物【趨性（正/負趨光）】與植物【向性（向光性）】，透過哪些實例對比最能防止名詞混用？", "橫倒盆栽在「全暗」環境下莖依然會向上彎（負向地性），這項思考題對學生破除單一歸因有何助益？"], "experiment": {"name": "綠豆幼苗單側照光五日向光彎曲角度實測（單位：度°）", "unit_label": "度", "instruction": "將直立綠豆幼苗放入右側開孔的遮光箱中單側照光，連續 5 天以量角器量測莖頂端偏離鉛垂線向光源彎曲的角度（0 → 14 → 31 → 52 → 68 度），上傳全班看板驗證向光性屬於【漸進緩慢的生長彎曲】！", "sample_values": [0, 14, 31, 52, 68], "trend_hint": "彎曲角度每日漸進累加至 68°，證實向光性靠背光側細胞持續加速伸長，與瞬間閉合的膨壓運動截然不同！"}, "ordering_stages": [{"id": "Q1", "shortName": "Q1 莖向光性機制", "title": "關卡 1 / 3｜🌻 窗台上的綠豆苗為何彎向太陽？莖向光性 5 步機制！", "desc": "單側陽光從右邊照進來時，綠豆莖內部發生了什麼變化讓它往右邊彎曲？請排出正確 5 步！", "trapNote": "⚠️ 會考超級地雷：是【背光側】生長素較多、長得較快，才把莖往向光側推過去！", "answer": ["uni_light", "auxin_dark", "dark_fast", "push_light", "more_photo"], "cards": [{"id": "uni_light", "label": "☀️ 單側陽光照射在植物幼苗莖的右側（向光側）", "sub": "莖頂端感應到單側光線方向刺激"}, {"id": "auxin_dark", "label": "🧪 植物【生長素】往左側（背光側）移動並聚集", "sub": "造成背光側生長素濃度高於向光側"}, {"id": "dark_fast", "label": "📈 【背光側】細胞受高濃度生長素刺激而伸長較快", "sub": "向光側長得慢、背光側長得快！"}, {"id": "push_light", "label": "↪️ 兩側生長速率不均，把莖推向光源方向彎曲（正向光性）", "sub": "此過程耗時數小時至數天且不可逆"}, {"id": "more_photo", "label": "🌿 葉片獲得更充足陽光，大幅提升光合作用效率！", "sub": "植物向性演化出的核心生存優勢"}], "explain": "單側照光 → 生長素移向背光側 → 背光側細胞伸長快 → 莖向光彎曲 → 葉片爭取更多光照！"}, {"id": "Q2", "shortName": "Q2 含羞草膨壓運動", "title": "關卡 2 / 3｜🌿 手指一碰就低頭！含羞草「觸發運動」膨壓機制（5 步）", "desc": "輕觸含羞草羽狀複葉時，不到 1 秒葉片立刻合攏垂下，過十幾分鐘又重新張開！排出 5 步機制！", "trapNote": "💡 必考區辨：膨壓運動【與生長素無關】、【與碰觸方向無關】、反應極快且可逆恢復！", "answer": ["touch_leaf", "signal_base", "water_out_p", "turgor_drop", "recover_p"], "cards": [{"id": "touch_leaf", "label": "👆 手指或雨滴輕觸含羞草小葉（外界機械刺激）", "sub": "不論由左或由右碰觸，閉合方向皆固定"}, {"id": "signal_base", "label": "⚡ 刺激訊號極速傳導至葉柄基部的【葉枕】特化細胞", "sub": "無需經過生長素慢速運輸"}, {"id": "water_out_p", "label": "💧 葉枕下側細胞內【水分迅速流出】至細胞間隙", "sub": "屬於水分進出細胞的滲透改變"}, {"id": "turgor_drop", "label": "⬇️ 葉枕細胞【膨壓瞬間下降】變軟，葉片立刻合攏下垂！", "sub": "1 秒內完成，可躲避狂風暴雨與草食動物啃食"}, {"id": "recover_p", "label": "🔄 靜置十多分鐘後水分回流、膨壓恢復，葉片重新展開！", "sub": "膨壓運動具【可逆性】！"}], "explain": "碰觸刺激 → 訊號傳至葉枕 → 水分迅速流出 → 膨壓驟降葉片閉合 → 水分回流恢復展開！"}, {"id": "Q3", "shortName": "Q3 動物本能與學習", "title": "關卡 3 / 3｜🐝 動物行為的層級光譜：從天生本能到高階學習（4 步）", "desc": "從最單純的脊髓反射、趨性本能，到需要大腦反覆練習的學習行為，請由天生簡單到後天高階排出 4 步！", "trapNote": "💡 動物大腦越發達（如人類、海豚、黑猩猩），學習行為的能力越強、越能適應多變環境！", "answer": ["b_reflex", "b_taxis", "b_instinct", "b_learn"], "cards": [{"id": "b_reflex", "label": "⚡ 簡單反射（如嬰兒吸吮、碰燙縮手）：天生瞬間完成", "sub": "最基礎的神經保護反應"}, {"id": "b_taxis", "label": "🦋 趨性（飛蛾正趨光性、蚯蚓負趨光性）：天生移動方向", "sub": "動物整體朝向或遠離特定環境刺激"}, {"id": "b_instinct", "label": "🕸️ 複雜本能（蜘蛛結網、蜜蜂跳 8 字舞、鮭魚洄游求偶）", "sub": "基因決定、與生俱來不需教導即會執行"}, {"id": "b_learn", "label": "🧠 學習行為（老鼠走迷宮、導盲犬訓練、黑猩猩用工具）", "sub": "透過後天經驗、記憶與大腦反覆練習獲得！"}], "explain": "簡單反射 → 趨性 → 複雜本能行為（結網/遷徙/求偶）→ 高階大腦學習行為（迷宮/用工具）！"}], "labeling_quiz": {"title": "動物本能學習行為 × 植物向性（生長素）vs. 膨壓運動 8 格填圖測驗", "left_panel_title": "動物行為與植物向性（①～④）", "right_panel_title": "植物膨壓運動與對照陷阱（⑤～⑧）", "items": [{"id": "instinct", "num": "①", "label": "本能行為（蜘蛛結網・候鳥遷徙・蜜蜂跳舞）", "hint": "與生俱來由遺傳決定，不需後天學習即可完成"}, {"id": "taxis", "num": "②", "label": "趨性（飛蛾正趨光性・蚯蚓/渦蟲負趨光性）", "hint": "動物整體移動朝向或遠離刺激（勿與植物向性混用！）"}, {"id": "learning", "num": "③", "label": "學習行為（老鼠走迷宮・黑猩猩釣白蟻・算數學）", "hint": "後天經驗反覆練習獲得，與大腦發達程度高度相關"}, {"id": "phototrop", "num": "④", "label": "向光性（背光側生長素多長較快 ➔ 莖彎向光）", "hint": "與【生長素】有關、反應慢、不可逆、與光方向有關"}, {"id": "geotrop", "num": "⑤", "label": "向地性（根正向地向下・莖負向地向上）", "hint": "即使放在全暗室中橫倒盆栽，莖仍背地向上、根仍向下！"}, {"id": "thigmotrop", "num": "⑥", "label": "向觸性（絲瓜／葡萄捲鬚纏繞攀爬支架）", "hint": "接觸側生長慢、外側生長快（生長素造成，慢且不可逆）"}, {"id": "touch_tur", "num": "⑦", "label": "觸發運動（含羞草閉合）・捕蟲運動（捕蠅草）", "hint": "【膨壓變化】所致，極快、可逆、與生長素和方向無關！"}, {"id": "sleep_sto", "num": "⑧", "label": "睡眠運動（酢漿草夜閉）・氣孔開閉（保衛細胞）", "hint": "同樣屬於水分進出導致細胞【膨壓改變】的可逆運動！"}]}, "slides": [{"title": "動物行為與植物的感應（向性與膨壓運動）", "subtitle": "翰林七上 Ch5-4｜科技輔助自主學習四學模式公開授課", "bullets": ["《動植物感應特務》：蜘蛛結網誰教的？植物沒神經怎麼轉頭向太陽？含羞草為何一碰就垂？", "自主學習四學：自學縮時定標 → 共學五日向光彎曲實測 → 互學 3 關排序與 8 格填圖 → 導學橫倒盆栽破解"], "callout": "🌻 掃描 QR Code 進入互動實驗室，破解動植物感應密碼！"}, {"title": "動物行為兩大類：本能行為 vs. 學習行為", "subtitle": "天生基因寫好的 vs. 後天大腦學會的", "bullets": ["【本能行為】（天生免教）：反射、趨性（飛蛾正趨光、蟑螂蚯蚓負趨光）、蜘蛛結網、蜜蜂圓舞與 8 字舞、鳥類築巢育幼、鮭魚洄游", "【學習行為】（後天經驗）：老鼠走迷宮、黑猩猩疊箱取香蕉與釣白蟻、人類讀寫算術", "大腦越發達的動物（特別是哺乳類與鳥類），學習能力越強！"], "callout": "🦋 名詞必分：動物移動叫【趨性】；植物彎曲生長才叫【向性】！"}, {"title": "植物感應第一招：向性（Tropism）", "subtitle": "靠【生長素】分布不均｜反應慢｜不可逆｜與刺激方向有關", "bullets": ["【向光性】：單側光照 ➔ 生長素移至【背光側】 ➔ 【背光側長較快】 ➔ 莖彎向光源！", "【向地性】：根為正向地性（向下扎根吸水）、莖為負向地性（背地向上爭光）", "【向觸性】：絲瓜、葡萄、牽牛花捲鬚接觸竹竿後外側長較快而纏繞攀爬"], "callout": "⚠️ 會考第一陷阱：向光彎曲是因為【背光側】長得比向光側快，千萬別選反！"}, {"title": "植物感應第二招：膨壓運動（傾性）", "subtitle": "靠【水分進出改變膨壓】｜反應快｜可逆｜與生長素無關", "bullets": ["① 【觸發運動】：含羞草受碰觸，葉枕細胞失水膨壓降而瞬間合攏", "② 【捕蟲運動】：捕蠅草感應毛被昆蟲觸碰兩次即瞬間閉合捕蟲", "③ 【睡眠運動】：酢漿草、合歡夜晚葉片垂下閉合、白天張開", "④ 【氣孔開閉】：保衛細胞吸水膨脹氣孔開、失水萎縮氣孔關"], "callout": "🆚 必考區分：絲瓜捲鬚＝向觸性（生長素慢）；含羞草閉合＝觸發運動（膨壓快）！"}, {"title": "組內共學：綠豆幼苗單側照光五日彎曲實測", "subtitle": "用 5 天角度數據驗證向光性屬於慢速生長彎曲", "bullets": ["量測單側照光第 1～5 天彎曲角度（0° → 14° → 31° → 52° → 68°）", "上傳互動實驗室全班看板，推演若第 3 天換成左側照光，莖頂會呈現 S 形彎曲！"], "callout": "📐 立刻登錄 5 日向光角度，用數據見證生長素的推力！"}, {"title": "組間互學：3 關排序 × 8 格向性膨壓填圖", "subtitle": "即時統計全班錯題人數，消滅背光側與觸發運動迷思", "bullets": ["3 關排序：Q1 莖向光性生長素機制 → Q2 含羞草膨壓運動 → Q3 動物本能到學習行為", "8 格填圖：本能、趨性、學習、向光、向地、向觸、觸發捕蟲、睡眠氣孔", "大螢幕檢視紅字高錯題並跨組互教"], "callout": "🎮 挑戰 3 關排序與 8 格填圖零錯題！"}, {"title": "素養總結：暗室橫倒盆栽與 Ch5 協調總複習", "subtitle": "有光看光、無光看地心引力！", "bullets": ["全暗環境橫放盆栽：莖向上彎（負向地性）、根向下彎（正向地性）", "動物靠神經與內分泌協調行為；植物靠生長素（慢向性）與水分膨壓（快運動）感應環境", "課末完成十分鐘線上掃碼測驗，立即獲得個人診斷報告！"], "callout": "🌟 Ch5 生物體的協調作用全章四節（神經・內分泌・行為感應）大圓滿！"}]};
+    const STORAGE_API = 'srl_gas_api_url_' + (UNIT_CONFIG.unit_id || 'default');
+    const LKEY_EXP = 'srl_loc_exp_' + (UNIT_CONFIG.unit_id || 'default');
+    const LKEY_ORD = 'srl_loc_ord_' + (UNIT_CONFIG.unit_id || 'default');
+    const LKEY_LBL = 'srl_loc_lbl_' + (UNIT_CONFIG.unit_id || 'default');
+
+    let gasApiUrl = '';
+    let cloudData = { experiment:{records:[]}, pathway:{records:[]}, labeling:{records:[]} };
+    let dashTab = 'label';
+
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const shuffle = a => { const x = a.slice(); for (let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];} return x; };
+    const getLoc = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch(_) { return []; } };
+    const saveLoc = (k, rec) => { const l = getLoc(k); l.unshift(rec); localStorage.setItem(k, JSON.stringify(l.slice(0, 100))); };
+
+    // Init Header & Mode Switch
+    document.getElementById('labTitle').textContent = `⚡ ${UNIT_CONFIG.title}｜互動實驗室`;
+    document.getElementById('labSub').textContent = `${UNIT_CONFIG.grade} • ${UNIT_CONFIG.chapter}`;
+    function setMode(m) {
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.className = 'mode-btn' + (b.dataset.mode === m ? (m==='exp'?' act-exp':(m==='order'?' act-ord':' act-lbl')) : '');
+      });
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${m}`));
+    }
+    document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+    // --- MODE 1: Experiment ---
+    const expCfg = UNIT_CONFIG.experiment || { name:'實驗登錄', unit_label:'', instruction:'', sample_values:[10,9,8,7,6], trend_hint:'' };
+    document.getElementById('expTitle').textContent = `📏 ${expCfg.name}`;
+    document.getElementById('expDesc').textContent = expCfg.instruction;
+    document.getElementById('expInputs').innerHTML = [0,1,2,3,4].map(i => `<div class="trial-box"><label style="font-size:0.8rem;color:#bbf7d0;">第 ${i+1} 次 (${esc(expCfg.unit_label)})</label><input type="number" step="any" id="ev-${i}" placeholder="數值" /></div>`).join('');
+    const evInputs = [0,1,2,3,4].map(i => document.getElementById(`ev-${i}`));
+    function recalcExp() {
+      const vs = evInputs.map(el => parseFloat(el.value));
+      if (vs.every(v => !isNaN(v))) {
+        const avg = vs.reduce((a,b)=>a+b,0)/5;
+        const sd = Math.sqrt(vs.reduce((a,v)=>a+Math.pow(v-avg,2),0)/5);
+        const diff = vs[4] - vs[0];
+        document.getElementById('expAvg').textContent = `${avg.toFixed(1)} ${expCfg.unit_label}`;
+        document.getElementById('expSd').textContent = `±${sd.toFixed(1)}`;
+        document.getElementById('expDiff').textContent = `${diff>0?'+':''}${diff.toFixed(1)}`;
+        document.getElementById('expHint').textContent = expCfg.trend_hint || '已計算完成';
+      }
+    }
+    evInputs.forEach(el => el.addEventListener('input', recalcExp));
+    document.getElementById('fillSampleBtn').addEventListener('click', () => { (expCfg.sample_values||[240,225,212,200,190]).forEach((v,i)=>{ evInputs[i].value = v; }); recalcExp(); });
+    document.getElementById('clearExpBtn').addEventListener('click', () => { evInputs.forEach(e=>e.value=''); document.getElementById('expAvg').textContent='--'; });
+    document.getElementById('uploadExpBtn').addEventListener('click', async () => {
+      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      const times = evInputs.map(el => parseFloat(el.value));
+      const msg = document.getElementById('expMsg');
+      if (!name || times.some(isNaN)) { msg.className='feedback err show'; msg.textContent='⚠️ 請填妥姓名與全部 5 次數值！'; return; }
+      const avg = Number((times.reduce((a,b)=>a+b,0)/5).toFixed(1)), diff51 = Number((times[4]-times[0]).toFixed(1));
+      const rec = { seat, name, modeLabel: expCfg.name, times, avg, diff51 };
+      saveLoc(LKEY_EXP, rec);
+      if (gasApiUrl) {
+        try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ ...rec, mode:'experiment' }) }); } catch(_) {}
+      }
+      msg.className='feedback ok show'; msg.textContent=`✅ ${name} 的五次實驗數據（平均 ${avg} ${expCfg.unit_label}）已送出！`;
+    });
+
+    // --- MODE 2: Ordering Game (4 Stages) ---
+    const STAGES = UNIT_CONFIG.ordering_stages || [];
+    let ordIdx = 0, ordBanks = STAGES.map(s => shuffle(s.cards)), ordPlaced = STAGES.map(s => new Array(s.answer.length).fill(null));
+    let ordChecked = STAGES.map(() => false), ordFirst = STAGES.map(() => null), ordStart = Date.now();
+    function renderOrder() {
+      const st = STAGES[ordIdx]; if (!st) return;
+      const cmap = Object.fromEntries(st.cards.map(c => [c.id, c]));
+      document.getElementById('ordTabs').innerHTML = STAGES.map((s,i) => {
+        const icon = ordFirst[i]===true?'✅':(ordFirst[i]===false?'❌':(i===ordIdx?'🔵':'⚪'));
+        return `<button class="btn ${i===ordIdx?'pink':'outline'}" data-os="${i}" type="button" style="justify-content:space-between;"><span>${esc(s.shortName)}</span><span>${icon}</span></button>`;
+      }).join('');
+      document.querySelectorAll('[data-os]').forEach(b => b.addEventListener('click', () => { ordIdx = Number(b.dataset.os); renderOrder(); }));
+      document.getElementById('ordTitle').textContent = st.title;
+      document.getElementById('ordDesc').textContent = st.desc;
+      document.getElementById('ordTrap').textContent = st.trapNote || '';
+      const pl = ordPlaced[ordIdx], chk = ordChecked[ordIdx];
+      document.getElementById('ordSlots').innerHTML = pl.map((cid, i) => {
+        const c = cid ? cmap[cid] : null;
+        const cls = 'slot' + (c?' filled':'') + (chk?(cid===st.answer[i]?' ok':' err'):'');
+        return `${i>0?'<span style="color:var(--pink);font-weight:900;">➔</span>':''}<div class="${cls}" data-rm="${i}"><div style="font-size:0.7rem;color:var(--muted);">步驟 ${i+1}</div><div style="font-weight:800;font-size:0.84rem;">${c?esc(c.label):'點下方卡片'}</div></div>`;
+      }).join('');
+      document.querySelectorAll('[data-rm]').forEach(el => el.addEventListener('click', () => { pl[Number(el.dataset.rm)] = null; ordChecked[ordIdx] = false; renderOrder(); }));
+      const used = new Set(pl.filter(Boolean));
+      document.getElementById('ordBank').innerHTML = ordBanks[ordIdx].filter(c => !used.has(c.id)).map(c =>
+        `<button class="chip" data-add="${c.id}" type="button">${esc(c.label)}<div style="font-size:0.7rem;color:var(--muted);">${esc(c.sub||'')}</div></button>`
+      ).join('') || '<span style="color:var(--muted);font-size:0.82rem;">卡片已全部填入空格！</span>';
+      document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+        const ei = pl.indexOf(null); if (ei >= 0) { pl[ei] = b.dataset.add; ordChecked[ordIdx] = false; renderOrder(); }
+      }));
+      const fb = document.getElementById('ordFb');
+      if (chk) {
+        const ok = pl.every((id, i) => id === st.answer[i]);
+        fb.className = 'feedback show ' + (ok ? 'ok' : 'err');
+        fb.innerHTML = (ok ? '<strong>🎉 本關排序完全正確！</strong> ' : '<strong>❌ 部分順序有誤！</strong> ') + `<br/>💡 解析：${esc(st.explain)}`;
+      } else fb.className = 'feedback';
+      document.getElementById('ordNextBtn').style.display = (chk && ordIdx < STAGES.length - 1) ? 'inline-flex' : 'none';
+      document.getElementById('ordUploadBtn').style.display = ordFirst.every(v => v !== null) ? 'inline-flex' : 'none';
+    }
+    document.getElementById('ordCheckBtn').addEventListener('click', () => {
+      const st = STAGES[ordIdx], pl = ordPlaced[ordIdx];
+      if (pl.some(v => v === null)) { const fb=document.getElementById('ordFb'); fb.className='feedback show err'; fb.textContent='⚠️ 請將全部空格排滿再送出檢查！'; return; }
+      const ok = pl.every((id, i) => id === st.answer[i]);
+      ordChecked[ordIdx] = true;
+      if (ordFirst[ordIdx] === null) ordFirst[ordIdx] = ok;
+      renderOrder();
+    });
+    document.getElementById('ordClearBtn').addEventListener('click', () => { ordPlaced[ordIdx] = new Array(STAGES[ordIdx].answer.length).fill(null); ordChecked[ordIdx] = false; renderOrder(); });
+    document.getElementById('ordNextBtn').addEventListener('click', () => { if (ordIdx < STAGES.length - 1) { ordIdx++; renderOrder(); } });
+    document.getElementById('ordUploadBtn').addEventListener('click', async () => {
+      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      const fb = document.getElementById('ordFb');
+      if (!name) { fb.className='feedback show err'; fb.textContent='⚠️ 請先於上方輸入姓名！'; return; }
+      const results = ordFirst.map(Boolean), cc = results.filter(Boolean).length, acc = Math.round((cc / STAGES.length) * 100);
+      const mis = STAGES.filter((_,i)=>!results[i]).map(s=>s.shortName).join('、') || '✨ 全對';
+      const rec = { seat, name, results, correctCount: cc, accuracy: acc, durationSec: Math.floor((Date.now()-ordStart)/1000), misconception: mis };
+      saveLoc(LKEY_ORD, rec);
+      if (gasApiUrl) { try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ type:'pathway', ...rec }) }); } catch(_) {} }
+      fb.className='feedback show ok'; fb.textContent=`🎉 ${name} 的排序測驗（${cc}/${STAGES.length} 題正確，${acc}%）已送出至全班看板！`;
+    });
+
+    // --- MODE 3: 8-Blank Labeling Quiz (With Wrong-Count Analytics) ---
+    const LCFG = UNIT_CONFIG.labeling_quiz || { title:'8 格填圖測驗', items:[] };
+    const LITEMS = LCFG.items || [];
+    const LMAP = Object.fromEntries(LITEMS.map(it => [it.id, it]));
+    let lblBank = shuffle(LITEMS), lblPlaced = new Array(LITEMS.length).fill(null), lblSel = 0, lblChecked = false, lblFirst = null, lblStart = Date.now();
+    document.getElementById('lblMainTitle').textContent = `🩻 ${LCFG.title}`;
+    document.getElementById('lblLeftTitle').textContent = LCFG.left_panel_title || '區塊一（①～③ ＋ ⑦）';
+    document.getElementById('lblRightTitle').textContent = LCFG.right_panel_title || '區塊二（④～⑥ ＋ ⑧）';
+
+    function renderLabelQuiz() {
+      const makeSlotHtml = idx => {
+        const it = LITEMS[idx]; if (!it) return '';
+        const pid = lblPlaced[idx], pObj = pid ? LMAP[pid] : null;
+        const ok = lblChecked && pid === it.id, err = lblChecked && pid !== it.id;
+        const cls = 'lbl-slot' + (pObj?' filled':'') + (idx===lblSel&&!lblChecked?' sel':'') + (ok?' ok':'') + (err?' err':'');
+        return `<div class="${cls}" data-ls="${idx}"><div><strong style="color:#5eead4;">${esc(it.num)}</strong> <span style="font-size:0.76rem;color:var(--muted);">(${esc(it.hint)})</span></div><div style="text-align:right;"><strong style="color:#fff;">${pObj?esc(pObj.label):'點擊填入'}</strong>${err?`<div style="font-size:0.7rem;color:#fde047;">正解：${esc(it.label)}</div>`:''}</div></div>`;
+      };
+      document.getElementById('lblLeftSlots').innerHTML = [0,1,2,6].map(makeSlotHtml).join('');
+      document.getElementById('lblRightSlots').innerHTML = [3,4,5,7].map(makeSlotHtml).join('');
+      document.querySelectorAll('[data-ls]').forEach(el => el.addEventListener('click', () => {
+        const i = Number(el.dataset.ls);
+        if (lblPlaced[i]) { lblPlaced[i] = null; lblSel = i; lblChecked = false; } else { lblSel = i; }
+        renderLabelQuiz();
+      }));
+      const used = new Set(lblPlaced.filter(Boolean));
+      document.getElementById('lblBank').innerHTML = lblBank.filter(it => !used.has(it.id)).map(it =>
+        `<button class="chip" data-lc="${it.id}" type="button">${esc(it.label)}</button>`
+      ).join('') || '<span style="color:var(--muted);font-size:0.82rem;">全部 8 張標籤已填入，請點「✅ 送出 8 格填圖批改」！</span>';
+      document.querySelectorAll('[data-lc]').forEach(b => b.addEventListener('click', () => {
+        const target = (lblSel >= 0 && !lblPlaced[lblSel]) ? lblSel : lblPlaced.indexOf(null);
+        if (target >= 0) { lblPlaced[target] = b.dataset.lc; lblChecked = false; const nx = lblPlaced.indexOf(null); lblSel = nx >= 0 ? nx : -1; renderLabelQuiz(); }
+      }));
+    }
+    document.getElementById('lblCheckBtn').addEventListener('click', () => {
+      const fb = document.getElementById('lblFb');
+      if (lblPlaced.some(v => v === null)) { fb.className='feedback show err'; fb.textContent='⚠️ 請將全部 8 格填完再批改！'; return; }
+      lblChecked = true;
+      const res = LITEMS.map((it, i) => lblPlaced[i] === it.id);
+      if (!lblFirst) lblFirst = res;
+      const cc = res.filter(Boolean).length, wc = res.length - cc;
+      const missed = LITEMS.filter((_,i)=>!res[i]).map(it=>it.short).join('、');
+      fb.className = 'feedback show ' + (wc === 0 ? 'ok' : 'err');
+      fb.innerHTML = wc === 0 ? '<strong>🎉 全部 8 格完全正確（100 分）！</strong> 請點擊送出匯入全班看板！' : `<strong>📋 批改完成：答對 ${cc}/8 格，錯 ${wc} 題（${esc(missed)}）</strong>，紅框處已顯示正確答案！`;
+      document.getElementById('lblUploadBtn').style.display = 'inline-flex';
+      renderLabelQuiz();
+    });
+    document.getElementById('lblClearBtn').addEventListener('click', () => { lblPlaced.fill(null); lblSel=0; lblChecked=false; lblFirst=null; document.getElementById('lblFb').className='feedback'; document.getElementById('lblUploadBtn').style.display='none'; renderLabelQuiz(); });
+    document.getElementById('lblUploadBtn').addEventListener('click', async () => {
+      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      const fb = document.getElementById('lblFb');
+      if (!name) { fb.className='feedback show err'; fb.textContent='⚠️ 請先於上方輸入姓名！'; return; }
+      const results = lblFirst.slice(0, 8), cc = results.filter(Boolean).length, wc = 8 - cc, score = Number(((cc/8)*100).toFixed(1));
+      const wrongSummary = wc ? '錯：' + LITEMS.filter((_,i)=>!results[i]).map(it=>it.short).join('、') : '✨ 8格全對';
+      const rec = { seat, name, results, correctCount: cc, wrongCount: wc, score, durationSec: Math.floor((Date.now()-lblStart)/1000), wrongSummary };
+      saveLoc(LKEY_LBL, rec);
+      if (gasApiUrl) { try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ type:'labeling', ...rec }) }); } catch(_) {} }
+      fb.className='feedback show ok'; fb.textContent=`🎉 ${name} 的填圖成績（答對 ${cc}/8、錯 ${wc} 題）已計入全班錯題人數統計！`;
+    });
+
+    // --- Unified Class Dashboard Modal ---
+    async function syncCloud() {
+      if (!gasApiUrl) { renderDash(); return; }
+      try {
+        const sep = gasApiUrl.includes('?') ? '&' : '?';
+        const d = await (await fetch(`${gasApiUrl}${sep}type=admin_summary&_t=${Date.now()}`, { redirect:'follow' })).json();
+        if (d.ok) cloudData = d;
+      } catch(_) {}
+      renderDash();
+    }
+    const getList = (key, locKey) => (cloudData[key] && cloudData[key].records && cloudData[key].records.length) ? cloudData[key].records : getLoc(locKey);
+    function renderDash() {
+      document.querySelectorAll('#dashTabs button').forEach(b => b.className = 'btn ' + (b.dataset.dt===dashTab?'primary':'outline'));
+      const box = document.getElementById('dashContent');
+      if (dashTab === 'label') {
+        const list = getList('labeling', LKEY_LBL), n = list.length;
+        const wc = [0,0,0,0,0,0,0,0], wNames = [[],[],[],[],[],[],[],[]];
+        list.forEach(r => (r.results||[]).slice(0,8).forEach((ok,i)=>{ if(!ok){ wc[i]++; wNames[i].push(r.name); } }));
+        const ranked = LITEMS.map((it,i)=>({ it, w:wc[i], pct:n?Math.round((wc[i]/n)*100):0, names:wNames[i] })).sort((a,b)=>b.w-a.w);
+        box.innerHTML = `<div class="grid-4"><div class="kpi"><div>作答人數</div><div class="k-v" style="color:var(--teal);">${n} 人</div></div><div class="kpi"><div>平均得分</div><div class="k-v" style="color:var(--green);">${n?(list.reduce((a,r)=>a+Number(r.score||0),0)/n).toFixed(1):'--'} 分</div></div><div class="kpi"><div>🚨 錯題最多</div><div class="k-v" style="color:#ff7b93;font-size:1rem;">${ranked[0]&&ranked[0].w>0?`${ranked[0].it.short}(錯${ranked[0].w}人)`:'無錯題'}</div></div><div class="kpi"><div>8 格全對</div><div class="k-v">${list.filter(r=>r.wrongCount===0).length} 人</div></div></div>` +
+          `<div class="grid-2">${ranked.map(x=>`<div style="background:rgba(30,41,59,0.85);border-left:4px solid ${x.pct>=30?'#ff3b5c':(x.pct>=15?'#facc15':'#4ade80')};border-radius:9px;padding:8px 10px;font-size:0.82rem;"><div style="display:flex;justify-content:space-between;"><strong>${esc(x.it.short)}</strong><strong>錯 ${x.w} 人 (${x.pct}%)</strong></div><div style="font-size:0.74rem;color:var(--muted);margin-top:3px;">答錯名單：${x.names.length?esc(x.names.join('、')):'全員答對！'}</div></div>`).join('')}</div>` +
+          (n ? `<table><thead><tr><th>座號</th><th>姓名</th>${LITEMS.map(it=>`<th>${it.num}</th>`).join('')}<th>錯題數</th><th>得分</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.results||[]).slice(0,8).map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:#ff7b93;font-weight:800;">錯${r.wrongCount}題</td><td>${r.score}</td></tr>`).join('')}</tbody></table>` : '');
+      } else if (dashTab === 'order') {
+        const list = getList('pathway', LKEY_ORD), n = list.length;
+        box.innerHTML = n ? `<table><thead><tr><th>座號</th><th>姓名</th>${STAGES.map(s=>`<th>${esc(s.shortName)}</th>`).join('')}<th>正確率</th><th>診斷</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.results||[]).map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:var(--pink);font-weight:800;">${r.accuracy}%</td><td>${esc(r.misconception)}</td></tr>`).join('')}</tbody></table>` : '<p style="text-align:center;color:var(--muted);padding:20px;">尚無排序測驗紀錄，可點上方「🧪 預覽 20 人示範數據」。</p>';
+      } else {
+        const list = getList('experiment', LKEY_EXP), n = list.length;
+        box.innerHTML = n ? `<table><thead><tr><th>座號</th><th>姓名</th><th>第1次</th><th>第2次</th><th>第3次</th><th>第4次</th><th>第5次</th><th>平均</th><th>第5-第1</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.times||[]).map(t=>`<td>${t}</td>`).join('')}<td style="color:var(--green);font-weight:800;">${r.avg}</td><td>${r.diff51}</td></tr>`).join('')}</tbody></table>` : '<p style="text-align:center;color:var(--muted);padding:20px;">尚無實驗數據。</p>';
+      }
+    }
+
+    function openDash(t) { dashTab = t || dashTab; document.getElementById('dashModal').classList.add('open'); syncCloud(); }
+    document.getElementById('openDashBtn').addEventListener('click', () => openDash());
+    document.getElementById('ordOpenDashBtn').addEventListener('click', () => openDash('order'));
+    document.getElementById('lblOpenDashBtn').addEventListener('click', () => openDash('label'));
+    document.getElementById('closeDashBtn').addEventListener('click', () => document.getElementById('dashModal').classList.remove('open'));
+    document.querySelectorAll('#dashTabs button').forEach(b => b.addEventListener('click', () => { dashTab = b.dataset.dt; renderDash(); }));
+    document.getElementById('dashRefreshBtn').addEventListener('click', syncCloud);
+    document.getElementById('dashDemoBtn').addEventListener('click', () => {
+      const names = ['陳品睿','林宥廷','黃語彤','張子軒','李品妍','王冠宇','吳思妤','劉承翰','蔡宜臻','楊柏翰','許芷晴','鄭宇辰','謝心語','郭秉宸','曾詠晴','洪楷翔','邱沛珊','周彥廷','徐子晴','孫浩宇'];
+      cloudData.labeling.records = names.map((nm,i)=>{ const r=[i%10!==0,i%7!==1,i%5!==2,i%4!==0,i%3!==1,i%3!==2,i%4!==1,i%4!==1]; const cc=r.filter(Boolean).length; return { seat:`${i+1}號`, name:nm, results:r, correctCount:cc, wrongCount:8-cc, score:Number(((cc/8)*100).toFixed(1)) }; });
+      cloudData.pathway.records = names.map((nm,i)=>{ const r=[i%6!==0,i%8!==1,i%4!==2,i%3!==0]; const r3=r.slice(0,3); const cc=r3.filter(Boolean).length; return { seat:`${i+1}號`, name:nm, results:r3, correctCount:cc, accuracy:Math.round((cc/3)*100), misconception:cc===4?'✨全對':'部分順序有誤' }; });
+      cloudData.experiment.records = names.map((nm,i)=>{ const sv=expCfg.sample_values||[240,225,212,200,190]; const ts=sv.map(v=>Math.round(v+(i%5)*6)); const avg=Number((ts.reduce((a,b)=>a+b,0)/5).toFixed(1)); return { seat:`${i+1}號`, name:nm, times:ts, avg, diff51:ts[4]-ts[0] }; });
+      renderDash();
+    });
+    document.getElementById('dashCsvBtn').addEventListener('click', () => {
+      const list = getList('labeling', LKEY_LBL); if (!list.length) return;
+      const wc = [0,0,0,0,0,0,0,0]; list.forEach(r => (r.results||[]).slice(0,8).forEach((ok,i)=>{ if(!ok) wc[i]++; }));
+      const rows = ['題號部位,錯題人數,錯誤率(%)', ...LITEMS.map((it,i)=>`${it.short},${wc[i]},${((wc[i]/list.length)*100).toFixed(1)}%`), '', '座號,姓名,錯題數,得分', ...list.map(r=>`${r.seat},${r.name},${r.wrongCount},${r.score}`)];
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\r\n')],{type:'text/csv;charset=utf-8;'})); a.download = `${UNIT_CONFIG.title}_錯題人數統計.csv`; a.click();
+    });
+
+    // Boot
+    const ps = new URLSearchParams(window.location.search);
+    if (ps.get('api') && ps.get('api').startsWith('https://script.google.com/')) { gasApiUrl = ps.get('api').trim(); localStorage.setItem(STORAGE_API, gasApiUrl); }
+    else gasApiUrl = (localStorage.getItem(STORAGE_API) || '').trim();
+    renderOrder(); renderLabelQuiz();
+    if (['exp','order','label'].includes(ps.get('mode'))) setMode(ps.get('mode'));
+  </script>
+</body>
+</html>
