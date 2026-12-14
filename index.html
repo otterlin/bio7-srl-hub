@@ -500,7 +500,7 @@
             <tr>
               <td><strong style="color:var(--indigo);">七上 2-1～2-2 細胞構造與細胞學說</strong></td>
               <td>《顯微鏡特攻隊：細胞基地大解密》</td>
-              <td>顯微鏡五組視野細胞數觀測（個/視野）</td>
+              <td>顯微鏡五組視野細胞數觀測 ＋ <a href="https://otterlin.github.io/microscope-studio/" target="_blank" style="color:#7dd3fc; font-weight:700;">MicroScope Studio 顯微影像量測計數</a></td>
               <td>顯微鏡對焦、細胞學說史、玻片製作、動物無壁陷阱</td>
               <td>動植物細胞雙圖對照（膜/質/核/粒線體＋壁/葉綠體/大液胞）</td>
               <td>洋蔥表皮無葉綠體、高倍視野變暗且只轉細調節輪</td>
@@ -765,10 +765,11 @@
         chap: '翰林七上 Ch2｜2-1～2-2 細胞的構造',
         title: '🔬 細胞構造與細胞學說',
         comic: '🔬 漫畫主題：《顯微鏡特攻隊：細胞基地大解密》',
-        desc: '顯微鏡低高倍視野細胞數實測、顯微對焦與細胞學說排序、動植物細胞雙圖 8 格解剖填圖（含各題錯題人數統計）。',
-        pills: ['🔬 視野細胞數', '🧠 4關顯微排序', '🩻 細胞8格填圖', '📄 雙面漫畫單'],
+        desc: '整合 MicroScope Studio 顯微影像量測・比例尺校正・相似物體計數與縮時攝影！搭配五組視野細胞數實測、顯微對焦排序與動植物細胞 8 格填圖。',
+        pills: ['🔬 顯微影像量測計數', '📏 視野細胞數', '🧠 4關顯微排序', '🩻 細胞8格填圖'],
         hubUrl: 'https://otterlin.github.io/cell-lesson-hub/',
         labUrl: 'https://otterlin.github.io/cell-lab/',
+        studioUrl: 'https://otterlin.github.io/microscope-studio/',
         orderParam: 'order', labelParam: 'label', slidesUrl: '',
         wsPdf: 'https://otterlin.github.io/cell-lesson-hub/downloads/' + encodeURIComponent('01_細胞構造與細胞學說_漫畫任務自主學習單.pdf'),
         keyPdf: 'https://otterlin.github.io/cell-lesson-hub/downloads/' + encodeURIComponent('02_細胞構造與細胞學說_漫畫任務自主學習單_教師參考答案版.pdf'),
@@ -1254,6 +1255,7 @@
 
             <div class="btn-row">
               <a class="btn ${u.theme}" href="${labMain}" target="_blank">🧪 實驗室</a>
+              ${u.studioUrl ? `<a class="btn outline" href="${u.studioUrl}" target="_blank" style="border-color:#818cf8; color:#c7d2fe; background:rgba(99,102,241,0.16);">🔬 顯微影像量測</a>` : ''}
               <a class="btn outline" href="${labOrder}" target="_blank" style="border-color:#f472b6; color:#fbcfe8;">🧠 排序</a>
               <a class="btn outline" href="${labLabel}" target="_blank" style="border-color:#2dd4bf; color:#99f6e4;">🩻 填圖</a>
               ${u.slidesUrl ? `<a class="btn outline" href="${u.slidesUrl}" target="_blank" style="border-color:#38bdf8; color:#7dd3fc;">🖥️ 簡報</a>` : ''}
@@ -1266,6 +1268,7 @@
               <div class="teacher-panel-title">👨‍🏫 教師公開授課・說觀議課・OMR 讀卡與 Google Sheet 管理入口</div>
               <div class="btn-row" style="margin-top:0;">
                 <a class="btn sky sm" href="${hubMain}" target="_blank">🏫 單元入口網</a>
+                ${u.studioUrl ? `<a class="btn indigo sm" href="${u.studioUrl}" target="_blank">🔬 MicroScope Studio</a>` : ''}
                 <a class="btn emerald sm" href="${omrScanUrl}" target="_blank">📷 OMR 讀卡</a>
                 <a class="btn teal sm" href="${hubAdmin}" target="_blank">⚙️ 管理後台</a>
                 <a class="btn amber sm" href="${hubFb}" target="_blank">📝 線上議課</a>
