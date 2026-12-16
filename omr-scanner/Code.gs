@@ -5,7 +5,7 @@
  * 搭配網站：
  *  1. OMR 讀卡與學生診斷後台：https://otterlin.github.io/bio7-srl-hub/omr-scanner/
  *  2. 學生線上掃碼答題系統：https://otterlin.github.io/bio7-srl-hub/omr-scanner/quiz.html
- * 涵蓋全部 55 個單元（翰林國中生物 34 單元＋理化 16 單元＋地球科學 5 單元・六冊全科全滿貫）
+ * 涵蓋全部 56 個單元（國中自然生物 34 ＋ 理化 16 ＋ 地球科學 5 ＋ 創客課程 3D 列印）
  * ============================================================
  * 【3 步驟快速部署】
  * 1. 開啟一份 Google 試算表 →「擴充功能」→「Apps Script」。
