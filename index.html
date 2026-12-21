@@ -326,6 +326,47 @@
     .btn.outline { background: rgba(255, 255, 255, 0.06); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.18); }
     .btn.sm { padding: 5px 9px; font-size: 0.75rem; }
 
+    /* Student Inquiry Dialogue Comics Showcase Strip */
+    .student-comics-strip {
+      background: linear-gradient(135deg, rgba(20, 54, 66, 0.92), rgba(157, 23, 77, 0.28));
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    }
+    body.mode-teacher .student-comics-strip { display: none; }
+    .comics-strip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .comics-strip-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .comic-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fdf2f8;
+      background: rgba(244, 114, 182, 0.16);
+      border: 1px solid rgba(244, 114, 182, 0.48);
+      transition: transform 0.14s, background 0.14s;
+    }
+    .comic-chip:hover { background: rgba(244, 114, 182, 0.34); transform: translateY(-1px); }
+
     /* Teacher Section */
     .teacher-panel {
       display: none;
@@ -412,6 +453,7 @@
         <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/slides/?unit=cell" style="border-color:rgba(250,204,21,0.55); color:#fde047;">🖥️ 互動簡報 (59單元)</a>
         <a class="island-link" href="https://otterlin.github.io/bio7-srl-hub/omr-scanner/" style="border-color:#34d399; color:#86efac;">📷 59單元 OMR診斷</a>
         <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/literacy/" style="border-color:#f59e0b; color:#fde68a;">🧩 素養＆40題模擬</a>
+        <a class="island-link" href="https://otterlin.github.io/bio7-inquiry-comics/" style="border-color:#f472b6; color:#fbcfe8;">📖 探究式對話彩漫</a>
       </div>
       <span style="font-size:0.78rem; color:var(--muted);">🏝️ 國中自然科自主學習四學模式數位教學島嶼</span>
     </nav>
@@ -456,6 +498,27 @@
         <button class="btn outline" id="clearGlobalApiBtn" type="button">✕ 清除</button>
       </div>
     </div>
+
+    <!-- Student Mode Exclusive: Inquiry Dialogue Comics Quick Strip -->
+    <section class="student-comics-strip" aria-label="學生學習模式｜探究式對話漫畫專區">
+      <div class="comics-strip-top">
+        <div>
+          <span style="display:inline-block;font-size:0.72rem;font-weight:800;padding:2px 9px;border-radius:999px;background:rgba(244,114,182,0.22);border:1px solid rgba(244,114,182,0.55);color:#fbcfe8;margin-bottom:4px;">📖 學生學習模式新增｜因材網皮倫特星球全彩對話漫畫</span>
+          <div style="font-size:1.02rem;font-weight:800;color:#ffffff;">楓公爵・蓮・果果・蔓蔓「探究式對話彩頁漫畫」（自然 1 上第 1～2 章 8 單元）</div>
+        </div>
+        <a class="btn rose" href="https://otterlin.github.io/bio7-inquiry-comics/" target="_blank">📖 開啟探究式對話彩漫館（含全彩 PDF）</a>
+      </div>
+      <div class="comics-strip-chips">
+        <a class="comic-chip" href="https://otterlin.github.io/bio7-inquiry-comics/?unit=1-1" target="_blank">🍁 1-1 生命現象</a>
+        <a class="comic-chip" href="https://otterlin.github.io/bio7-inquiry-comics/?unit=1-2" target="_blank">🔬 1-2 細胞</a>
+        <a class="comic-chip" href="https://otterlin.github.io/bio7-inquiry-comics/?unit=1-3" target="_blank">💧 1-3 細胞所需的物質</a>
+        <a class="comic-chip" href="https://otterlin.github.io/bio7-inquiry-comics/?unit=1-4" target="_blank">🧬 1-4 從細胞到個體</a>
+        <a class="comic-chip" href="https://otterlin.github.io/bio7-inquiry-comics/?unit=2-1" target="_blank">🍱 2-1 食物中的養分</a>
+        <a class="comic-chip" href="https://otterlin.github.io/bio7-inquiry-comics/?unit=2-2" target="_blank">⚗️ 2-2 酵素</a>
+        <a class="comic-chip" href="https://otterlin.github.io/bio7-inquiry-comics/?unit=2-3" target="_blank">☀️ 2-3 植物如何獲得養分</a>
+        <a class="comic-chip" href="https://otterlin.github.io/bio7-inquiry-comics/?unit=2-4" target="_blank">🍽️ 2-4 動物如何獲得養分</a>
+      </div>
+    </section>
 
     <!-- Chapter Filter Bar (翰林版 108 課綱全 11 章 34 單元零缺口) -->
     <div class="filter-group-wrap" id="filterBar" aria-label="翰林版生物章節頁籤">
@@ -1381,6 +1444,16 @@
         const quizKeyPdf = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/quizzes/${omrId2}_${u.id}_key.pdf`;
         const onlineQuizUrl = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/quiz.html?unit=${u.id}` + (globalApi ? `&api=${encodeURIComponent(globalApi)}` : '');
         const omrScanUrl = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/?unit=${u.id}` + (globalApi ? `&api=${encodeURIComponent(globalApi)}` : '');
+        const INQUIRY_COMIC_MAP = {
+          'sci-method': { id: '1-1', lbl: '📖 探究式對話漫畫 (1-1)' },
+          'cell': { id: '1-2', lbl: '📖 探究式對話漫畫 (1-2)' },
+          'diffusion': { id: '1-3', lbl: '📖 探究式對話漫畫 (1-3)' },
+          'org-levels': { id: '1-4', lbl: '📖 探究式對話漫畫 (1-4)' },
+          'nutrients-enzymes': { id: '2-1', lbl: '📖 探究式對話漫畫 (2-1/2-2)' },
+          'photo': { id: '2-3', lbl: '📖 探究式對話漫畫 (2-3)' },
+          'digest': { id: '2-4', lbl: '📖 探究式對話漫畫 (2-4)' }
+        };
+        const inqComic = INQUIRY_COMIC_MAP[u.id];
         return `
           <article class="unit-card ${u.theme}">
             <div class="unit-head">
@@ -1407,6 +1480,7 @@
               <a class="btn outline" href="${labLabel}" target="_blank" style="border-color:#2dd4bf; color:#99f6e4;">🩻 填圖</a>
               <a class="btn outline" href="${u.slidesUrl || ('https://otterlin.github.io/phychem-srl-hub/slides/?unit=' + u.id)}" target="_blank" style="border-color:#facc15; color:#fef08a; background:rgba(250,204,21,0.14);">🖥️ 互動簡報</a>
               <a class="btn outline" href="${u.wsPdf}" target="_blank">📄 AI彩漫單</a>
+              ${inqComic ? `<a class="btn outline" href="https://otterlin.github.io/bio7-inquiry-comics/?unit=${inqComic.id}" target="_blank" style="border-color:#f472b6; color:#fbcfe8; background:rgba(244,114,182,0.16);">${inqComic.lbl}</a>` : ''}
               <a class="btn outline" href="${onlineQuizUrl}" target="_blank" style="border-color:#4ade80; color:#86efac;">📱 線上測驗</a>
               <a class="btn outline" href="${quizPdf}" target="_blank" style="border-color:#facc15; color:#fde047;">📝 紙本畫卡卷</a>
             </div>
