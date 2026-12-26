@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📜 科學史探索館｜從科學家第一手筆記到現代課本（生物 18 本經典・54 題古今判斷挑戰）</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --bg2: #0f172a;
+      --card: rgba(20, 30, 52, 0.94);
+      --border: rgba(148, 163, 184, 0.25);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-soft: #fde68a;
+      --emerald: #34d399;
+      --cyan: #38bdf8;
+      --rose: #fb7185;
+      --purple: #c084fc;
+      --parchment: rgba(251, 243, 219, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(245, 158, 11, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(52, 211, 153, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.1) 0%, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 56px;
+    }
+    .container { max-width: 1220px; margin: 0 auto; padding: 18px 16px 40px; }
+
+    /* Cross-Island Return Nav */
+    .island-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .island-tabs { display: inline-flex; gap: 7px; flex-wrap: wrap; }
+    .island-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 13px; border-radius: 999px; text-decoration: none;
+      font-size: 0.82rem; font-weight: 800;
+      border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.82); transition: all 0.16s;
+    }
+    .island-link:hover { border-color: var(--gold); color: #fff; transform: translateY(-1px); }
+    .island-link.active {
+      background: linear-gradient(135deg, #d97706, #059669);
+      border-color: transparent; color: #fff;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.96) 0%, rgba(30, 41, 59, 0.92) 50%, rgba(16, 46, 42, 0.94) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 22px; padding: 24px 26px; margin-bottom: 16px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 20px; flex-wrap: wrap;
+    }
+    .hero-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.5);
+      color: var(--gold-soft); font-size: 0.79rem; font-weight: 800; margin-bottom: 8px;
+    }
+    .hero h1 { font-size: 1.72rem; color: #fff; margin-bottom: 6px; letter-spacing: 0.3px; }
+    .hero p { font-size: 0.92rem; color: #cbd5e1; max-width: 720px; }
+
+    /* Progress Stats Card */
+    .stats-box {
+      background: rgba(10, 16, 30, 0.88);
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      border-radius: 16px; padding: 14px 18px; min-width: 280px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .stats-row { display: flex; justify-content: space-between; gap: 14px; align-items: center; }
+    .stat-num { font-size: 1.25rem; font-weight: 900; color: var(--emerald); }
+    .stat-lbl { font-size: 0.74rem; color: var(--muted); }
+    .rank-pill {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(245, 158, 11, 0.55);
+      color: var(--gold-soft); font-size: 0.78rem; font-weight: 800; text-align: center;
+    }
+    .prog-bar {
+      width: 100%; height: 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.2); overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #34d399); transition: width 0.35s ease;
+    }
+
+    /* Subject & Action Bar */
+    .subject-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+      border-radius: 16px; padding: 10px 14px;
+    }
+    .tab-group { display: flex; gap: 7px; flex-wrap: wrap; }
+    .subj-btn {
+      border: 1px solid rgba(148, 163, 184, 0.3); background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1; padding: 8px 14px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.16s;
+    }
+    .subj-btn:hover { border-color: var(--gold); color: #fff; }
+    .subj-btn.active-bio {
+      background: linear-gradient(135deg, #10b981, #059669); border-color: transparent; color: #022c22;
+      box-shadow: 0 3px 14px rgba(16, 185, 129, 0.4);
+    }
+    .subj-btn.active-soon {
+      background: linear-gradient(135deg, #334155, #1e293b); border-color: var(--gold); color: var(--gold-soft);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px; text-decoration: none;
+      font-size: 0.84rem; font-weight: 800; cursor: pointer; border: none;
+      font-family: inherit; transition: transform 0.14s, opacity 0.14s;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #1c1002; }
+    .btn.emerald { background: linear-gradient(135deg, #34d399, #059669); color: #022c22; }
+    .btn.cyan { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; }
+    .btn.purple { background: linear-gradient(135deg, #c084fc, #7c3aed); color: #fff; }
+    .btn.outline { background: rgba(255, 255, 255, 0.06); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .btn.sm { padding: 5px 10px; font-size: 0.77rem; border-radius: 8px; }
+
+    /* Filter & Search Bar */
+    .filter-panel {
+      display: flex; flex-direction: column; gap: 10px;
+      background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 14px; margin-bottom: 16px;
+    }
+    .filter-top { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .search-box {
+      flex: 1; min-width: 210px; max-width: 360px;
+      padding: 8px 13px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(7, 13, 26, 0.85); color: #fff; font-size: 0.86rem; font-family: inherit;
+    }
+    .search-box:focus { outline: none; border-color: var(--gold); }
+    .pill-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .pill-btn {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1; padding: 6px 12px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.14s;
+    }
+    .pill-btn:hover { border-color: var(--emerald); color: #fff; }
+    .pill-btn.active { background: linear-gradient(135deg, #0ea5e9, #6366f1); border-color: transparent; color: #fff; }
+
+    /* Book Grid */
+    .books-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .book-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px 17px; display: flex; flex-direction: column; gap: 9px;
+      cursor: pointer; transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      position: relative; overflow: hidden;
+    }
+    .book-card:hover {
+      transform: translateY(-3px); border-color: rgba(245, 158, 11, 0.7);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+    .book-card.completed { border-color: rgba(52, 211, 153, 0.65); }
+    .book-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .year-badge {
+      padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 900;
+      background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.5); color: var(--gold-soft);
+    }
+    .topic-badge {
+      padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd;
+    }
+    .book-title { font-size: 1.07rem; font-weight: 900; color: #fff; line-height: 1.35; }
+    .book-author { font-size: 0.81rem; color: var(--emerald); font-weight: 700; }
+    .book-tagline { font-size: 0.85rem; color: #e2e8f0; }
+    .book-textbook {
+      font-size: 0.75rem; color: var(--muted);
+      background: rgba(7, 13, 26, 0.55); border-radius: 8px; padding: 6px 9px;
+      border-left: 3px solid var(--cyan);
+    }
+    .book-foot {
+      margin-top: auto; padding-top: 6px; display: flex;
+      justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .score-chip {
+      font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15); color: #cbd5e1;
+    }
+    .score-chip.done { background: rgba(52, 211, 153, 0.2); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
+
+    /* Timeline View */
+    .timeline-wrap { position: relative; padding-left: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .timeline-wrap::before {
+      content: ""; position: absolute; left: 10px; top: 8px; bottom: 8px;
+      width: 3px; background: linear-gradient(180deg, #f59e0b, #34d399, #38bdf8); border-radius: 99px;
+    }
+    .tl-item {
+      position: relative; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 18px; cursor: pointer; transition: all 0.16s;
+    }
+    .tl-item:hover { border-color: var(--gold); transform: translateX(3px); }
+    .tl-item::before {
+      content: ""; position: absolute; left: -24px; top: 20px;
+      width: 13px; height: 13px; border-radius: 50%;
+      background: var(--gold); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--gold);
+    }
+    .tl-item.completed::before { background: var(--emerald); box-shadow: 0 0 0 2px var(--emerald); }
+    .tl-evo-mini {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; font-size: 0.8rem;
+    }
+    .tl-old { background: rgba(251, 113, 133, 0.1); border: 1px solid rgba(251, 113, 133, 0.25); padding: 7px 10px; border-radius: 10px; color: #fecdd3; }
+    .tl-new { background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.28); padding: 7px 10px; border-radius: 10px; color: #a7f3d0; }
+
+    /* Detail Reader View */
+    .detail-view { display: none; flex-direction: column; gap: 16px; }
+    .detail-view.active { display: flex; }
+    .detail-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .detail-hero {
+      background: linear-gradient(135deg, rgba(20, 30, 52, 0.96), rgba(16, 48, 45, 0.94));
+      border: 1.5px solid rgba(245, 158, 11, 0.5); border-radius: 20px; padding: 22px 24px;
+    }
+    .detail-hero h2 { font-size: 1.55rem; color: #fff; margin: 6px 0 4px; }
+    .orig-title { font-style: italic; font-size: 0.86rem; color: var(--gold-soft); margin-bottom: 10px; }
+    .quote-box {
+      background: var(--parchment); border: 1px solid rgba(253, 230, 138, 0.35);
+      border-left: 5px solid var(--gold); border-radius: 12px;
+      padding: 13px 16px; margin-top: 12px; font-size: 0.92rem; color: #fef3c7;
+    }
+
+    /* 3-Step Evolution Strip */
+    .evo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .evo-card {
+      border-radius: 16px; padding: 15px 16px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .evo-card.old { background: rgba(251, 113, 133, 0.11); border: 1px solid rgba(251, 113, 133, 0.38); }
+    .evo-card.exp { background: rgba(245, 158, 11, 0.11); border: 1px solid rgba(245, 158, 11, 0.42); }
+    .evo-card.now { background: rgba(52, 211, 153, 0.11); border: 1px solid rgba(52, 211, 153, 0.42); }
+    .evo-title { font-size: 0.88rem; font-weight: 900; }
+    .evo-card.old .evo-title { color: #fda4af; }
+    .evo-card.exp .evo-title { color: #fcd34d; }
+    .evo-card.now .evo-title { color: #6ee7b7; }
+    .evo-body { font-size: 0.86rem; color: #e2e8f0; }
+
+    /* Section Card */
+    .panel-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px;
+    }
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .panel-head h3 { font-size: 1.1rem; color: #fff; }
+
+    /* Q&A Flip Accordion */
+    .qa-list { display: flex; flex-direction: column; gap: 10px; }
+    .qa-item {
+      background: rgba(7, 13, 26, 0.7); border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 13px; overflow: hidden; transition: border-color 0.16s;
+    }
+    .qa-item.open { border-color: rgba(56, 189, 248, 0.6); }
+    .qa-q {
+      width: 100%; text-align: left; background: transparent; border: none; color: #f8fafc;
+      padding: 13px 16px; font-size: 0.92rem; font-weight: 800; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: inherit;
+    }
+    .qa-q:hover { background: rgba(56, 189, 248, 0.08); }
+    .qa-arrow { color: var(--cyan); font-size: 0.85rem; flex-shrink: 0; transition: transform 0.2s; }
+    .qa-item.open .qa-arrow { transform: rotate(180deg); }
+    .qa-a {
+      display: none; padding: 0 16px 14px; font-size: 0.88rem; color: #cbd5e1;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2); padding-top: 11px;
+    }
+    .qa-item.open .qa-a { display: block; }
+
+    /* MCQ Quiz Cards */
+    .mcq-list { display: flex; flex-direction: column; gap: 14px; }
+    .mcq-card {
+      background: rgba(7, 13, 26, 0.78); border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 15px; padding: 16px 18px;
+    }
+    .mcq-type {
+      display: inline-block; font-size: 0.73rem; font-weight: 800; padding: 2px 9px;
+      border-radius: 999px; background: rgba(192, 132, 252, 0.18);
+      border: 1px solid rgba(192, 132, 252, 0.45); color: #e9d5ff; margin-bottom: 6px;
+    }
+    .mcq-stem { font-size: 0.95rem; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .opt-list { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 10px 14px; border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.3); background: rgba(30, 41, 59, 0.65);
+      color: #f1f5f9; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      font-family: inherit; transition: all 0.14s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--gold); background: rgba(245, 158, 11, 0.14); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct {
+      background: rgba(16, 185, 129, 0.24); border-color: #34d399; color: #ecfdf5; font-weight: 800;
+    }
+    .opt-btn.wrong {
+      background: rgba(244, 63, 94, 0.22); border-color: #fb7185; color: #ffe4e6;
+    }
+    .mcq-exp {
+      display: none; margin-top: 11px; padding: 11px 14px; border-radius: 11px;
+      font-size: 0.86rem; line-height: 1.55;
+    }
+    .mcq-exp.show { display: block; }
+    .mcq-exp.ok { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: #d1fae5; }
+    .mcq-exp.bad { background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(251, 113, 133, 0.45); color: #ffe4e6; }
+
+    /* Roadmap Soon View */
+    .soon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .soon-card {
+      background: rgba(15, 23, 42, 0.72); border: 1px dashed rgba(148, 163, 184, 0.32);
+      border-radius: 14px; padding: 13px 15px; display: flex; flex-direction: column; gap: 4px;
+    }
+
+    /* Random 10-Q Challenge Modal */
+    .challenge-view { display: none; flex-direction: column; gap: 16px; }
+    .challenge-view.active { display: flex; }
+    .challenge-banner {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(217, 119, 6, 0.3));
+      border: 1.5px solid rgba(250, 204, 21, 0.55); border-radius: 18px; padding: 18px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .result-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(56, 189, 248, 0.18));
+      border: 1.5px solid var(--emerald); border-radius: 16px; padding: 18px 20px; text-align: center;
+      display: none;
+    }
+    .result-card.show { display: block; }
+
+    .site-footer {
+      margin-top: 34px; padding: 16px; text-align: center;
+      font-size: 0.82rem; color: var(--muted);
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    @media (max-width: 980px) {
+      .books-grid, .evo-grid, .soon-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .books-grid, .evo-grid, .soon-grid, .tl-evo-mini { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.38rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Standard Cross-Island Return Nav -->
+    <nav class="island-nav" id="island-return-nav" aria-label="自然科教學島嶼切換">
+      <div class="island-tabs">
+        <a class="island-link" href="https://otterlin.github.io/bio7-srl-hub/">🧬 國中生物總入口</a>
+        <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/">⚛️ 國中理化總入口</a>
+        <a class="island-link" href="https://otterlin.github.io/earth-srl-hub/" style="border-color:rgba(74,222,128,0.5); color:#86efac;">🌍 地球科學總入口</a>
+        <a class="island-link" href="https://otterlin.github.io/maker-srl-hub/" style="border-color:rgba(192,132,252,0.5); color:#e9d5ff;">🛠️ 創客課程</a>
+        <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/sim-lab/?unit=cell" style="border-color:rgba(56,189,248,0.5); color:#bae6fd;">🔬 互動原理模擬</a>
+        <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/slides/?unit=cell" style="border-color:rgba(250,204,21,0.5); color:#fde047;">🖥️ 互動簡報</a>
+        <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/literacy/" style="border-color:#f59e0b; color:#fde68a;">🧩 素養＆40題模擬</a>
+        <a class="island-link" href="https://otterlin.github.io/bio7-inquiry-comics/" style="border-color:#f472b6; color:#fbcfe8;">📖 探究式對話彩漫</a>
+        <a class="island-link active" href="https://otterlin.github.io/bio7-srl-hub/history/">📜 科學史探索館</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div>
+        <span class="hero-tag">📜 穿越五百年｜《科學家的第一手筆記》× 108 課綱國中自然概念演進互動館</span>
+        <h1>📜 科學史探索館：從科學家手稿到現今課本</h1>
+        <p>課本裡的定律與名詞不是憑空掉下來的！先從 <strong>🌱 生物 18 本經典（1543～1904）</strong>出發，透過<strong>「當年迷思 → 科學家親手探究 → 現代課本修正」古今問答翻牌</strong>與 <strong>54 題概念演進判斷選擇題</strong>，親身體驗人類發現世界的那一刻！</p>
+      </div>
+      <div class="stats-box">
+        <div class="stats-row">
+          <div>
+            <div class="stat-num" id="statBooks">0 / 18</div>
+            <div class="stat-lbl">已通關經典（全對）</div>
+          </div>
+          <div>
+            <div class="stat-num" id="statMcqs" style="color:var(--gold-soft);">0 / 54</div>
+            <div class="stat-lbl">古今判斷題答對數</div>
+          </div>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+        <div class="rank-pill" id="rankBadge">🌱 稱號：科學史見習觀察家</div>
+      </div>
+    </header>
+
+    <!-- Subject Tabs & Action Buttons -->
+    <div class="subject-bar" id="subjectBar">
+      <div class="tab-group">
+        <button class="subj-btn active-bio" data-subj="bio" type="button">🌱 生物 18 本（已上線・54 題）</button>
+        <button class="subj-btn" data-subj="physics" type="button">⚙️ 物理 15 本（規劃預告）</button>
+        <button class="subj-btn" data-subj="chemistry" type="button">🧪 化學 7 本（規劃預告）</button>
+        <button class="subj-btn" data-subj="earth" type="button">🌏 地科 10 本（規劃預告）</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn gold" id="btnStartChallenge" type="button">🏆 隨機 10 題跨時代大挑戰</button>
+        <button class="btn outline sm" id="btnResetProgress" type="button" title="清除本機作答紀錄">🔄 重設紀錄</button>
+      </div>
+    </div>
+
+    <!-- MAIN BROWSE VIEW -->
+    <main id="browseView">
+      <!-- Bio Controls -->
+      <div class="filter-panel" id="bioFilterPanel">
+        <div class="filter-top">
+          <input type="search" id="searchInput" class="search-box" placeholder="🔍 搜尋科學家、書名或關鍵字（如：虎克、細胞、臺灣、天擇、鵝頸瓶…）" />
+          <div style="display:flex; gap:7px; flex-wrap:wrap;">
+            <button class="pill-btn active" id="btnViewCards" type="button">🗂️ 經典書架檢視</button>
+            <button class="pill-btn" id="btnViewTimeline" type="button">⏳ 500 年概念演進時間軸</button>
+          </div>
+        </div>
+        <div class="pill-row" id="topicPills">
+          <button class="pill-btn active" data-topic="all" type="button">📚 全部 18 本（1543→1904）</button>
+          <button class="pill-btn" data-topic="cell" type="button">🔬 顯微與細胞 (3)</button>
+          <button class="pill-btn" data-topic="human" type="button">❤️ 人體與生理 (3)</button>
+          <button class="pill-btn" data-topic="plant" type="button">☀️ 植物與光合 (2)</button>
+          <button class="pill-btn" data-topic="evolution" type="button">🧬 遺傳與演化 (3)</button>
+          <button class="pill-btn" data-topic="ecology" type="button">🌿 分類與生態 (5)</button>
+          <button class="pill-btn" data-topic="method" type="button">🔍 科學方法與公衛 (2)</button>
+        </div>
+      </div>
+
+      <!-- Bio Cards or Timeline -->
+      <div id="bioContainer"></div>
+
+      <!-- Coming Soon Roadmap View -->
+      <div id="soonContainer" style="display:none;"></div>
+    </main>
+
+    <!-- SINGLE BOOK DETAIL VIEW -->
+    <section class="detail-view" id="detailView" aria-live="polite"></section>
+
+    <!-- RANDOM 10-QUESTION CHALLENGE VIEW -->
+    <section class="challenge-view" id="challengeView" aria-live="polite"></section>
+
+    <footer class="site-footer">
+      <div>📚 本專區靈感結合《科學家的第一手筆記》50 本科學經典書目與 108 課綱國中自然科學探究實證精神，協助學生理解科學概念由迷思、實驗到現代課本的動態演進。</div>
+      <div style="margin-top:6px; color:#cbd5e1; font-weight:700;">作者：臺中市大雅國中林永祥老師｜信箱：9502@tyjh.tc.edu.tw</div>
+    </footer>
+  </div>
+
+  <script src="./bio_history_data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.SCIENCE_HISTORY_DATA;
+      const STORAGE_KEY = 'bio7_science_history_v1';
+      let state = {
+        subj: 'bio',
+        topic: 'all',
+        query: '',
+        viewMode: 'cards', // 'cards' | 'timeline'
+        activeBookId: null,
+        inChallenge: false,
+        answers: {}, // key: `${bookId}:${qIdx}` => { chosen: idx, ok: bool }
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        if (saved && saved.answers) state.answers = saved.answers;
+      } catch (e) {}
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers: state.answers }));
+        } catch (e) {}
+      }
+
+      function esc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatItalic(s) {
+        return esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      }
+
+      function getBookScore(book) {
+        let correct = 0;
+        let answered = 0;
+        book.mcqs.forEach((_, idx) => {
+          const rec = state.answers[`${book.id}:${idx}`];
+          if (rec) {
+            answered++;
+            if (rec.ok) correct++;
+          }
+        });
+        return { correct, answered, total: book.mcqs.length };
+      }
+
+      function updateStats() {
+        let completedBooks = 0;
+        let totalCorrect = 0;
+        DATA.bioBooks.forEach((b) => {
+          const sc = getBookScore(b);
+          if (sc.correct === sc.total) completedBooks++;
+          totalCorrect += sc.correct;
+        });
+        document.getElementById('statBooks').textContent = `${completedBooks} / ${DATA.bioBooks.length}`;
+        document.getElementById('statMcqs').textContent = `${totalCorrect} / ${DATA.mcqCount}`;
+        const pct = Math.round((totalCorrect / DATA.mcqCount) * 100);
+        document.getElementById('progFill').style.width = `${pct}%`;
+
+        let rank = '🌱 稱號：科學史見習觀察家';
+        if (totalCorrect >= 48) rank = '🏆 稱號：穿越五百年科學史大宗師';
+        else if (totalCorrect >= 30) rank = '📜 稱號：經典手稿破譯達人';
+        else if (totalCorrect >= 12) rank = '🔍 稱號：古今實證科學偵探';
+        document.getElementById('rankBadge').textContent = `${rank}（${pct}%）`;
+      }
+
+      function getFilteredBooks() {
+        const q = state.query.trim().toLowerCase();
+        return DATA.bioBooks.filter((b) => {
+          if (state.topic !== 'all' && b.topic !== state.topic) return false;
+          if (!q) return true;
+          const hay = [
+            b.num, b.year, b.author, b.title, b.origTitle, b.tagline,
+            b.textbook, b.curriculum, b.firsthand,
+            b.evolution.oldMyth, b.evolution.scientistMethod, b.evolution.modernTextbook
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBrowse() {
+        document.getElementById('browseView').style.display = 'block';
+        document.getElementById('detailView').classList.remove('active');
+        document.getElementById('challengeView').classList.remove('active');
+        state.activeBookId = null;
+        state.inChallenge = false;
+
+        const bioPanel = document.getElementById('bioFilterPanel');
+        const bioCont = document.getElementById('bioContainer');
+        const soonCont = document.getElementById('soonContainer');
+
+        if (state.subj !== 'bio') {
+          bioPanel.style.display = 'none';
+          bioCont.style.display = 'none';
+          soonCont.style.display = 'block';
+          const rm = DATA.roadmap[state.subj];
+          soonCont.innerHTML = `
+            <div class="panel-card">
+              <div class="panel-head">
+                <h3>${esc(rm.label)} — 《科學家的第一手筆記》後續擴充書目藍圖</h3>
+                <button class="btn emerald sm" id="btnBackBioSubj" type="button">🌱 回到已上線「生物 18 本經典」</button>
+              </div>
+              <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">
+                本專區優先完成<strong>國中生物 18 本經典（54 張古今問答卡 ＋ 54 題概念演進判斷選擇題）</strong>。以下為後續規劃擴充之經典書單，可依教學進度隨時加開互動問答與判斷測驗：
+              </p>
+              <div class="soon-grid">
+                ${rm.books.map(([num, author, title, desc]) => `
+                  <div class="soon-card">
+                    <div style="font-size:0.74rem; font-weight:800; color:${rm.color};">#${String(num).padStart(2, '0')}・規劃建置中</div>
+                    <div style="font-size:0.96rem; font-weight:800; color:#fff;">${esc(author)} ${esc(title)}</div>
+                    <div style="font-size:0.82rem; color:#cbd5e1;">${esc(desc)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          document.getElementById('btnBackBioSubj').addEventListener('click', () => setSubject('bio'));
+          return;
+        }
+
+        bioPanel.style.display = 'flex';
+        bioCont.style.display = 'block';
+        soonCont.style.display = 'none';
+
+        const list = getFilteredBooks();
+        if (!list.length) {
+          bioCont.innerHTML = `<div class="panel-card" style="text-align:center; color:var(--muted);">查無符合「${esc(state.query)}」的經典書目，請清除關鍵字或切換主題分類。</div>`;
+          return;
+        }
+
+        if (state.viewMode === 'cards') {
+          bioCont.innerHTML = `
+            <div class="books-grid">
+              ${list.map((b) => {
+                const sc = getBookScore(b);
+                const done = sc.correct === sc.total;
+                return `
+                  <article class="book-card ${done ? 'completed' : ''}" data-book="${b.id}" tabindex="0" role="button">
+                    <div class="book-meta">
+                      <span class="year-badge">#${b.num}・${b.year} 年</span>
+                      <span class="topic-badge">${esc(b.topicLabel)}</span>
+                    </div>
+                    <div class="book-title">${esc(b.title)}</div>
+                    <div class="book-author">${esc(b.author)}</div>
+                    <div class="book-tagline">${esc(b.tagline)}</div>
+                    <div class="book-textbook">📘 對應課本：${esc(b.textbook)}</div>
+                    <div class="book-foot">
+                      <span class="score-chip ${done ? 'done' : ''}">${done ? '✅ 已通關 3/3' : `🎯 判斷題 ${sc.correct}/${sc.total}`}</span>
+                      <span class="btn gold sm">進入古今對照 →</span>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          bioCont.innerHTML = `
+            <div class="timeline-wrap">
+              ${list.map((b) => {
+                const sc = getBookScore(b);
+                const done = sc.correct === sc.total;
+                return `
+                  <article class="tl-item ${done ? 'completed' : ''}" data-book="${b.id}" tabindex="0" role="button">
+                    <div class="book-meta" style="margin-bottom:4px;">
+                      <span class="year-badge">${b.year} 年｜#${b.num}・${esc(b.era)}</span>
+                      <span class="score-chip ${done ? 'done' : ''}">${done ? '✅ 已通關 3/3' : `🎯 判斷題 ${sc.correct}/${sc.total}`}</span>
+                    </div>
+                    <div style="font-size:1.05rem; font-weight:900; color:#fff;">
+                      ${esc(b.author)} ${esc(b.title)} <span style="color:var(--gold-soft); font-weight:700; font-size:0.88rem;">— ${esc(b.tagline)}</span>
+                    </div>
+                    <div class="tl-evo-mini">
+                      <div class="tl-old"><strong>🕯️ 當年迷思：</strong>${esc(b.evolution.oldMyth)}</div>
+                      <div class="tl-new"><strong>📘 現今課本：</strong>${esc(b.evolution.modernTextbook)}</div>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        bioCont.querySelectorAll('[data-book]').forEach((el) => {
+          const open = () => openBook(el.getAttribute('data-book'));
+          el.addEventListener('click', open);
+          el.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); }
+          });
+        });
+      }
+
+      function openBook(bookId) {
+        const idx = DATA.bioBooks.findIndex((b) => b.id === bookId);
+        if (idx < 0) return;
+        const b = DATA.bioBooks[idx];
+        state.activeBookId = bookId;
+        state.inChallenge = false;
+
+        document.getElementById('browseView').style.display = 'none';
+        document.getElementById('challengeView').classList.remove('active');
+        const dv = document.getElementById('detailView');
+        dv.classList.add('active');
+
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set('book', bookId);
+          window.history.replaceState({}, '', u.toString());
+        } catch (e) {}
+
+        const prevBook = idx > 0 ? DATA.bioBooks[idx - 1] : null;
+        const nextBook = idx < DATA.bioBooks.length - 1 ? DATA.bioBooks[idx + 1] : null;
+        const sc = getBookScore(b);
+
+        dv.innerHTML = `
+          <div class="detail-nav">
+            <button class="btn outline" id="btnBackList" type="button">← 返回 18 本經典書架</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${prevBook ? `<button class="btn outline sm" id="btnPrevBook" type="button">◀ 上一本（${prevBook.year} ${esc(prevBook.title)}）</button>` : ''}
+              ${nextBook ? `<button class="btn cyan sm" id="btnNextBook" type="button">下一本（${nextBook.year} ${esc(nextBook.title)}）▶</button>` : ''}
+            </div>
+          </div>
+
+          <div class="detail-hero">
+            <div class="book-meta">
+              <span class="year-badge">#${b.num}・${b.year} 年｜${esc(b.era)}</span>
+              <span class="topic-badge">${esc(b.topicLabel)}</span>
+              <span class="score-chip ${sc.correct === sc.total ? 'done' : ''}" id="detailBookScore">🎯 本書判斷題：${sc.correct} / ${sc.total}</span>
+            </div>
+            <h2>${esc(b.title)} — ${esc(b.author)}</h2>
+            <div class="orig-title">${esc(b.origTitle)}｜${esc(b.tagline)}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:0.83rem; color:#cbd5e1;">
+              <span>📘 <strong>對應翰林課本：</strong>${esc(b.textbook)}</span>
+              <span style="color:var(--gold-soft);">（108 課綱：<code>${esc(b.curriculum)}</code>）</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              ${b.islandLinks.map((lk) => `<a class="btn emerald sm" href="${lk.url}" target="_blank" rel="noopener">${esc(lk.label)} ↗</a>`).join('')}
+            </div>
+            <div class="quote-box">
+              <strong style="color:#fcd34d;">🪶 第一手探究情境摘述：</strong><br />
+              ${formatItalic(b.firsthand)}
+            </div>
+          </div>
+
+          <!-- 3-Step Scientific Concept Formation -->
+          <div class="evo-grid">
+            <div class="evo-card old">
+              <div class="evo-title">🕯️ 步驟一｜當年迷思與時代限制</div>
+              <div class="evo-body">${formatItalic(b.evolution.oldMyth)}</div>
+            </div>
+            <div class="evo-card exp">
+              <div class="evo-title">🔬 步驟二｜科學家親手探究法</div>
+              <div class="evo-body">${formatItalic(b.evolution.scientistMethod)}</div>
+            </div>
+            <div class="evo-card now">
+              <div class="evo-title">📘 步驟三｜現今課本的修正與深化</div>
+              <div class="evo-body">${formatItalic(b.evolution.modernTextbook)}</div>
+            </div>
+          </div>
+
+          <!-- Ancient vs Modern Q&A Flip Cards -->
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>💬 穿越古今問答互動卡（先想一想，再點擊翻開解答！）</h3>
+              <button class="btn outline sm" id="btnToggleAllQa" type="button">📖 全部展開／收合</button>
+            </div>
+            <div class="qa-list">
+              ${b.qa.map((item, qi) => `
+                <div class="qa-item ${qi === 0 ? 'open' : ''}">
+                  <button class="qa-q" type="button">
+                    <span>${formatItalic(item.q)}</span>
+                    <span class="qa-arrow">▼</span>
+                  </button>
+                  <div class="qa-a">${formatItalic(item.a)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 3 Concept-Evolution Multiple Choice Questions -->
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>🎯 科學概念形成判斷選擇題（共 ${b.mcqs.length} 題：判別古今演進！）</h3>
+              <button class="btn outline sm" id="btnRedoBook" type="button">🔄 重測本書 3 題</button>
+            </div>
+            <div class="mcq-list" id="bookMcqList">
+              ${b.mcqs.map((q, qi) => renderMcqHtml(b.id, qi, q)).join('')}
+            </div>
+          </div>
+        `;
+
+        document.getElementById('btnBackList').addEventListener('click', () => {
+          try {
+            const u = new URL(window.location.href);
+            u.searchParams.delete('book');
+            window.history.replaceState({}, '', u.toString());
+          } catch (e) {}
+          renderBrowse();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        if (prevBook) document.getElementById('btnPrevBook').addEventListener('click', () => { openBook(prevBook.id); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        if (nextBook) document.getElementById('btnNextBook').addEventListener('click', () => { openBook(nextBook.id); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        dv.querySelectorAll('.qa-q').forEach((btn) => {
+          btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+        });
+
+        let allOpen = false;
+        document.getElementById('btnToggleAllQa').addEventListener('click', () => {
+          allOpen = !allOpen;
+          dv.querySelectorAll('.qa-item').forEach((it) => it.classList.toggle('open', allOpen));
+        });
+
+        document.getElementById('btnRedoBook').addEventListener('click', () => {
+          b.mcqs.forEach((_, qi) => { delete state.answers[`${b.id}:${qi}`]; });
+          saveProgress();
+          updateStats();
+          openBook(b.id);
+        });
+
+        bindBookMcqs(b);
+      }
+
+      function renderMcqHtml(bookId, qi, q) {
+        const rec = state.answers[`${bookId}:${qi}`];
+        const answered = Boolean(rec);
+        return `
+          <div class="mcq-card" data-qi="${qi}">
+            <span class="mcq-type">第 ${qi + 1} 題｜${esc(q.type)}</span>
+            <div class="mcq-stem">${formatItalic(q.q)}</div>
+            <div class="opt-list">
+              ${q.opts.map((opt, oi) => {
+                let cls = '';
+                if (answered) {
+                  if (oi === q.ans) cls = 'correct';
+                  else if (oi === rec.chosen) cls = 'wrong';
+                }
+                return `<button class="opt-btn ${cls}" data-oi="${oi}" type="button" ${answered ? 'disabled' : ''}>${formatItalic(opt)}</button>`;
+              }).join('')}
+            </div>
+            <div class="mcq-exp ${answered ? ('show ' + (rec.ok ? 'ok' : 'bad')) : ''}">
+              ${answered ? (`<strong>${rec.ok ? '✅ 判斷精準！' : '💡 再看一次演進關鍵！'}</strong> ` + formatItalic(q.exp)) : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function bindBookMcqs(book) {
+        const list = document.getElementById('bookMcqList');
+        list.querySelectorAll('.mcq-card').forEach((card) => {
+          const qi = Number(card.getAttribute('data-qi'));
+          const q = book.mcqs[qi];
+          card.querySelectorAll('.opt-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const oi = Number(btn.getAttribute('data-oi'));
+              const ok = oi === q.ans;
+              state.answers[`${book.id}:${qi}`] = { chosen: oi, ok };
+              saveProgress();
+              updateStats();
+              card.outerHTML = renderMcqHtml(book.id, qi, q);
+              const sc = getBookScore(book);
+              const chip = document.getElementById('detailBookScore');
+              if (chip) {
+                chip.textContent = sc.correct === sc.total ? '✅ 本書全對通關 3 / 3！' : `🎯 本書判斷題：${sc.correct} / ${sc.total}`;
+                chip.classList.toggle('done', sc.correct === sc.total);
+              }
+            });
+          });
+        });
+      }
+
+      /* ---------- Random 10-Question Cross-Era Challenge ---------- */
+      let challengeItems = [];
+      let challengeAns = {};
+
+      function startChallenge() {
+        state.inChallenge = true;
+        state.activeBookId = null;
+        document.getElementById('browseView').style.display = 'none';
+        document.getElementById('detailView').classList.remove('active');
+        const cv = document.getElementById('challengeView');
+        cv.classList.add('active');
+
+        // Pick 10 questions from 10 different books for maximum breadth
+        const shuffledBooks = DATA.bioBooks.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+        challengeItems = shuffledBooks.map((b) => {
+          const qi = Math.floor(Math.random() * b.mcqs.length);
+          return { book: b, qi, q: b.mcqs[qi] };
+        });
+        challengeAns = {};
+
+        cv.innerHTML = `
+          <div class="detail-nav">
+            <button class="btn outline" id="btnExitChallenge" type="button">← 返回經典書架</button>
+            <button class="btn gold sm" id="btnNewChallenge" type="button">🎲 重抽全新 10 題</button>
+          </div>
+          <div class="challenge-banner">
+            <div>
+              <div style="font-size:0.78rem; font-weight:800; color:var(--gold-soft);">🏆 跨五百年生物科學史素養挑戰</div>
+              <h2 style="font-size:1.35rem; color:#fff;">隨機 10 題古今判斷大挑戰（涵蓋 10 本不同科學經典）</h2>
+            </div>
+            <div style="font-size:1.15rem; font-weight:900; color:var(--gold-soft);" id="chScoreLive">進度：0 / 10</div>
+          </div>
+          <div class="result-card" id="chResultCard"></div>
+          <div class="mcq-list" id="chList">
+            ${challengeItems.map((it, idx) => `
+              <div class="mcq-card" data-ci="${idx}">
+                <span class="mcq-type">第 ${idx + 1} / 10 題｜${it.book.year} ${esc(it.book.title)}（${esc(it.q.type)}）</span>
+                <div class="mcq-stem">${formatItalic(it.q.q)}</div>
+                <div class="opt-list">
+                  ${it.q.opts.map((opt, oi) => `<button class="opt-btn" data-oi="${oi}" type="button">${formatItalic(opt)}</button>`).join('')}
+                </div>
+                <div class="mcq-exp"></div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        document.getElementById('btnExitChallenge').addEventListener('click', () => {
+          renderBrowse();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        document.getElementById('btnNewChallenge').addEventListener('click', () => {
+          startChallenge();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        cv.querySelectorAll('#chList .mcq-card').forEach((card) => {
+          const ci = Number(card.getAttribute('data-ci'));
+          const it = challengeItems[ci];
+          card.querySelectorAll('.opt-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (challengeAns[ci]) return;
+              const oi = Number(btn.getAttribute('data-oi'));
+              const ok = oi === it.q.ans;
+              challengeAns[ci] = { chosen: oi, ok };
+              // Also credit student's overall hub progress!
+              if (!state.answers[`${it.book.id}:${it.qi}`] || ok) {
+                state.answers[`${it.book.id}:${it.qi}`] = { chosen: oi, ok };
+                saveProgress();
+                updateStats();
+              }
+              card.querySelectorAll('.opt-btn').forEach((ob) => {
+                const k = Number(ob.getAttribute('data-oi'));
+                ob.disabled = true;
+                if (k === it.q.ans) ob.classList.add('correct');
+                else if (k === oi) ob.classList.add('wrong');
+              });
+              const expEl = card.querySelector('.mcq-exp');
+              expEl.className = `mcq-exp show ${ok ? 'ok' : 'bad'}`;
+              expEl.innerHTML = `<strong>${ok ? '✅ 判斷精準！' : '💡 概念演進詳解：'}</strong> ${formatItalic(it.q.exp)} <span style="display:inline-block; margin-left:6px; color:#93c5fd;">（出自 ${it.book.year} ${esc(it.book.author)} ${esc(it.book.title)}）</span>`;
+
+              const doneCount = Object.keys(challengeAns).length;
+              const okCount = Object.values(challengeAns).filter((r) => r.ok).length;
+              document.getElementById('chScoreLive').textContent = `進度：${doneCount} / 10（答對 ${okCount} 題）`;
+              if (doneCount === 10) {
+                const rc = document.getElementById('chResultCard');
+                const pts = okCount * 10;
+                const badge = pts >= 90 ? '🏆 科學史大宗師！' : pts >= 70 ? '🌟 優秀實證偵探！' : '🌱 繼續探索經典手稿！';
+                rc.classList.add('show');
+                rc.innerHTML = `
+                  <div style="font-size:1.5rem; font-weight:900; color:#fff; margin-bottom:4px;">${badge} 本次得分：${pts} 分（${okCount} / 10 題）</div>
+                  <div style="font-size:0.88rem; color:#d1fae5; margin-bottom:12px;">你已成功跨越 1543～1904 年 10 部生物學經典，檢驗科學概念如何從觀察、實驗一路演進到今日課本！</div>
+                  <button class="btn gold" id="btnRetryChallengeTop" type="button">🎲 再挑戰一輪新題目</button>
+                `;
+                document.getElementById('btnRetryChallengeTop').addEventListener('click', startChallenge);
+                rc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+            });
+          });
+        });
+      }
+
+      function setSubject(subj) {
+        state.subj = subj;
+        document.querySelectorAll('.subj-btn').forEach((b) => {
+          const s = b.getAttribute('data-subj');
+          b.className = 'subj-btn';
+          if (s === subj) b.classList.add(subj === 'bio' ? 'active-bio' : 'active-soon');
+        });
+        renderBrowse();
+      }
+
+      // Bind global controls
+      document.querySelectorAll('.subj-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setSubject(btn.getAttribute('data-subj')));
+      });
+
+      document.querySelectorAll('#topicPills .pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.topic = btn.getAttribute('data-topic');
+          document.querySelectorAll('#topicPills .pill-btn').forEach((x) => x.classList.toggle('active', x === btn));
+          renderBrowse();
+        });
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.query = e.target.value || '';
+        renderBrowse();
+      });
+
+      document.getElementById('btnViewCards').addEventListener('click', () => {
+        state.viewMode = 'cards';
+        document.getElementById('btnViewCards').classList.add('active');
+        document.getElementById('btnViewTimeline').classList.remove('active');
+        renderBrowse();
+      });
+
+      document.getElementById('btnViewTimeline').addEventListener('click', () => {
+        state.viewMode = 'timeline';
+        document.getElementById('btnViewTimeline').classList.add('active');
+        document.getElementById('btnViewCards').classList.remove('active');
+        renderBrowse();
+      });
+
+      document.getElementById('btnStartChallenge').addEventListener('click', startChallenge);
+
+      document.getElementById('btnResetProgress').addEventListener('click', () => {
+        if (!confirm('確定要清除所有 54 題作答紀錄重新挑戰嗎？')) return;
+        state.answers = {};
+        saveProgress();
+        updateStats();
+        if (state.activeBookId) openBook(state.activeBookId);
+        else renderBrowse();
+      });
+
+      // Init & deep-link support (?book=hooke-1665, ?topic=cell, ?mode=challenge)
+      updateStats();
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const bookParam = params.get('book');
+        const topicParam = params.get('topic');
+        const modeParam = params.get('mode');
+        if (modeParam === 'challenge') {
+          startChallenge();
+        } else if (bookParam && DATA.bioBooks.some((b) => b.id === bookParam)) {
+          renderBrowse();
+          openBook(bookParam);
+        } else {
+          if (topicParam) {
+            const matchBtn = document.querySelector(`#topicPills .pill-btn[data-topic="${topicParam}"]`);
+            if (matchBtn) {
+              state.topic = topicParam;
+              document.querySelectorAll('#topicPills .pill-btn').forEach((x) => x.classList.toggle('active', x === matchBtn));
+            }
+          }
+          renderBrowse();
+        }
+      } catch (e) {
+        renderBrowse();
+      }
+    })();
+  </script>
+</body>
+</html>
