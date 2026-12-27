@@ -407,6 +407,45 @@
     .qr-preview.show { display: block; }
     .qr-preview img { width: 200px; height: 200px; background: #fff; padding: 8px; border-radius: 12px; margin: 8px auto; display: block; }
 
+    /* Theory Formation 4-Panel Comic Theater & Gallery */
+    .comic-wave-banner {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.24), rgba(217, 119, 6, 0.24));
+      border: 1.5px solid rgba(250, 204, 21, 0.45); border-radius: 18px; padding: 16px 20px; margin-bottom: 14px;
+    }
+    .wave-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .wave-chip {
+      padding: 4px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+      background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; cursor: pointer; font-family: inherit;
+    }
+    .wave-chip.active { background: linear-gradient(135deg, #f59e0b, #ea580c); border-color: transparent; color: #fff; }
+    .comic-stage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-top: 8px; }
+    .comic-panel-box {
+      border-radius: 14px; padding: 13px 15px; display: flex; flex-direction: column; gap: 6px;
+      background: rgba(7, 13, 26, 0.82); border: 1.5px solid rgba(148, 163, 184, 0.28);
+    }
+    .comic-panel-box.p0 { border-color: rgba(251, 113, 133, 0.45); background: rgba(251, 113, 133, 0.08); }
+    .comic-panel-box.p1 { border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.08); }
+    .comic-panel-box.p2 { border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.09); }
+    .comic-panel-box.p3 { border-color: rgba(52, 211, 153, 0.48); background: rgba(52, 211, 153, 0.08); }
+    .comic-panel-step { font-size: 0.78rem; font-weight: 900; color: var(--gold-soft); }
+    .comic-panel-vis { font-size: 0.8rem; color: #bae6fd; background: rgba(15, 23, 42, 0.65); padding: 6px 9px; border-radius: 8px; border-left: 3px solid var(--cyan); }
+    .comic-panel-cap { font-size: 0.86rem; color: #f8fafc; font-weight: 700; }
+    .comic-art-frame { text-align: center; }
+    .comic-art-frame img {
+      max-width: 100%; max-height: 780px; border-radius: 14px; border: 2px solid rgba(245, 158, 11, 0.55);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55); cursor: zoom-in;
+    }
+    .comic-thumb-img {
+      width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 11px;
+      border: 1px solid rgba(245, 158, 11, 0.4); margin-bottom: 4px;
+    }
+    .comic-mini-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 4px 0; }
+    .comic-mini-cell {
+      font-size: 0.71rem; padding: 5px 7px; border-radius: 7px;
+      background: rgba(7, 13, 26, 0.7); border: 1px solid rgba(148, 163, 184, 0.22); color: #cbd5e1;
+      line-height: 1.35;
+    }
+
     .site-footer {
       margin-top: 34px; padding: 16px; text-align: center;
       font-size: 0.82rem; color: var(--muted);
@@ -417,7 +456,7 @@
       .books-grid, .evo-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 680px) {
-      .books-grid, .evo-grid, .tl-evo-mini { grid-template-columns: 1fr; }
+      .books-grid, .evo-grid, .tl-evo-mini, .comic-stage-grid { grid-template-columns: 1fr; }
       .hero h1 { font-size: 1.36rem; }
     }
   </style>
@@ -499,6 +538,7 @@
           <div style="display:flex; gap:7px; flex-wrap:wrap;">
             <button class="pill-btn active" id="btnViewCards" type="button">🗂️ 經典書架檢視</button>
             <button class="pill-btn" id="btnViewTimeline" type="button">⏳ 兩千年概念演進時間軸</button>
+            <button class="pill-btn" id="btnViewComics" type="button" style="border-color:rgba(244,114,182,0.55); color:#fbcfe8;">🎨 理論形成彩漫牆（50 頁）</button>
           </div>
         </div>
         <div class="pill-row" id="topicPills"></div>
@@ -560,11 +600,26 @@
     </div>
   </div>
 
-  <!-- Zero-Fetch 4-Subject Data Bundles (Total 50 Classics, 150 Q&As, 150 MCQs) -->
+  <!-- Comic Fullscreen Lightbox -->
+  <div class="modal-bg" id="comicLightbox">
+    <div class="modal-box" style="max-width:860px; text-align:center;">
+      <div class="modal-head">
+        <h3 id="lbTitle">🎨 科學史理論形成全彩漫畫</h3>
+        <button class="btn outline sm" id="btnCloseLb" type="button">✕ 關閉</button>
+      </div>
+      <img id="lbImg" src="" alt="全彩漫畫放大檢視" style="max-width:100%; max-height:74vh; border-radius:12px;" />
+      <div style="margin-top:10px; display:flex; justify-content:center; gap:10px;">
+        <a class="btn gold sm" id="lbDownload" href="#" download>⬇️ 下載 A4 全彩 PNG</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zero-Fetch 4-Subject Data Bundles (Total 50 Classics, 150 Q&As, 150 MCQs + 50 Comic Scripts) -->
   <script src="./phy_history_data.js"></script>
   <script src="./chem_history_data.js"></script>
   <script src="./bio_history_data.js"></script>
   <script src="./earth_history_data.js"></script>
+  <script src="./history_comics_scripts.js"></script>
 
   <script>
     (function () {
@@ -631,12 +686,16 @@
 
       const ALL_BOOKS = [...phyBooks, ...chemBooks, ...bioBooks, ...earthBooks]
         .sort((a, b) => a.num - b.num);
+      const COMICS_BUNDLE = window.SCIENCE_HISTORY_COMICS || { total: 50, readyCount: 0, waves: [], comics: [] };
+      const COMIC_BY_ID = {};
+      (COMICS_BUNDLE.comics || []).forEach((c) => { COMIC_BY_ID[c.id] = c; });
       const TOTAL_BOOKS = ALL_BOOKS.length;
       const TOTAL_MCQS = ALL_BOOKS.reduce((acc, b) => acc + b.mcqs.length, 0);
 
       let state = {
         subj: 'all',
         topic: 'all',
+        waveFilter: 'all',
         query: '',
         viewMode: 'cards',
         activeBookId: null,
@@ -879,6 +938,66 @@
               }).join('')}
             </div>
           `;
+        } else if (state.viewMode === 'comics') {
+          const comicList = list.filter((b) => {
+            const c = COMIC_BY_ID[b.id];
+            if (!c) return false;
+            if (state.waveFilter !== 'all' && c.wave !== state.waveFilter) return false;
+            return true;
+          });
+          const readyTotal = COMICS_BUNDLE.readyCount || 0;
+          cont.innerHTML = `
+            <div class="comic-wave-banner">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:0.78rem; font-weight:800; color:var(--gold-soft);">🎨 全 50 書「科學家發現理論 × 理論形成 4 格全彩漫畫」自動繪製排程看板</div>
+                  <div style="font-size:1.06rem; font-weight:900; color:#fff;">全彩完稿進度：${readyTotal} / ${COMICS_BUNDLE.total} 頁（全 50 頁分鏡腳本 100% 就緒｜2026-12-30 起分 5 批自動完封！）</div>
+                </div>
+                <span class="score-chip ${readyTotal === COMICS_BUNDLE.total ? 'done' : ''}">⏰ 排程啟動：${esc(COMICS_BUNDLE.scheduleStart || '2026-12-30')}</span>
+              </div>
+              <div class="wave-chips" id="waveChipsRow">
+                <button class="wave-chip ${state.waveFilter === 'all' ? 'active' : ''}" data-wave="all" type="button">📚 全部 5 批 (50 頁)</button>
+                ${(COMICS_BUNDLE.waves || []).map((w) => `
+                  <button class="wave-chip ${state.waveFilter === w.id ? 'active' : ''}" data-wave="${w.id}" type="button">${esc(w.label)}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="books-grid">
+              ${comicList.map((b) => {
+                const c = COMIC_BY_ID[b.id];
+                const sm = SUBJ_META[b.subject] || SUBJ_META.bio;
+                return `
+                  <article class="book-card ${c.imgReady ? 'completed' : ''}" data-book="${b.id}" tabindex="0" role="button">
+                    <div class="book-meta">
+                      <span class="year-badge">#${String(b.num).padStart(2, '0')}・${esc(c.wave)}</span>
+                      <span class="subj-chip ${sm.cls}">${esc(sm.label)}</span>
+                    </div>
+                    <div class="book-title">${esc(c.title)}</div>
+                    ${c.imgReady
+                      ? `<img class="comic-thumb-img" src="./${esc(c.file)}" alt="${esc(c.title)} 理論形成彩漫" loading="lazy" />`
+                      : `<div class="comic-mini-4">
+                          ${c.panels.map((p, pi) => `<div class="comic-mini-cell"><strong style="color:${['#fda4af','#7dd3fc','#fcd34d','#6ee7b7'][pi]};">${esc(p.step.split('｜')[1])}</strong><br/>${esc(p.caption.slice(0, 26))}…</div>`).join('')}
+                        </div>`
+                    }
+                    <div class="book-textbook">📘 對應單元：${esc(b.textbook)}</div>
+                    <div class="book-foot">
+                      <span class="score-chip ${c.imgReady ? 'done' : ''}">${c.imgReady ? '🎨 全彩頁已上線' : `⏳ 排程 ${esc(c.wave)} 繪製中`}</span>
+                      <span class="btn gold sm">${c.imgReady ? '放大閱讀 →' : '看 4 格分鏡 →'}</span>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `;
+          const wRow = document.getElementById('waveChipsRow');
+          if (wRow) {
+            wRow.querySelectorAll('.wave-chip').forEach((wb) => {
+              wb.addEventListener('click', () => {
+                state.waveFilter = wb.getAttribute('data-wave');
+                renderBrowse();
+              });
+            });
+          }
         } else {
           cont.innerHTML = `
             <div class="timeline-wrap">
@@ -990,6 +1109,38 @@
             </div>
           </div>
 
+          <!-- 4-Panel Theory Formation Color Comic Theater -->
+          ${(() => {
+            const c = COMIC_BY_ID[b.id];
+            if (!c) return '';
+            return `
+              <div class="panel-card" style="border-color:rgba(244,114,182,0.42);">
+                <div class="panel-head">
+                  <h3>🎨 理論形成 4 格彩漫劇場（對齊課本：${esc(b.textbook)}）</h3>
+                  <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <span class="score-chip ${c.imgReady ? 'done' : ''}">${c.imgReady ? '✅ 全彩 A4 漫畫已上線' : `⏳ 自動排程繪製中｜${esc(c.waveLabel)}`}</span>
+                    ${c.imgReady ? `<a class="btn gold sm" href="./${esc(c.file)}" download>⬇️ 下載彩漫 PNG</a>` : ''}
+                  </div>
+                </div>
+                ${c.imgReady
+                  ? `<div class="comic-art-frame">
+                      <img id="detailComicImg" src="./${esc(c.file)}" alt="${esc(c.title)} 理論形成 4 格彩漫" />
+                      <div style="font-size:0.78rem; color:var(--muted); margin-top:6px;">👆 點擊漫畫可全螢幕放大檢視細節</div>
+                    </div>`
+                  : `<div class="comic-stage-grid">
+                      ${c.panels.map((p, pi) => `
+                        <div class="comic-panel-box p${pi}">
+                          <div class="comic-panel-step">${esc(p.step)}</div>
+                          <div class="comic-panel-vis">🎬 畫面分鏡：${esc(p.visual)}</div>
+                          <div class="comic-panel-cap">${formatItalic(p.caption)}</div>
+                        </div>
+                      `).join('')}
+                    </div>`
+                }
+              </div>
+            `;
+          })()}
+
           <!-- Ancient vs Modern Q&A Flip Cards -->
           <div class="panel-card">
             <div class="panel-head">
@@ -1042,6 +1193,18 @@
         dv.querySelectorAll('.qa-q').forEach((btn) => {
           btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
         });
+
+        const detailComicImg = document.getElementById('detailComicImg');
+        if (detailComicImg) {
+          detailComicImg.addEventListener('click', () => {
+            const c = COMIC_BY_ID[b.id];
+            if (!c) return;
+            document.getElementById('lbTitle').textContent = `🎨 #${String(b.num).padStart(2,'0')} ${c.title}｜理論形成全彩 4 格漫畫`;
+            document.getElementById('lbImg').src = `./${c.file}`;
+            document.getElementById('lbDownload').href = `./${c.file}`;
+            document.getElementById('comicLightbox').classList.add('open');
+          });
+        }
 
         let allOpen = false;
         document.getElementById('btnToggleAllQa').addEventListener('click', () => {
@@ -1417,19 +1580,23 @@
         renderBrowse();
       });
 
-      document.getElementById('btnViewCards').addEventListener('click', () => {
-        state.viewMode = 'cards';
-        document.getElementById('btnViewCards').classList.add('active');
-        document.getElementById('btnViewTimeline').classList.remove('active');
-        renderBrowse();
+      document.getElementById('btnCloseLb').addEventListener('click', () => {
+        document.getElementById('comicLightbox').classList.remove('open');
+      });
+      document.getElementById('comicLightbox').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
       });
 
-      document.getElementById('btnViewTimeline').addEventListener('click', () => {
-        state.viewMode = 'timeline';
-        document.getElementById('btnViewTimeline').classList.add('active');
-        document.getElementById('btnViewCards').classList.remove('active');
+      function setViewMode(mode) {
+        state.viewMode = mode;
+        document.getElementById('btnViewCards').classList.toggle('active', mode === 'cards');
+        document.getElementById('btnViewTimeline').classList.toggle('active', mode === 'timeline');
+        document.getElementById('btnViewComics').classList.toggle('active', mode === 'comics');
         renderBrowse();
-      });
+      }
+      document.getElementById('btnViewCards').addEventListener('click', () => setViewMode('cards'));
+      document.getElementById('btnViewTimeline').addEventListener('click', () => setViewMode('timeline'));
+      document.getElementById('btnViewComics').addEventListener('click', () => setViewMode('comics'));
 
       document.getElementById('btnStartChallenge').addEventListener('click', () => {
         startChallenge(state.subj === 'all' ? 'all' : state.subj);
@@ -1453,6 +1620,13 @@
         const topicParam = params.get('topic');
         const bookParam = params.get('book');
         const modeParam = params.get('mode');
+        const viewParam = params.get('view');
+        if (viewParam === 'comics' || viewParam === 'timeline') {
+          state.viewMode = viewParam;
+          document.getElementById('btnViewCards').classList.toggle('active', viewParam === 'cards');
+          document.getElementById('btnViewTimeline').classList.toggle('active', viewParam === 'timeline');
+          document.getElementById('btnViewComics').classList.toggle('active', viewParam === 'comics');
+        }
         if (subjParam && ['all', 'physics', 'chemistry', 'bio', 'earth'].includes(subjParam)) {
           state.subj = subjParam;
         } else if (topicParam) {
