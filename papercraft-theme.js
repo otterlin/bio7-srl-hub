@@ -334,6 +334,38 @@
       `;
     }
 
+
+    // Handcrafted Origami Teacher Otter standing cutout guide on the diorama floor
+    const otterGuide = `
+      <g class="pc-card-layer pc-layer-hero" transform="translate(18,54) scale(0.56)" filter="url(#pcShadow)">
+        <polygon points="154,218 208,196 198,236 150,240" fill="#8b5a40" stroke="#5a3a28" stroke-width="2.6" stroke-linejoin="round"/>
+        <polygon points="74,150 120,138 166,150 184,244 120,254 56,244" fill="#2e8571" stroke="#5a3a28" stroke-width="2.8" stroke-linejoin="round"/>
+        <polygon points="74,150 100,192 56,244" fill="#46a38d" stroke="#5a3a28" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="166,150 184,244 140,192" fill="#216858" stroke="#5a3a28" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="100,150 120,144 140,150 144,228 120,242 96,228" fill="#f5e7cc" stroke="#5a3a28" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="120,156 104,149 107,164" fill="#c9614a" stroke="#5a3a28" stroke-width="2"/>
+        <polygon points="120,156 136,149 133,164" fill="#a44834" stroke="#5a3a28" stroke-width="2"/>
+        <polygon points="120,180 125,191 136,196 125,201 120,212 115,201 104,196 115,191" fill="#e5a93c" stroke="#5a3a28" stroke-width="2"/>
+        <polygon points="62,84 44,72 48,54 66,48 82,56" fill="#8d5b40" stroke="#5a3a28" stroke-width="2.8" stroke-linejoin="round"/>
+        <polygon points="178,84 196,72 192,54 174,48 158,56" fill="#734731" stroke="#5a3a28" stroke-width="2.8" stroke-linejoin="round"/>
+        <polygon points="120,34 162,48 182,88 172,130 120,148 68,130 58,88 78,48" fill="#a87354" stroke="#5a3a28" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="120,34 78,48 120,76" fill="#c7926e" stroke="#5a3a28" stroke-width="2"/>
+        <polygon points="120,34 162,48 120,76" fill="#b37c5a" stroke="#5a3a28" stroke-width="2"/>
+        <polygon points="120,94 152,112 144,136 120,148 96,136 88,112" fill="#f5e7cc" stroke="#5a3a28" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="109,106 131,106 120,118" fill="#4a2c1d"/>
+        <polyline points="108,128 120,134 132,128" fill="none" stroke="#5a3a28" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="75,85 88,76 106,78 112,92 103,104 83,104 74,94" fill="#fbf6ea" fill-opacity="0.52" stroke="#3a2820" stroke-width="3.6" stroke-linejoin="round"/>
+        <polygon points="165,85 152,76 134,78 128,92 137,104 157,104 166,94" fill="#fbf6ea" fill-opacity="0.52" stroke="#3a2820" stroke-width="3.6" stroke-linejoin="round"/>
+        <line x1="112" y1="88" x2="128" y2="88" stroke="#3a2820" stroke-width="3.6"/>
+        <polygon points="94,85 100,91 94,97 88,91" fill="#321f17"/>
+        <polygon points="146,85 152,91 146,97 140,91" fill="#321f17"/>
+        <g transform="translate(18,176) rotate(-10)">
+          <polygon points="4,22 46,22 39,34 11,34" fill="#efe0c2" stroke="#5a3a28" stroke-width="2.4" stroke-linejoin="round"/>
+          <polygon points="11,22 25,4 39,22" fill="#fbf6ea" stroke="#5a3a28" stroke-width="2.4" stroke-linejoin="round"/>
+        </g>
+      </g>
+    `;
+
     return `
       <svg class="pc-diorama-svg" viewBox="0 0 900 205" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         ${defs}
@@ -348,6 +380,7 @@
         ${midLayer}
         ${heroLayer}
         ${frontLayer}
+        ${otterGuide}
       </svg>
     `;
   }

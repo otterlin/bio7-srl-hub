@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="480" height="560" role="img" aria-label="摺紙風格阿特老師（Origami Teacher Otter）">
+  <defs>
+    <filter id="paperShadow" x="-15%" y="-10%" width="135%" height="135%">
+      <feDropShadow dx="3" dy="6" stdDeviation="4" flood-color="#5a3a28" flood-opacity="0.28"/>
+    </filter>
+    <filter id="foldShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="1.5" dy="2.5" stdDeviation="1.2" flood-color="#4a2c1d" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+
+  <!-- Ground paper shadow -->
+  <polygon points="56,254 120,242 184,254 156,266 84,266" fill="#5a3a28" opacity="0.18"/>
+
+  <!-- Folded Origami Tail (behind body, right side) -->
+  <g filter="url(#foldShadow)">
+    <polygon points="154,218 208,196 198,236 150,240" fill="#8b5a40" stroke="#5a3a28" stroke-width="2.4" stroke-linejoin="round"/>
+    <polygon points="154,218 208,196 178,224" fill="#a87354" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="178,224 208,196 198,236" fill="#734832" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Main Origami Teacher Otter Group -->
+  <g filter="url(#paperShadow)">
+    <!-- Folded Teal Explorer Vest / Body (faceted triangles) -->
+    <polygon points="74,150 120,138 166,150 184,244 120,254 56,244" fill="#2e8571" stroke="#5a3a28" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Left sunlit vest facet -->
+    <polygon points="74,150 100,192 56,244" fill="#46a38d" stroke="#5a3a28" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Right shaded vest facet -->
+    <polygon points="166,150 184,244 140,192" fill="#216858" stroke="#5a3a28" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Lower folded robe hem facets -->
+    <polygon points="56,244 100,192 120,254" fill="#35947e" stroke="#5a3a28" stroke-width="1.9" stroke-linejoin="round"/>
+    <polygon points="184,244 140,192 120,254" fill="#1e5e4f" stroke="#5a3a28" stroke-width="1.9" stroke-linejoin="round"/>
+
+    <!-- Cream Origami Shirt & Collar Diamond -->
+    <polygon points="100,150 120,144 140,150 144,228 120,242 96,228" fill="#f5e7cc" stroke="#5a3a28" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="100,150 120,186 96,228" fill="#fbf4e4" stroke="#5a3a28" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="140,150 144,228 120,186" fill="#e6d3b1" stroke="#5a3a28" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Folded Lapels -->
+    <polygon points="84,148 106,152 100,188 76,172" fill="#256f5e" stroke="#5a3a28" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="156,148 134,152 140,188 164,172" fill="#1b5447" stroke="#5a3a28" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Folded Terracotta Bowtie / Explorer Cravat -->
+    <polygon points="120,156 104,149 107,164" fill="#c9614a" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="120,156 136,149 133,164" fill="#a44834" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="120,152 125,156 120,161 115,156" fill="#e5a93c" stroke="#5a3a28" stroke-width="1.6"/>
+
+    <!-- Golden 4-Point Origami Star Badge -->
+    <g transform="translate(120,196)">
+      <polygon points="0,-16 5,-5 16,0 5,5 0,16 -5,5 -16,0 -5,-5" fill="#e5a93c" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="0,-16 5,-5 0,0 -5,-5" fill="#f5cf72"/>
+      <polygon points="16,0 5,5 0,0 5,-5" fill="#c78825"/>
+      <polygon points="0,16 -5,5 0,0 5,5" fill="#b3751c"/>
+    </g>
+
+    <!-- Folded Flipper Arms (left holding tiny origami paper boat / pointer, right folded) -->
+    <g filter="url(#foldShadow)">
+      <!-- Left origami arm -->
+      <polygon points="74,154 44,186 58,208 88,184" fill="#9c674a" stroke="#5a3a28" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="74,154 44,186 68,184" fill="#ba8563" stroke="#5a3a28" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Right origami arm -->
+      <polygon points="166,154 196,186 182,208 152,184" fill="#7c4e37" stroke="#5a3a28" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="166,154 196,186 172,184" fill="#966346" stroke="#5a3a28" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Folded Origami Feet -->
+    <polygon points="76,246 98,244 104,258 68,258" fill="#8b5a40" stroke="#5a3a28" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="142,244 164,246 172,258 136,258" fill="#734832" stroke="#5a3a28" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Cute Folded Pentagonal Otter Ears (low, rounded-fold sea-otter silhouette!) -->
+    <g>
+      <!-- Left folded otter ear -->
+      <polygon points="62,84 44,72 48,54 66,48 82,56" fill="#8d5b40" stroke="#5a3a28" stroke-width="2.6" stroke-linejoin="round"/>
+      <polygon points="48,54 66,48 64,66 44,72" fill="#a87354" stroke="#5a3a28" stroke-width="1.6" stroke-linejoin="round"/>
+      <polygon points="64,66 76,58 64,78 52,70" fill="#deb08a" stroke="#5a3a28" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- Right folded otter ear -->
+      <polygon points="178,84 196,72 192,54 174,48 158,56" fill="#734731" stroke="#5a3a28" stroke-width="2.6" stroke-linejoin="round"/>
+      <polygon points="192,54 174,48 176,66 196,72" fill="#8d5b40" stroke="#5a3a28" stroke-width="1.6" stroke-linejoin="round"/>
+      <polygon points="176,66 164,58 176,78 188,70" fill="#cca07a" stroke="#5a3a28" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Origami Faceted Otter Head (multi-plane geometric paper folds) -->
+    <g filter="url(#foldShadow)">
+      <!-- Base octagonal silhouette -->
+      <polygon points="120,34 162,48 182,88 172,130 120,148 68,130 58,88 78,48" fill="#a87354" stroke="#5a3a28" stroke-width="2.8" stroke-linejoin="round"/>
+      <!-- Crown sunlit top-left facets -->
+      <polygon points="120,34 78,48 120,76" fill="#c7926e" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="120,34 162,48 120,76" fill="#b37c5a" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Left temple sunlit facet -->
+      <polygon points="78,48 58,88 94,92 120,76" fill="#bd8764" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Right temple shaded facet -->
+      <polygon points="162,48 182,88 146,92 120,76" fill="#8f5d42" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Left cheek facet -->
+      <polygon points="58,88 68,130 96,124 94,92" fill="#a46e50" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Right cheek shaded facet -->
+      <polygon points="182,88 172,130 144,124 146,92" fill="#7c4e36" stroke="#5a3a28" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Cream folded muzzle diamond -->
+      <polygon points="120,94 152,112 144,136 120,148 96,136 88,112" fill="#f5e7cc" stroke="#5a3a28" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="120,94 88,112 120,124" fill="#fbf5e8" stroke="#5a3a28" stroke-width="1.4" stroke-linejoin="round"/>
+      <polygon points="120,94 152,112 120,124" fill="#ead8b7" stroke="#5a3a28" stroke-width="1.4" stroke-linejoin="round"/>
+      <polygon points="88,112 96,136 120,148 120,124" fill="#f1e1c2" stroke="#5a3a28" stroke-width="1.4" stroke-linejoin="round"/>
+      <polygon points="152,112 144,136 120,148 120,124" fill="#dec9a4" stroke="#5a3a28" stroke-width="1.4" stroke-linejoin="round"/>
+
+      <!-- Crisp lit-side paper edge highlight along upper-left crown -->
+      <polyline points="62,86 79,50 119,36" fill="none" stroke="#fbf6ea" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>
+
+      <!-- Origami Nose Triangle & Friendly Folded Smile + Whiskers -->
+      <polygon points="109,106 131,106 120,118" fill="#4a2c1d" stroke="#361e13" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="111,107 120,107 118,112" fill="#78503c" opacity="0.65"/>
+      <polyline points="108,128 120,134 132,128" fill="none" stroke="#5a3a28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="120" y1="118" x2="120" y2="133" stroke="#5a3a28" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Paper Whisker Creases -->
+      <line x1="72" y1="114" x2="94" y2="117" stroke="#5a3a28" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="74" y1="125" x2="95" y2="124" stroke="#5a3a28" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="168" y1="114" x2="146" y2="117" stroke="#5a3a28" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="166" y1="125" x2="145" y2="124" stroke="#5a3a28" stroke-width="1.8" stroke-linecap="round"/>
+
+      <!-- Teacher Otter's Iconic Hexagonal Origami Glasses & Bright Eyes -->
+      <g>
+        <!-- Left lens -->
+        <polygon points="75,85 88,76 106,78 112,92 103,104 83,104 74,94" fill="#fbf6ea" fill-opacity="0.48" stroke="#3a2820" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- Right lens -->
+        <polygon points="165,85 152,76 134,78 128,92 137,104 157,104 166,94" fill="#fbf6ea" fill-opacity="0.48" stroke="#3a2820" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- Bridge & temples -->
+        <line x1="112" y1="88" x2="128" y2="88" stroke="#3a2820" stroke-width="3.2"/>
+        <line x1="60" y1="88" x2="74" y2="89" stroke="#3a2820" stroke-width="2.8"/>
+        <line x1="180" y1="88" x2="166" y2="89" stroke="#3a2820" stroke-width="2.8"/>
+        <!-- Faceted diamond eyes -->
+        <polygon points="94,85 100,91 94,97 88,91" fill="#321f17"/>
+        <polygon points="92,88 95,88 93,91" fill="#fbf6ea"/>
+        <polygon points="146,85 152,91 146,97 140,91" fill="#321f17"/>
+        <polygon points="144,88 147,88 145,91" fill="#fbf6ea"/>
+        <!-- Diagonal lens sheen fold -->
+        <line x1="82" y1="81" x2="90" y2="89" stroke="#fbf6ea" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+        <line x1="138" y1="81" x2="146" y2="89" stroke="#fbf6ea" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+      </g>
+    </g>
+
+    <!-- Cute Folded Origami Paper Boat Hat / Companion Badge tucked beside left paw -->
+    <g transform="translate(18,176) rotate(-10)" filter="url(#foldShadow)">
+      <polygon points="4,22 46,22 39,34 11,34" fill="#efe0c2" stroke="#5a3a28" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="11,22 25,4 39,22" fill="#fbf6ea" stroke="#5a3a28" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="25,4 39,22 25,22" fill="#dfccb0" stroke="#5a3a28" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="25,22 46,22 39,34 25,34" fill="#d8c29a" stroke="#5a3a28" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
