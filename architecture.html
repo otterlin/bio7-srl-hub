@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏛️ 系統架構說明書｜國中自然自主學習四學模式數位教學島嶼</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --card: rgba(18, 28, 50, 0.94);
+      --border: rgba(148, 163, 184, 0.25);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-soft: #fde68a;
+      --emerald: #34d399;
+      --cyan: #38bdf8;
+      --purple: #c084fc;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 88% 8%, rgba(245, 158, 11, 0.13) 0%, transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 56px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 18px 16px 40px; }
+
+    /* Unified Cross-Island Return Nav */
+    .island-nav { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .island-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 13px; border-radius: 999px; text-decoration: none;
+      font-size: 0.82rem; font-weight: 800;
+      border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.84); transition: all 0.15s;
+    }
+    .island-link:hover { border-color: var(--cyan); color: #fff; transform: translateY(-1px); }
+    .island-link.active {
+      background: linear-gradient(135deg, #0284c7, #6366f1); border-color: transparent; color: #fff;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 58, 138, 0.72), rgba(16, 46, 42, 0.88));
+      border: 1.5px solid rgba(56, 189, 248, 0.48); border-radius: 22px;
+      padding: 26px 28px; margin-bottom: 18px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
+    }
+    .hero-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #bae6fd; font-size: 0.78rem; font-weight: 800; margin-bottom: 8px;
+    }
+    .hero h1 { font-size: 1.78rem; color: #fff; margin-bottom: 8px; }
+    .hero p { font-size: 0.93rem; color: #cbd5e1; max-width: 860px; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 16px;
+    }
+    .kpi {
+      background: rgba(7, 13, 26, 0.75); border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px; padding: 12px 14px; text-align: center;
+    }
+    .kpi b { display: block; font-size: 1.35rem; color: var(--gold-soft); }
+    .kpi span { font-size: 0.76rem; color: #cbd5e1; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px;
+      border-radius: 10px; font-size: 0.84rem; font-weight: 800; text-decoration: none;
+      border: none; cursor: pointer; font-family: inherit; transition: transform 0.14s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.cyan { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; }
+    .btn.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #1c1002; }
+    .btn.emerald { background: linear-gradient(135deg, #34d399, #059669); color: #022c22; }
+    .btn.outline { background: rgba(255, 255, 255, 0.06); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.38); }
+
+    /* Interactive Section Tabs */
+    .tab-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+      padding: 10px; border-radius: 16px;
+    }
+    .tab-btn {
+      flex: 1 1 180px; padding: 10px 12px; border-radius: 11px; border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(255, 255, 255, 0.03); color: #cbd5e1; font-size: 0.85rem; font-weight: 800;
+      cursor: pointer; font-family: inherit; transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--cyan); color: #fff; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2563eb, #4f46e5); border-color: transparent; color: #fff;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+    }
+    .pane { display: none; flex-direction: column; gap: 16px; }
+    .pane.active { display: flex; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px;
+    }
+    .card h2 {
+      font-size: 1.18rem; color: #fff; margin-bottom: 12px;
+      padding-bottom: 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .card h3 { font-size: 0.98rem; color: var(--gold-soft); margin: 12px 0 6px; }
+    .card p { font-size: 0.89rem; color: #cbd5e1; margin-bottom: 8px; }
+
+    /* Visual Architecture Diagram Layers */
+    .arch-layer {
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; position: relative;
+    }
+    .arch-layer.l1 { background: rgba(56, 189, 248, 0.1); border: 1.5px solid rgba(56, 189, 248, 0.45); }
+    .arch-layer.l2 { background: rgba(245, 158, 11, 0.1); border: 1.5px solid rgba(245, 158, 11, 0.45); }
+    .arch-layer.l3 { background: rgba(52, 211, 153, 0.1); border: 1.5px solid rgba(52, 211, 153, 0.45); }
+    .arch-layer.l4 { background: rgba(192, 132, 252, 0.1); border: 1.5px solid rgba(192, 132, 252, 0.45); }
+    .layer-title { font-size: 0.84rem; font-weight: 900; letter-spacing: 0.3px; margin-bottom: 10px; color: #fff; }
+    .node-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .node {
+      background: rgba(7, 13, 26, 0.84); border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 12px; padding: 11px 13px; text-decoration: none; color: #f8fafc;
+      display: flex; flex-direction: column; gap: 4px; transition: transform 0.14s, border-color 0.14s;
+    }
+    .node:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .node b { font-size: 0.9rem; color: #fff; }
+    .node small { font-size: 0.77rem; color: #94a3b8; }
+    .node .pill {
+      align-self: flex-start; font-size: 0.7rem; font-weight: 800; padding: 2px 8px;
+      border-radius: 999px; background: rgba(56, 189, 248, 0.18); color: #bae6fd; margin-top: 2px;
+    }
+    .flow-arrow { text-align: center; font-size: 0.82rem; font-weight: 800; color: var(--gold-soft); margin: -4px 0 8px; }
+
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+    .spec-table th, .spec-table td { border: 1px solid rgba(148, 163, 184, 0.25); padding: 9px 11px; text-align: left; }
+    .spec-table th { background: rgba(30, 41, 59, 0.9); color: #fde68a; }
+    .spec-table td { color: #e2e8f0; }
+
+    .step-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+    .step-box {
+      background: rgba(7, 13, 26, 0.82); border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px; padding: 12px 10px; text-align: center;
+    }
+    .step-num { font-size: 0.72rem; font-weight: 900; color: var(--gold-soft); margin-bottom: 4px; }
+    .step-box b { display: block; font-size: 0.84rem; color: #fff; margin-bottom: 4px; }
+    .step-box small { font-size: 0.74rem; color: #94a3b8; }
+
+    .code-tree {
+      background: #040914; border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 12px;
+      padding: 14px 16px; font-family: Consolas, "Courier New", monospace; font-size: 0.8rem;
+      color: #a7f3d0; overflow-x: auto; white-space: pre; line-height: 1.55;
+    }
+
+    .site-footer {
+      margin-top: 32px; padding-top: 16px; text-align: center;
+      font-size: 0.82rem; color: var(--muted); border-top: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .step-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="island-nav" id="island-return-nav" aria-label="自然科教學島嶼切換">
+      <a class="island-link" href="https://otterlin.github.io/bio7-srl-hub/">🧬 國中生物總入口</a>
+      <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/">⚛️ 國中理化總入口</a>
+      <a class="island-link" href="https://otterlin.github.io/earth-srl-hub/">🌍 地球科學總入口</a>
+      <a class="island-link" href="https://otterlin.github.io/maker-srl-hub/">🛠️ 創客課程</a>
+      <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/sim-lab/">🔬 互動模擬</a>
+      <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/slides/">🖥️ 互動簡報</a>
+      <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/literacy/">🧩 素養＆40題模擬</a>
+      <a class="island-link" href="https://otterlin.github.io/bio7-srl-hub/history/">📜 科學史探索館</a>
+      <a class="island-link active" href="./architecture.html">🏛️ 系統架構說明書</a>
+    </nav>
+
+    <header class="hero">
+      <span class="hero-tag">🏛️ SYSTEM ARCHITECTURE v2.1｜Zero-Fetch Static Micro-Frontend × Google Workspace Serverless</span>
+      <h1>🏛️ 國中自然自主學習數位教學島嶼 — 全站系統架構說明書</h1>
+      <p>涵蓋臺灣 108 課綱翰林版國中自然六冊（生物・理化・地科）與創客數位製造四大支柱，採「零外部依賴靜態微前端 ＋ 雙軌 OMR／掃碼評量 ＋ 教師專屬 Google Sheet 無伺服器後端 ＋ Git Data API 原子部署」架構設計。</p>
+      <div class="kpi-grid">
+        <div class="kpi"><b>59 單元</b><span>四大支柱 100% AI 彩漫</span></div>
+        <div class="kpi"><b>6 大引擎</b><span>模擬・簡報・OMR・素養・科學史・彩漫</span></div>
+        <div class="kpi"><b>50 本經典</b><span>科學史 150 問答 × 150 判斷題</span></div>
+        <div class="kpi"><b>1,497 題</b><span>59 素養 ＋ 33 章 40 題會考模擬</span></div>
+        <div class="kpi"><b>Zero-Fetch</b><span>WebView／離線／GitHub 全相容</span></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn cyan" href="https://github.com/otterlin/bio7-srl-hub/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener">📄 檢視 GitHub Markdown 版（含 Mermaid 圖）</a>
+        <a class="btn gold" href="./ARCHITECTURE.md" download="ARCHITECTURE.md">⬇️ 下載 ARCHITECTURE.md</a>
+        <a class="btn emerald" href="https://github.com/otterlin/bio7-srl-hub/blob/main/HANDOFF.md" target="_blank" rel="noopener">📋 檢視專案交接總表 HANDOFF.md</a>
+        <a class="btn outline" href="https://otterlin.github.io/reaction-lesson-hub/downloads/science-srl-lesson-kit.zip">🧰 下載自動化技能包 v2.0 ZIP</a>
+      </div>
+    </header>
+
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-pane="topo" type="button">🗺️ 1. 微前端跨島拓撲架構</button>
+      <button class="tab-btn" data-pane="omr" type="button">📷 2. 6/7-Bit OMR 與雙軌評量</button>
+      <button class="tab-btn" data-pane="cloud" type="button">☁️ 3. 無伺服器 GAS 雲端架構</button>
+      <button class="tab-btn" data-pane="comics" type="button">🎨 4. 科學史 50 書與彩漫排程</button>
+      <button class="tab-btn" data-pane="cicd" type="button">🚀 5. 品管驗證與原子部署 CI/CD</button>
+    </div>
+
+    <!-- PANE 1: TOPOLOGY -->
+    <section class="pane active" id="pane-topo">
+      <div class="card">
+        <h2>🗺️ 全站四層微前端拓撲架構（點擊任一節點可直接開啟線上站點）</h2>
+
+        <div class="arch-layer l1">
+          <div class="layer-title">Layer 1｜🏝️ 四大領域總入口樞紐（統一 #island-return-nav 跨島互連 ＋ 學生／教師公開課雙模式）</div>
+          <div class="node-grid">
+            <a class="node" href="https://otterlin.github.io/bio7-srl-hub/" target="_blank">
+              <b>🧬 bio7-srl-hub（國中生物）</b>
+              <small>翰林七上 15 ＋ 七下 19 ＝ 34 單元（#01–#36）</small>
+              <span class="pill">otterlin/bio7-srl-hub</span>
+            </a>
+            <a class="node" href="https://otterlin.github.io/phychem-srl-hub/" target="_blank">
+              <b>⚛️ phychem-srl-hub（國中理化）</b>
+              <small>翰林第三～六冊全滿貫 ＝ 16 單元（#37–#50）</small>
+              <span class="pill">otterlin/phychem-srl-hub</span>
+            </a>
+            <a class="node" href="https://otterlin.github.io/earth-srl-hub/" target="_blank">
+              <b>🌍 earth-srl-hub（地球科學）</b>
+              <small>九上 Ch5–7 ＋ 九下 Ch3–4 ＝ 5 單元（#51–#55）</small>
+              <span class="pill">otterlin/earth-srl-hub</span>
+            </a>
+            <a class="node" href="https://otterlin.github.io/maker-srl-hub/" target="_blank">
+              <b>🛠️ maker-srl-hub（創客科技）</b>
+              <small>3D 列印・雷射切割・Onshape 3D／雷切 ＝ 4 專題（#56–#59）</small>
+              <span class="pill">otterlin/maker-srl-hub</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="flow-arrow">▼ 統一參數傳遞（?unit=&lt;slug&gt; ｜ ?api=&lt;GAS_URL&gt;） ▼</div>
+
+        <div class="arch-layer l2">
+          <div class="layer-title">Layer 2｜⚙️ 六大跨領域共享教學與評量引擎（100% Zero-Fetch 純靜態 JS 封裝）</div>
+          <div class="node-grid">
+            <a class="node" href="https://otterlin.github.io/phychem-srl-hub/sim-lab/" target="_blank">
+              <b>🔬 59 單元互動原理模擬室</b>
+              <small>HTML5 Canvas 即時動畫（5 模組零外部依賴）</small>
+            </a>
+            <a class="node" href="https://otterlin.github.io/phychem-srl-hub/slides/" target="_blank">
+              <b>🖥️ 59 單元互動網頁簡報</b>
+              <small>定標・四學計時・迷思翻牌・內嵌模擬・現場畫筆</small>
+            </a>
+            <a class="node" href="https://otterlin.github.io/bio7-srl-hub/omr-scanner/" target="_blank">
+              <b>📷 6-Bit 十分鐘 OMR 讀卡系統</b>
+              <small>118 份 1p 測驗與解答 PDF ＋ 鏡頭讀卡 ＋ 手機掃碼</small>
+            </a>
+            <a class="node" href="https://otterlin.github.io/phychem-srl-hub/literacy/" target="_blank">
+              <b>🧩 素養題＆33章 40 題模擬館</b>
+              <small>1,497 題 PISA 三向度 ＋ 184 份 PDF ＋ 7-Bit OMR</small>
+            </a>
+            <a class="node" href="https://otterlin.github.io/bio7-srl-hub/history/" target="_blank">
+              <b>📜 科學史探索館（50 經典）</b>
+              <small>物理15・化學7・生物18・地科10 ＋ 50 頁理論彩漫牆</small>
+            </a>
+            <a class="node" href="https://otterlin.github.io/bio7-inquiry-comics/" target="_blank">
+              <b>📖 皮倫特星球探究對話彩漫</b>
+              <small>8 單元 × 8 頁深度探究（64 頁連載版＋2 頁精華版）</small>
+            </a>
+          </div>
+        </div>
+
+        <div class="flow-arrow">▼ 雙軌評量與探究數據即時回傳 ▼</div>
+
+        <div class="arch-layer l3">
+          <div class="layer-title">Layer 3｜📦 59 單元標準旗艦套件（每單元一致規格：互動實驗室 ＋ 公開課入口網 ＋ 零溢頁 PDF）</div>
+          <div class="node-grid">
+            <div class="node"><b>🧪 &lt;slug&gt;-lab/ 學生實驗室</b><small>5 次實測登錄 ＋ 3 關因果排序 ＋ 8 格深色 SVG 填圖與錯題統計</small></div>
+            <div class="node"><b>📋 &lt;slug&gt;-lesson-hub/ 公開課網</b><small>說觀議課文件下載 ＋ 線上議課牆 ＋ 教師免設定 QR 派發</small></div>
+            <div class="node"><b>📄 Word COM 嚴格零溢頁紙本</b><small>簽到單 1p ・ AI 日系彩漫雙面學習單 2p ・ 十分鐘測驗卷 1p</small></div>
+          </div>
+        </div>
+
+        <div class="flow-arrow">▼ JSON POST（mode: no-cors）＋ GET ?action=summary ▼</div>
+
+        <div class="arch-layer l4">
+          <div class="layer-title">Layer 4｜☁️ 教師專屬無伺服器雲端資料層（Google Apps Script × Google Sheets）</div>
+          <div class="node-grid">
+            <div class="node"><b>⚙️ 四工作表統一 Code.gs</b><small>無需自建主機、零個資外洩風險，教師完全自主保有試算表</small></div>
+            <div class="node"><b>📊 自動彙整全班迷思診斷</b><small>作答明細・各題誘答統計・個人／PISA 能力分析・班級達標總覽</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANE 2: OMR & ZERO-FETCH -->
+    <section class="pane" id="pane-omr">
+      <div class="card">
+        <h2>📷 6-Bit / 7-Bit OMR 光學讀卡系統與 Zero-Fetch 容錯架構</h2>
+        <p>為兼顧教室「無平板紙本畫卡」與「生生用平板手機掃碼」雙情境，全站建置兩套純前端 Canvas 光學讀卡引擎（無需安裝 App 或伺服端影像辨識）：</p>
+        <table class="spec-table">
+          <thead>
+            <tr><th>子系統</th><th>條碼編碼與永久主鍵</th><th>幾何定位與防呆演算法</th><th>PDF 與題庫規模</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>十分鐘測驗讀卡</b><br><code>omr-scanner/</code></td>
+              <td><b>6-Bit 單元碼</b>（<code>32,16,8,4,2,1</code>，永久鎖定 <code>#01–#59</code>，預留 <code>#60–#63</code>）</td>
+              <td>四角黑定位塊 ＋ Homography 透視校正；第 6 位元（+32）設於舊卡空白座標 <code>(1135,235)</code>，<b>100% 向下相容舊紙本卡</b></td>
+              <td>59 單元 × 2 份（卷＋解）＝ <b>118 份嚴格 1p A4 PDF</b></td>
+            </tr>
+            <tr>
+              <td><b>素養＆40題模擬讀卡</b><br><code>literacy/omr.html</code></td>
+              <td><b>7-Bit 雙模式碼</b>（<code>bit 0</code>：0＝素養 / 1＝40題模擬；<code>bit 1..6</code> 卷號 1–63）</td>
+              <td>自動依外框長寬比判別「3 題橫條素養卡」或「40 題全頁答案卡」，輸出 PISA EP／ID／ED 三向度達成率</td>
+              <td>59 單元素養（118 份 2p）＋ 33 章 40 題模擬（66 份）＝ <b>184 份 PDF</b></td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>🛡️ Zero-Fetch 零外部請求設計（徹底根除 LINE / WebView / file:// 解析錯誤）</h3>
+        <p>全站大型題庫皆編譯為標準 JS 靜態資料包（<code>catalog_data.js</code>、<code>phy/chem/bio/earth_history_data.js</code>、<code>data_8p_scripts.js</code>），透過 <code>&lt;script src="..."&gt;</code> 同步掛載，搭配 <code>getAssetBase()</code> 與 GitHub Pages 絕對 HTTPS 保底網址，確保在手機內建瀏覽器或離線開啟均 100% 正常運作。</p>
+      </div>
+    </section>
+
+    <!-- PANE 3: CLOUD GAS -->
+    <section class="pane" id="pane-cloud">
+      <div class="card">
+        <h2>☁️ 免伺服器 Google Apps Script（GAS）統一後端架構</h2>
+        <p>所有評量模組皆遵循相同的「<strong>教師貼上 /exec 網址 → 產生含 <code>?api=</code> 參數之學生掃碼 QR → 學生免設定自動寫入 4 張工作表</strong>」標準協定：</p>
+        <table class="spec-table">
+          <thead>
+            <tr><th>GAS 後端檔案</th><th>對應模組</th><th>自動建立與重算之 4 張工作表</th><th>即時摘要 API</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a style="color:#93c5fd;" href="https://otterlin.github.io/bio7-srl-hub/omr-scanner/Code.gs" target="_blank">omr-scanner/Code.gs</a></td><td>59 單元十分鐘測驗＋6-Bit OMR</td><td>測驗作答明細・各題錯題與誘答統計・學生診斷與個人表現・班級單元達標總覽</td><td><code>?action=ping</code></td></tr>
+            <tr><td><a style="color:#93c5fd;" href="https://otterlin.github.io/phychem-srl-hub/literacy/Code.gs" target="_blank">literacy/Code.gs</a></td><td>59 素養題＋33 章 40 題模擬</td><td>素養與模擬考作答明細・各題錯題與誘答診斷・PISA 素養三向度能力分析・班級章節達標總覽</td><td><code>?action=ping</code></td></tr>
+            <tr><td><a style="color:#93c5fd;" href="https://otterlin.github.io/bio7-srl-hub/history/Code.gs" target="_blank">history/Code.gs</a></td><td>科學史探索館 50 經典＋10 題挑戰</td><td>科學史作答明細・50 書概念理解統計（含🔴高度迷思警示）・學生探索進度總表・四大學科達標總覽</td><td><code>?action=ping / summary</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PANE 4: HISTORY & COMICS -->
+    <section class="pane" id="pane-comics">
+      <div class="card">
+        <h2>🎨 科學史 50 本經典與兩大 AI 彩漫自動化產線架構</h2>
+        <p>全站目前已完成 <strong>59 / 59 單元（100%）雙面學習單 AI 日系彩漫</strong>，並持續以「單次出圖省配額（Single-Shot Quota Rule）＋ 逐頁視覺檢核 ＋ 原子部署 ＋ 自動排程接力」推進兩大長篇彩漫系列：</p>
+        <table class="spec-table">
+          <thead>
+            <tr><th>彩漫系列</th><th>規格與目標頁數</th><th>目前進度</th><th>自動排程接力計畫</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>📖 皮倫特星球 8 頁深度探究對話彩漫</b><br><a style="color:#fbcfe8;" href="https://otterlin.github.io/bio7-inquiry-comics/" target="_blank">bio7-inquiry-comics/</a></td>
+              <td>自然 1 上前兩章 8 單元 × 8 頁＝<b>64 頁（256 格）</b>，四角色性格鎖定</td>
+              <td><b>61 / 64（95.3%）</b><br>1-1～2-3 全完封，僅剩 <code>Ch2-4 P05/P07/P08</code></td>
+              <td><b>2026-12-30 11:27</b> 每週配額重置後自動完封 <code>64/64</code> ＋ 編譯 64 頁全彩 PDF</td>
+            </tr>
+            <tr>
+              <td><b>📜 科學史「理論形成 4 格彩漫」</b><br><a style="color:#fde68a;" href="https://otterlin.github.io/bio7-srl-hub/history/?view=comics" target="_blank">history/?view=comics</a></td>
+              <td>物理15・化學7・生物18・地科10＝<b>50 頁（200 格）</b>，每頁「迷思→實驗→頓悟→現代課本」</td>
+              <td><b>50/50 頁分鏡 100% 上線</b><br>全彩 PNG <code>0/50</code> 待首批啟動</td>
+              <td><b>2026-12-30 11:55</b> 緊接啟動 Wave H1（生物10）→ H2→H3→H4→H5（每批 10 頁）完封 <code>50/50</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PANE 5: CI/CD & DIRECTORY -->
+    <section class="pane" id="pane-cicd">
+      <div class="card">
+        <h2>🚀 品管驗證與免 Git 原子部署管線（CI/CD Pipeline）</h2>
+        <div class="step-row">
+          <div class="step-box"><div class="step-num">STEP 1</div><b>本機產製</b><small>Python 腳本產出 HTML/JS/Word/PDF/PNG</small></div>
+          <div class="step-box"><div class="step-num">STEP 2</div><b>嚴格品管</b><small>node --check 零錯・Word COM 嚴格頁數・視覺檢核</small></div>
+          <div class="step-box"><div class="step-num">STEP 3</div><b>原子提交</b><small>Git Data API 單一 commit（blobs→trees→refs）</small></div>
+          <div class="step-box"><div class="step-num">STEP 4</div><b>建置輪詢</b><small>gh api 監控 Actions 確認 conclusion=success</small></div>
+          <div class="step-box"><div class="step-num">STEP 5</div><b>即時驗收</b><small>帶 ?v=timestamp 破快取實測全端點 HTTP 200</small></div>
+          <div class="step-box"><div class="step-num">STEP 6</div><b>交接同步</b><small>強制更新 HANDOFF.md 統計、Commit SHA 與日誌</small></div>
+        </div>
+        <h3>📂 本機工作區關鍵目錄地圖</h3>
+        <div class="code-tree">d:\教學島嶼\自主學習教案\
+├── AGENTS.md                                       # 工作區常駐規範（強制同步 HANDOFF.md）
+├── ARCHITECTURE.md                                 # 📘 本系統架構說明書（GitHub Markdown 完整版）
+├── HANDOFF.md                                      # 📋 專案即時交接總表、59 單元對照與變更日誌
+├── 科學史理論形成彩漫_50書課本對齊腳本與排程總表.md # 🎨 50 本科學史彩漫對齊表與 Wave H1–H5 排程
+├── bio7-srl-hub\                                   # 🧬 生物總入口 + omr-scanner/ + history/ + architecture.html
+├── phychem-srl-hub\                                # ⚛️ 理化總入口 + sim-lab/ + slides/ + literacy/
+├── earth-srl-hub\                                  # 🌍 地球科學總入口 + 5 單元子目錄
+├── maker-srl-hub\                                  # 🛠️ 創客課程總入口 + 4 專題子目錄
+└── .agents\skills\science-srl-lesson-kit\          # 🧰 可重用公開課教案自動化技能包 v2.0</div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>🏛️ 國中自然自主學習四學模式數位教學島嶼｜系統架構說明書（v2.1・2026-12-28）</div>
+      <div style="margin-top:6px; color:#cbd5e1; font-weight:700;">作者：臺中市大雅國中林永祥老師｜信箱：9502@tyjh.tc.edu.tw</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-pane');
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('active', p.id === 'pane-' + target));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
