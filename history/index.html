@@ -525,6 +525,7 @@
         <button class="subj-btn" data-subj="earth" type="button">🌏 地科 10 本（30 題）</button>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn purple" href="./science_history_50_comics.pdf" download="科學史50經典_摺紙阿特老師理論形成彩漫全集(50頁).pdf">📥 下載全 50 本彩漫 PDF（51 頁）</a>
         <button class="btn gold" id="btnStartChallenge" type="button">🏆 隨機 10 題跨時代大挑戰</button>
         <button class="btn outline sm" id="btnResetProgress" type="button" title="清除本機作答紀錄">🔄 重設紀錄</button>
       </div>
@@ -950,10 +951,13 @@
             <div class="comic-wave-banner">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
                 <div>
-                  <div style="font-size:0.78rem; font-weight:800; color:var(--gold-soft);">🎨 全 50 書「科學家發現理論 × 理論形成 4 格全彩漫畫」自動繪製排程看板</div>
-                  <div style="font-size:1.06rem; font-weight:900; color:#fff;">全彩完稿進度：${readyTotal} / ${COMICS_BUNDLE.total} 頁（全 50 頁分鏡腳本 100% 就緒｜2026-12-30 起分 5 批自動完封！）</div>
+                  <div style="font-size:0.78rem; font-weight:800; color:var(--gold-soft);">🎨 全 50 書「摺紙阿特老師時空導覽 × 理論形成 4 格全彩漫畫」經典藝廊</div>
+                  <div style="font-size:1.06rem; font-weight:900; color:#fff;">${readyTotal === COMICS_BUNDLE.total ? '🏆 終極大滿貫完封：50 / 50 頁全彩上線（物理 15・化學 7・生物 18・地科 10｜100% 對齊翰林課本！）' : `全彩完稿進度：${readyTotal} / ${COMICS_BUNDLE.total} 頁（全 50 頁分鏡腳本 100% 就緒！）`}</div>
                 </div>
-                <span class="score-chip ${readyTotal === COMICS_BUNDLE.total ? 'done' : ''}">⏰ 排程啟動：${esc(COMICS_BUNDLE.scheduleStart || '2026-12-30')}</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <span class="score-chip ${readyTotal === COMICS_BUNDLE.total ? 'done' : ''}">${readyTotal === COMICS_BUNDLE.total ? '🏆 50 / 50 完封' : `⏰ 排程啟動：${esc(COMICS_BUNDLE.scheduleStart || '2026-12-30')}`}</span>
+                  <a class="btn gold sm" href="./science_history_50_comics.pdf" download="科學史50經典_摺紙阿特老師理論形成彩漫全集(50頁).pdf">📥 下載全 50 本全彩 PDF（51 頁）</a>
+                </div>
               </div>
               <div class="wave-chips" id="waveChipsRow">
                 <button class="wave-chip ${state.waveFilter === 'all' ? 'active' : ''}" data-wave="all" type="button">📚 全部 5 批 (50 頁)</button>
