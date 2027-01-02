@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>👨‍🏫 教師公開授課與備課專屬入口｜國中生物自主學習數位教學島嶼（34 單元）</title>
+  <style>
+    :root {
+      --bg: #060b17;
+      --card: rgba(18, 28, 48, 0.94);
+      --border: rgba(148, 163, 184, 0.25);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --blue: #2563eb;
+      --green: #4ade80;
+      --amber: #facc15;
+      --purple: #c084fc;
+      --rose: #fb7185;
+      --teal: #2dd4bf;
+      --orange: #fb923c;
+      --emerald: #34d399;
+      --indigo: #818cf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 5%, rgba(99, 102, 241, 0.16) 0%, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 56px;
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 20px 18px 40px; }
+
+    /* Dual-Portal Top Switch Strip */
+    .dual-gate {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;
+    }
+    @media (max-width: 720px) { .dual-gate { grid-template-columns: 1fr; } }
+    .portal-tab {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 16px; border-radius: 16px; text-decoration: none;
+      border: 1.5px solid var(--border); background: rgba(15, 23, 42, 0.85);
+      color: #cbd5e1; transition: all 0.16s;
+    }
+    .portal-tab:hover { border-color: var(--cyan); transform: translateY(-1px); color: #fff; }
+    .portal-tab.active-teacher {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.92), rgba(14, 116, 144, 0.82));
+      border-color: #38bdf8; color: #fff;
+      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.25);
+    }
+    .portal-badge {
+      padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 900;
+      background: rgba(255, 255, 255, 0.14); color: #fff; white-space: nowrap;
+    }
+
+    /* PIN Security Gate */
+    .pin-gate-wrap {
+      max-width: 520px; margin: 38px auto; background: var(--card);
+      border: 2px solid rgba(56, 189, 248, 0.55); border-radius: 22px;
+      padding: 28px 26px; text-align: center;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.65);
+    }
+    .pin-gate-wrap h1 { font-size: 1.45rem; color: #fff; margin: 8px 0; }
+    .pin-gate-wrap p { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 16px; }
+    .pin-input-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+    .pin-input {
+      width: 190px; text-align: center; letter-spacing: 8px; font-size: 1.5rem; font-weight: 900;
+      background: #050a14; color: #7dd3fc; border: 2px solid rgba(56, 189, 248, 0.55);
+      border-radius: 12px; padding: 10px 14px; font-family: inherit; outline: none;
+    }
+    .pin-input:focus { border-color: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2); }
+    .pin-err { color: #fda4af; font-size: 0.84rem; font-weight: 800; min-height: 22px; margin-bottom: 8px; }
+
+    /* Workspace (Hidden until PIN verified) */
+    #teacherWorkspace { display: none; }
+    #teacherWorkspace.unlocked { display: block; }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 58, 138, 0.9));
+      border: 1px solid rgba(56, 189, 248, 0.48); border-radius: 20px;
+      padding: 20px 24px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+    }
+    .hero h1 { font-size: 1.52rem; color: #fff; margin: 4px 0; }
+    .hero p { font-size: 0.88rem; color: #cbd5e1; max-width: 720px; }
+
+    .control-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 860px) { .control-grid { grid-template-columns: 1fr; } }
+    .panel-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .panel-card h2 { font-size: 1rem; color: #7dd3fc; display: flex; align-items: center; gap: 6px; }
+
+    .cloud-input {
+      flex: 1; min-width: 240px; background: #070d1a; border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 10px; color: #fff; padding: 9px 12px; font-size: 0.86rem; font-family: inherit; outline: none;
+    }
+    .cloud-input:focus { border-color: var(--green); }
+
+    .tools-strip {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+      background: rgba(15, 23, 42, 0.82); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; align-items: center;
+    }
+
+    .filter-group-wrap {
+      display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;
+      background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 14px;
+    }
+    .filter-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .filter-btn {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1; padding: 6px 13px; border-radius: 999px; font-size: 0.81rem;
+      font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.14s;
+    }
+    .filter-btn:hover { border-color: var(--cyan); color: #fff; }
+    .filter-btn.active { background: linear-gradient(135deg, #0ea5e9, #6366f1); border-color: transparent; color: #fff; }
+    .filter-btn.active-g7b { background: linear-gradient(135deg, #16a34a, #0d9488); border-color: transparent; color: #fff; }
+    .unit-search-inp {
+      flex: 1; min-width: 220px; background: #070d1a; border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 999px; color: #fff; padding: 8px 14px; font-size: 0.86rem; font-family: inherit; outline: none;
+    }
+
+    .units-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    @media (max-width: 900px) { .units-grid { grid-template-columns: 1fr; } }
+    .t-card {
+      background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--cyan);
+      border-radius: 16px; padding: 15px 16px; display: flex; flex-direction: column; gap: 9px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .t-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .t-chap {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 2px 9px;
+      border-radius: 999px; background: rgba(56, 189, 248, 0.16); color: #7dd3fc; margin-bottom: 3px;
+    }
+    .t-card h3 { font-size: 1.06rem; color: #fff; }
+    .t-group {
+      background: rgba(8, 15, 30, 0.72); border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px; padding: 8px 10px;
+    }
+    .t-group-lbl { font-size: 0.72rem; font-weight: 800; color: #94a3b8; margin-bottom: 6px; }
+    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 9px;
+      text-decoration: none; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+      border: 1px solid transparent; font-family: inherit; transition: all 0.14s;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn.sky { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; }
+    .btn.emerald { background: linear-gradient(135deg, #34d399, #059669); color: #022c22; }
+    .btn.teal { background: linear-gradient(135deg, #2dd4bf, #0d9488); color: #042f2e; }
+    .btn.amber { background: linear-gradient(135deg, #facc15, #ea580c); color: #1c1002; }
+    .btn.purple { background: linear-gradient(135deg, #c084fc, #7c3aed); color: #fff; }
+    .btn.rose { background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; }
+    .btn.outline { background: rgba(255, 255, 255, 0.06); color: #f8fafc; border-color: rgba(255, 255, 255, 0.2); }
+    .btn.sm { padding: 5px 9px; font-size: 0.74rem; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(4, 9, 20, 0.92); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; z-index: 10050; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .qr-modal {
+      background: #0f172a; border: 2px solid var(--cyan); border-radius: 22px;
+      padding: 24px 28px; text-align: center; max-width: 480px; width: 100%;
+    }
+    .qr-modal img { width: 260px; height: 260px; background: #fff; padding: 10px; border-radius: 14px; margin: 12px 0; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Dual-Portal Navigation Strip -->
+  <nav class="dual-gate" aria-label="學生與教師雙入口區隔">
+    <a class="portal-tab" href="./index.html?portal=student">
+      <div>
+        <div style="font-size:1rem; font-weight:900; color:#86efac;">🎒 學生自主學習入口</div>
+        <div style="font-size:0.76rem; color:#94a3b8;">純淨無解答版・5步自主學習路徑・學習護照與錯題間隔複習</div>
+      </div>
+      <span class="portal-badge" style="background:rgba(34,197,94,0.22);color:#86efac;">切換學生端 ↗</span>
+    </a>
+    <div class="portal-tab active-teacher">
+      <div>
+        <div style="font-size:1rem; font-weight:900; color:#fff;">👨‍🏫 教師公開授課與備課入口（獨立專屬頁）</div>
+        <div style="font-size:0.76rem; color:#bae6fd;">PPTX・教師解答 PDF・OMR 讀卡・Google Sheet 派發與觀課管理</div>
+      </div>
+      <span class="portal-badge">目前所在</span>
+    </div>
+  </nav>
+
+  <!-- PIN Security Gate (Shown when locked — ZERO answers/admin rendered in DOM!) -->
+  <section id="pinGate" class="pin-gate-wrap" aria-label="教師身分驗證">
+    <div style="font-size:2.4rem;">🔒</div>
+    <h1>教師公開授課與備課入口驗證</h1>
+    <p>本頁面包含全 34 單元 <strong>PPTX 簡報、學習單與測驗卷參考解答 PDF、OMR 讀卡管理與 Google Sheet 後台</strong>。<br/>為維護評量公平與學生隱私，請輸入 4 位數教師 PIN 碼解鎖（驗證後將同步解鎖本工作階段全站 34 座實驗室看板）。</p>
+    <div class="pin-input-row">
+      <input type="password" id="pinInput" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••" autocomplete="off" />
+      <button type="button" class="btn sky" id="pinUnlockBtn" style="padding:10px 22px; font-size:0.95rem;">🔓 驗證解鎖</button>
+    </div>
+    <div class="pin-err" id="pinErr"></div>
+    <div style="margin-top:12px;">
+      <a class="btn outline" href="./index.html?portal=student">🎒 我是學生，返回純淨學生自主學習入口</a>
+    </div>
+  </section>
+
+  <!-- Teacher Workspace (Only populated after PIN verified!) -->
+  <main id="teacherWorkspace">
+    <header class="hero">
+      <div>
+        <span style="display:inline-block;padding:3px 11px;border-radius:999px;background:rgba(74,222,128,0.2);border:1px solid #4ade80;color:#86efac;font-size:0.76rem;font-weight:800;margin-bottom:6px;">✅ 教師已通過 PIN 驗證（已同步解鎖全站 34 座實驗室全班統計看板）</span>
+        <h1>👨‍🏫 國中生物（34 單元）教師公開授課・備課與派發控制台</h1>
+        <p>集中管理七上 Ch1～Ch6（15 單元）與七下 Ch1～Ch5（19 單元）之 <strong>PPTX、學習單／測驗卷教師解答、觀課簽到單、OMR 讀卡與免設定學生 QR Code 派發</strong>。</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn rose" id="btnLockOut">🔒 鎖定並返回學生入口（公用電腦登出）</button>
+      </div>
+    </header>
+
+    <!-- Global Google Sheet Binder + Student QR Dispatcher -->
+    <section class="control-grid">
+      <div class="panel-card">
+        <h2>☁️ 全站 Google Sheet（Apps Script）一鍵綁定中心</h2>
+        <div style="font-size:0.82rem; color:#cbd5e1;">
+          貼上部署好的 <code>/exec</code> 網址後，下方 34 個單元的 OMR 讀卡、管理後台與「學生專屬 QR Code」都會自動帶上 <code>?api=...</code>！
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="globalApiInput" class="cloud-input" placeholder="貼上 https://script.google.com/macros/s/.../exec" />
+          <button type="button" class="btn teal" id="saveGlobalApiBtn">✅ 儲存套用全站</button>
+          <button type="button" class="btn outline" id="clearGlobalApiBtn">✕ 清除</button>
+        </div>
+        <div id="cloudStatusTxt" style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⚪ 目前未綁定全站 Google Sheet（可隨時於各單元獨立設定）</div>
+      </div>
+
+      <div class="panel-card" style="border-color:rgba(74,222,128,0.45);">
+        <h2>📱 派發純淨「學生總入口 QR Code」</h2>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img id="studentQrThumb" src="" alt="學生總入口 QR" style="width:86px;height:86px;background:#fff;padding:5px;border-radius:10px;cursor:pointer;" />
+          <div style="display:flex; flex-direction:column; gap:6px; font-size:0.79rem; color:#cbd5e1;">
+            <span>掃碼僅開啟<strong>純淨學生入口</strong>（零解答、零教師後台），並自動帶入已綁定試算表！</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn emerald sm" id="btnShowStudentQr">🖥️ 放大投影學生 QR</button>
+              <button type="button" class="btn outline sm" id="btnCopyStudentUrl">📋 複製學生網址</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cross-System Teacher Consoles -->
+    <section class="tools-strip" aria-label="跨系統教師控制台快捷列">
+      <strong style="font-size:0.84rem; color:#fde047;">🎛️ 全站教師後台快捷列：</strong>
+      <a class="btn emerald sm" href="https://otterlin.github.io/bio7-srl-hub/omr-scanner/" target="_blank">📷 59單元 6-Bit OMR 讀卡後台</a>
+      <a class="btn amber sm" href="https://otterlin.github.io/phychem-srl-hub/literacy/omr.html" target="_blank">📷 7-Bit 素養＆40題模擬讀卡</a>
+      <a class="btn purple sm" href="https://otterlin.github.io/bio7-inquiry-comics/island/" target="_blank">🏝️ 皮倫特群島教師控制台 (Firebase)</a>
+      <a class="btn sky sm" href="https://otterlin.github.io/bio7-inquiry-comics/quiz-battle/" target="_blank">⚡ 素養搶答大作戰開房 (191場)</a>
+      <a class="btn outline sm" href="https://otterlin.github.io/bio7-srl-hub/history/" target="_blank">📜 科學史 50 書後台</a>
+      <a class="btn outline sm" href="https://otterlin.github.io/phychem-srl-hub/" target="_blank">⚛️ 理化總入口</a>
+      <a class="btn outline sm" href="https://otterlin.github.io/earth-srl-hub/" target="_blank">🌍 地科總入口</a>
+      <a class="btn outline sm" href="https://otterlin.github.io/maker-srl-hub/" target="_blank">🛠️ 創客總入口</a>
+    </section>
+
+    <!-- Search & Chapter Filter -->
+    <div class="filter-group-wrap" id="filterBar">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input type="search" id="tSearchInput" class="unit-search-inp" placeholder="🔎 搜尋 34 單元備課資源（單元名稱、章節、OMR 條碼號）..." />
+        <span id="tMatchCount" style="font-size:0.8rem; color:#7dd3fc; font-weight:800;">顯示 34 / 34 單元</span>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-ch="all" type="button">全部 34 單元</button>
+        <button class="filter-btn" data-ch="g7a" type="button">📘 七上 (15)</button>
+        <button class="filter-btn" data-ch="g7b" type="button">📗 七下 (19)</button>
+        <button class="filter-btn" data-ch="h7a-ch1" type="button">七上Ch1</button>
+        <button class="filter-btn" data-ch="h7a-ch2" type="button">七上Ch2</button>
+        <button class="filter-btn" data-ch="h7a-ch3" type="button">七上Ch3</button>
+        <button class="filter-btn" data-ch="h7a-ch4" type="button">七上Ch4</button>
+        <button class="filter-btn" data-ch="h7a-ch5" type="button">七上Ch5</button>
+        <button class="filter-btn" data-ch="h7a-ch6" type="button">七上Ch6</button>
+        <button class="filter-btn" data-ch="h7b-ch1" type="button">七下Ch1</button>
+        <button class="filter-btn" data-ch="h7b-ch2" type="button">七下Ch2</button>
+        <button class="filter-btn" data-ch="h7b-ch3" type="button">七下Ch3</button>
+        <button class="filter-btn" data-ch="h7b-ch4" type="button">七下Ch4</button>
+        <button class="filter-btn" data-ch="h7b-ch5" type="button">七下Ch5</button>
+      </div>
+    </div>
+
+    <!-- 34-Unit Teacher Cards -->
+    <section class="units-grid" id="teacherUnitsGrid"></section>
+  </main>
+</div>
+
+<!-- Projection QR Modal -->
+<div class="modal-bg" id="qrModal">
+  <div class="qr-modal">
+    <h2 id="qrModalTitle" style="font-size:1.12rem; color:#fff;"></h2>
+    <p id="qrModalSub" style="font-size:0.84rem; color:#cbd5e1; margin-top:4px;"></p>
+    <img id="qrModalImg" src="" alt="投影 QR Code" />
+    <div id="qrModalUrl" style="font-size:0.73rem; color:#7dd3fc; word-break:break-all; background:rgba(255,255,255,0.05); padding:7px 10px; border-radius:9px; margin-bottom:12px;"></div>
+    <div style="font-size:0.74rem; color:#fde047; margin-bottom:12px;">🛡️ 安全提醒：此 QR Code 僅供當次課堂使用；若帶入 Google Sheet 網址，請勿公開張貼於外部論壇。</div>
+    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+      <button type="button" class="btn sky" id="copyModalUrlBtn">📋 複製連結</button>
+      <button type="button" class="btn outline" id="closeQrModalBtn" style="border-color:var(--rose);color:#fda4af;">✕ 關閉</button>
+    </div>
+  </div>
+</div>
+
+<script src="./units_data.js"></script>
+<script>
+(function() {
+  const TEACHER_PIN = '9502';
+  const PIN_SESSION_KEY = 'srl_teacher_pin_ok';
+  const GLOBAL_API_KEY = 'bio7_srl_global_api_v1';
+  const UNITS = window.BIO_UNITS || [];
+
+  let globalApi = (localStorage.getItem(GLOBAL_API_KEY) || '').trim();
+  let activeCh = 'all';
+  let searchQ = '';
+  let modalUrl = '';
+
+  function withApi(baseUrl, mode, hash) {
+    const p = new URLSearchParams();
+    if (mode) p.set('mode', mode);
+    if (globalApi) p.set('api', globalApi);
+    const qs = p.toString();
+    return baseUrl + (qs ? '?' + qs : '') + (hash || '');
+  }
+
+  function getStudentPortalUrl() {
+    const base = 'https://otterlin.github.io/bio7-srl-hub/?portal=student';
+    return globalApi ? `${base}&api=${encodeURIComponent(globalApi)}` : base;
+  }
+
+  function openQr(title, sub, url) {
+    modalUrl = url;
+    document.getElementById('qrModalTitle').textContent = title;
+    document.getElementById('qrModalSub').textContent = sub;
+    document.getElementById('qrModalImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(url)}`;
+    document.getElementById('qrModalUrl').textContent = url;
+    document.getElementById('qrModal').classList.add('open');
+  }
+
+  function renderTeacherCards() {
+    const stuUrl = getStudentPortalUrl();
+    document.getElementById('studentQrThumb').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(stuUrl)}`;
+    const cSt = document.getElementById('cloudStatusTxt');
+    if (globalApi) {
+      cSt.style.color = '#86efac';
+      cSt.textContent = '🟢 已綁定全站 Google Sheet！所有 34 單元與學生 QR 皆已自動帶入雲端收卷參數。';
+    } else {
+      cSt.style.color = '#94a3b8';
+      cSt.textContent = '⚪ 目前未綁定全站 Google Sheet（本機練習照常運作；貼上 /exec 即可全班收卷）。';
+    }
+
+    const q = searchQ.trim().toLowerCase();
+    const base = activeCh === 'all' ? UNITS : (activeCh === 'g7a' || activeCh === 'g7b') ? UNITS.filter(u => u.sem === activeCh) : UNITS.filter(u => u.ch === activeCh);
+    const shown = !q ? base : base.filter(u => (u.title + ' ' + u.chap + ' ' + u.id + ' #' + u.omrId).toLowerCase().includes(q));
+    document.getElementById('tMatchCount').textContent = `顯示 ${shown.length} / ${UNITS.length} 單元`;
+
+    const grid = document.getElementById('teacherUnitsGrid');
+    grid.innerHTML = shown.map(u => {
+      const idx = UNITS.indexOf(u);
+      const omrId2 = String(u.omrId || (idx + 1)).padStart(2, '0');
+      const hubMain = withApi(u.hubUrl);
+      const hubAdmin = withApi(u.hubUrl, '', '#admin');
+      const hubFb = withApi(u.hubUrl, '', '#feedback');
+      const labMain = withApi(u.labUrl);
+      const slidesHref = u.slidesUrl || ('https://otterlin.github.io/phychem-srl-hub/slides/?unit=' + u.id);
+      const simHref = 'https://otterlin.github.io/phychem-srl-hub/sim-lab/?unit=' + u.id;
+      const quizPdf = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/quizzes/${omrId2}_${u.id}_quiz.pdf`;
+      const quizKeyPdf = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/quizzes/${omrId2}_${u.id}_key.pdf`;
+      const omrScanUrl = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/?unit=${u.id}` + (globalApi ? `&api=${encodeURIComponent(globalApi)}` : '');
+
+      return `
+        <article class="t-card">
+          <div class="t-card-head">
+            <div>
+              <span class="t-chap">${u.chap} ｜ OMR條碼 #${omrId2}</span>
+              <h3>${u.title}</h3>
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+              <button class="btn emerald sm" data-stu-qr="${idx}" type="button">📱 學生QR</button>
+              <button class="btn sky sm" data-tch-qr="${idx}" type="button">🏫 觀課QR</button>
+            </div>
+          </div>
+
+          <div class="t-group">
+            <div class="t-group-lbl">🎬 課堂投影與教學簡報</div>
+            <div class="btn-row">
+              <a class="btn sky sm" href="${hubMain}" target="_blank">🏫 單元公開課入口</a>
+              <a class="btn outline sm" href="${slidesHref}" target="_blank" style="border-color:#facc15;color:#fde047;">🖥️ 互動簡報</a>
+              <a class="btn outline sm" href="${simHref}" target="_blank" style="border-color:#38bdf8;color:#bae6fd;">🔬 原理模擬</a>
+              <a class="btn outline sm" href="${u.pptxUrl}" download>📊 下載 PPTX</a>
+              <a class="btn purple sm" href="https://otterlin.github.io/bio7-inquiry-comics/quiz-battle/?unit=${u.id}" target="_blank">⚡ 搶答開房</a>
+              ${u.studioUrl ? `<a class="btn outline sm" href="${u.studioUrl}" target="_blank">🔬 MicroScope Studio</a>` : ''}
+            </div>
+          </div>
+
+          <div class="t-group">
+            <div class="t-group-lbl">🔑 教師專屬解答與紙本列印 PDF</div>
+            <div class="btn-row">
+              <a class="btn emerald sm" href="${u.keyPdf}" target="_blank">✅ 學習單教師解答</a>
+              <a class="btn teal sm" href="${quizKeyPdf}" target="_blank">✅ 10分測驗解答</a>
+              <a class="btn outline sm" href="${u.wsPdf}" target="_blank">📄 學生漫畫單</a>
+              <a class="btn outline sm" href="${quizPdf}" target="_blank">📝 紙本畫卡卷</a>
+              ${u.signPdf ? `<a class="btn outline sm" href="${u.signPdf}" target="_blank">✍️ 觀課簽到單</a>` : ''}
+            </div>
+          </div>
+
+          <div class="t-group">
+            <div class="t-group-lbl">📊 讀卡收卷・管理後台與線上議課</div>
+            <div class="btn-row">
+              <a class="btn outline sm" href="${omrScanUrl}" target="_blank" style="border-color:#34d399;color:#86efac;">📷 單元 OMR 讀卡</a>
+              <a class="btn outline sm" href="${hubAdmin}" target="_blank" style="border-color:#2dd4bf;color:#99f6e4;">⚙️ 單元管理後台</a>
+              <a class="btn outline sm" href="${hubFb}" target="_blank" style="border-color:#facc15;color:#fde047;">📝 線上議課表</a>
+              <a class="btn outline sm" href="${labMain}" target="_blank">🧪 實驗室＆看板</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-stu-qr]').forEach(b => {
+      const u = UNITS[Number(b.dataset.stuQr)];
+      b.addEventListener('click', () => openQr(`🧪 ${u.title}｜學生互動實驗室`, '學生掃碼直接進入本單元實驗室（不含解答與教師後台）', withApi(u.labUrl)));
+    });
+    grid.querySelectorAll('[data-tch-qr]').forEach(b => {
+      const u = UNITS[Number(b.dataset.tchQr)];
+      b.addEventListener('click', () => openQr(`🏫 ${u.title}｜公開授課觀課入口網`, '觀課師長掃碼瀏覽教案、說觀議課資料與填寫線上議課表', withApi(u.hubUrl)));
+    });
+  }
+
+  function unlockWorkspace() {
+    document.getElementById('pinGate').style.display = 'none';
+    document.getElementById('teacherWorkspace').classList.add('unlocked');
+    document.getElementById('globalApiInput').value = globalApi;
+    renderTeacherCards();
+  }
+
+  function attemptUnlock() {
+    const val = (document.getElementById('pinInput').value || '').trim();
+    const err = document.getElementById('pinErr');
+    if (val === TEACHER_PIN) {
+      sessionStorage.setItem(PIN_SESSION_KEY, '1');
+      err.textContent = '';
+      unlockWorkspace();
+    } else {
+      err.textContent = '❌ 教師 PIN 碼不正確，請重新輸入！';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinInput').focus();
+    }
+  }
+
+  document.getElementById('pinUnlockBtn').addEventListener('click', attemptUnlock);
+  document.getElementById('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') attemptUnlock(); });
+
+  document.getElementById('btnLockOut').addEventListener('click', () => {
+    sessionStorage.removeItem(PIN_SESSION_KEY);
+    window.location.href = './index.html?portal=student';
+  });
+
+  document.getElementById('saveGlobalApiBtn').addEventListener('click', () => {
+    globalApi = document.getElementById('globalApiInput').value.trim();
+    if (globalApi) localStorage.setItem(GLOBAL_API_KEY, globalApi);
+    else localStorage.removeItem(GLOBAL_API_KEY);
+    renderTeacherCards();
+  });
+  document.getElementById('clearGlobalApiBtn').addEventListener('click', () => {
+    globalApi = '';
+    localStorage.removeItem(GLOBAL_API_KEY);
+    document.getElementById('globalApiInput').value = '';
+    renderTeacherCards();
+  });
+
+  document.getElementById('studentQrThumb').addEventListener('click', () => {
+    openQr('🎒 國中生物自主學習｜學生專屬入口', '學生掃碼直接進入純淨學生端（34 單元 5 步路徑＋個人護照）', getStudentPortalUrl());
+  });
+  document.getElementById('btnShowStudentQr').addEventListener('click', () => {
+    openQr('🎒 國中生物自主學習｜學生專屬入口', '學生掃碼直接進入純淨學生端（34 單元 5 步路徑＋個人護照）', getStudentPortalUrl());
+  });
+  document.getElementById('btnCopyStudentUrl').addEventListener('click', () => {
+    navigator.clipboard.writeText(getStudentPortalUrl()).then(() => alert('✅ 已複製純淨學生入口網址！'));
+  });
+
+  document.getElementById('tSearchInput').addEventListener('input', e => { searchQ = e.target.value; renderTeacherCards(); });
+  document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCh = btn.dataset.ch;
+      document.querySelectorAll('#filterBar .filter-btn').forEach(b => {
+        b.classList.remove('active', 'active-g7b');
+        if (b === btn) b.classList.add((activeCh === 'g7b' || activeCh.startsWith('h7b-')) ? 'active-g7b' : 'active');
+      });
+      renderTeacherCards();
+    });
+  });
+
+  document.getElementById('closeQrModalBtn').addEventListener('click', () => document.getElementById('qrModal').classList.remove('open'));
+  document.getElementById('qrModal').addEventListener('click', e => { if (e.target.id === 'qrModal') document.getElementById('qrModal').classList.remove('open'); });
+  document.getElementById('copyModalUrlBtn').addEventListener('click', () => {
+    navigator.clipboard.writeText(modalUrl).then(() => alert('✅ 已複製網址！'));
+  });
+
+  // Auto-unlock only if already verified in this browser session
+  if (sessionStorage.getItem(PIN_SESSION_KEY) === '1') {
+    unlockWorkspace();
+  } else {
+    setTimeout(() => { const inp = document.getElementById('pinInput'); if (inp) inp.focus(); }, 100);
+  }
+})();
+</script>
+
+<footer id="site-author-footer" style="margin-top:28px; padding:14px 18px; text-align:center; font-size:0.84rem; color:#94a3b8; border-top:1px solid rgba(148,163,184,0.22); background:rgba(10,16,30,0.78); font-family:'Segoe UI','PingFang TC','Microsoft JhengHei',sans-serif;">作者：臺中市大雅國中林永祥老師｜信箱：<a href="mailto:9502@tyjh.tc.edu.tw" style="color:#7dd3fc; text-decoration:none; font-weight:700;">9502@tyjh.tc.edu.tw</a>
+  <div class="cc-license-strip" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.16);font-size:12px;opacity:0.92;line-height:1.6;">
+    © 2025–2027 臺中市大雅國中林永祥老師｜本站原創教材、互動工具與 AI 輔助繪製學習單採
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="license noopener" style="color:#fde68a;font-weight:700;text-decoration:underline;">CC BY-NC-SA 4.0（姓名標示－非商業性－相同方式分享）</a>
+    授權｜<a href="https://otterlin.github.io/bio7-srl-hub/copyright.html" target="_blank" rel="noopener" style="color:#93c5fd;font-weight:700;text-decoration:underline;">📜 完整版權與 CC 授權聲明</a>
+  </div>
+</footer>
+<script src="./papercraft-theme.js?v=20261228-4" data-subject="bio"></script>
+</body>
+</html>

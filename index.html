@@ -101,6 +101,27 @@
     .teacher-only-ctrl { display: none; }
     body.mode-teacher .teacher-only-ctrl { display: inline-flex; }
 
+
+    /* Dual-Portal Entry Gate (Student vs Teacher URL Separation) */
+    .dual-gate { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .dual-gate { grid-template-columns: 1fr; } }
+    .portal-tab {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border-radius: 16px; text-decoration: none;
+      border: 1.5px solid var(--border); background: rgba(15, 23, 42, 0.85);
+      color: #cbd5e1; transition: all 0.16s;
+    }
+    .portal-tab:hover { border-color: var(--cyan); transform: translateY(-1px); color: #fff; }
+    .portal-tab.active-student {
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.9), rgba(14, 116, 144, 0.82));
+      border-color: #4ade80; color: #fff;
+      box-shadow: 0 8px 26px rgba(34, 197, 94, 0.24);
+    }
+    .portal-badge {
+      padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 900;
+      background: rgba(255, 255, 255, 0.16); color: #fff; white-space: nowrap;
+    }
+
     /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(23, 37, 84, 0.9) 55%, rgba(17, 46, 56, 0.92) 100%);
@@ -538,19 +559,23 @@
       </div>
     </header>
 
-    <!-- Role Switcher & Global Cloud Bar -->
-    <div class="control-bar">
-      <div class="role-switch" role="tablist">
-        <button class="role-btn active-stu" id="btnRoleStudent" type="button">👩‍🎓 學生自主學習模式</button>
-        <button class="role-btn" id="btnRoleTeacher" type="button">🔒 教師公開授課模式（需 PIN 碼）</button>
+    <!-- Student / Teacher Dual-Portal Entry Separation -->
+    <section class="dual-gate" aria-label="學生與教師雙入口區隔">
+      <div class="portal-tab active-student">
+        <div>
+          <div style="font-size:1rem; font-weight:900; color:#fff;">🎒 學生自主學習入口（純淨學習端）</div>
+          <div style="font-size:0.76rem; color:#d1fae5;">34 單元 5 步路徑・個人學習護照・錯題間隔複習・免登入即可作答</div>
+        </div>
+        <span class="portal-badge">目前所在</span>
       </div>
-
-      <div class="cloud-inline">
-        <span class="cloud-pill ok" id="stuSavePill">💾 本機護照自動存檔（與皮倫特群島互通）</span>
-        <span class="cloud-pill teacher-only-ctrl" id="globalCloudPill">⚪ 雲端試算表：未綁定</span>
-        <button class="btn outline sm teacher-only-ctrl" id="toggleCloudDrawerBtn" type="button" style="border-color:var(--teal); color:#5eead4;">☁️ 綁定全站 Google Sheet</button>
-      </div>
-    </div>
+      <a class="portal-tab" href="./teacher.html">
+        <div>
+          <div style="font-size:1rem; font-weight:900; color:#7dd3fc;">🔒 教師公開授課與備課入口（獨立專屬頁）</div>
+          <div style="font-size:0.76rem; color:#94a3b8;">需教師 PIN 驗證・PPTX・教師解答・OMR 讀卡・Google Sheet 派發</div>
+        </div>
+        <span class="portal-badge" style="background:rgba(56,189,248,0.22);color:#7dd3fc;">進入教師端 ➔</span>
+      </a>
+    </section>
 
     <!-- Self-Regulated Learning Passport: Continue Last + Weekly Mission + Spaced Review -->
     <section class="srl-dash-grid" id="srlDashboard" aria-label="自主學習護照與本週任務">
@@ -591,19 +616,7 @@
       <div id="reviewListHost" class="review-list"></div>
     </section>
 
-    <!-- Collapsible Global Apps Script Binder -->
-    <div class="cloud-drawer" id="cloudDrawer">
-      <div style="font-size:0.86rem; font-weight:700; color:#99f6e4; margin-bottom:8px;">
-        🔗 選用進階：貼上您的 Google Apps Script 網址（<code>/exec</code>），全學年 34 個單元的實驗室、測驗與總入口 QR Code 皆會自動帶上 <code>?api=...</code>！
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <input type="text" id="globalApiInput" class="cloud-input" placeholder="貼上 https://script.google.com/macros/s/.../exec 網址（各單元亦可獨立綁定）" />
-        <button class="btn teal" id="saveGlobalApiBtn" type="button">✅ 儲存並套用全站</button>
-        <button class="btn outline" id="clearGlobalApiBtn" type="button">✕ 清除</button>
-      </div>
-    </div>
-
-    <!-- Student Mode Exclusive: Inquiry Dialogue Comics Quick Strip -->
+    <!-- Student Exclusive: Inquiry Dialogue Comics Quick Strip -->
     <section class="student-comics-strip" aria-label="學生學習模式｜探究式對話漫畫專區">
       <div class="comics-strip-top">
         <div>
@@ -998,527 +1011,14 @@
     </div>
   </div>
 
+  <script src="./units_data.js"></script>
   <script>
     const GLOBAL_API_KEY = 'bio7_global_gas_api_url';
     let globalApi = '';
     let activeChapter = 'all';
     let modalCurrentUrl = '';
 
-    const UNITS = [
-      {
-        id: 'sci-method', omrId: 31, sem: 'g7a', ch: 'h7a-ch1', theme: 'sky',
-        chap: '七上 Ch1｜1-1～1-3 生命與科學方法',
-        title: '🔍 生命現象、科學方法與顯微鏡操作',
-        comic: '🔍 原創 AI 日系彩漫：《科學偵探學院：四大生命現象、變因控制與雙顯微鏡》',
-        desc: '綠豆發芽單一變因五日對照實測、3 關科學方法／變因控制／偏右上移片排序、四大生命現象與複式 vs 解剖顯微鏡 8 格填圖（可連動 MicroScope Studio）！',
-        pills: ['🌱 單一變因實測', '🧠 3關科學排序', '🩻 雙顯微8格填圖', '🔬 顯微影像量測'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/sci-method-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/sci-method-lab/',
-        studioUrl: 'https://otterlin.github.io/microscope-studio/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/sci-method-lesson-hub/downloads/' + encodeURIComponent('01_生命現象、科學方法與顯微鏡操作_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/sci-method-lesson-hub/downloads/' + encodeURIComponent('02_生命現象、科學方法與顯微鏡操作_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/sci-method-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/sci-method-lesson-hub/downloads/' + encodeURIComponent('01_生命現象、科學方法與顯微鏡操作_圖解教學簡報.pptx')
-      },
-      {
-        id: 'cell', omrId: 1, sem: 'g7a', ch: 'h7a-ch2', theme: 'indigo',
-        chap: '七上 Ch2｜2-1～2-2 細胞的構造',
-        title: '🔬 細胞構造與細胞學說',
-        comic: '🔬 漫畫主題：《顯微鏡特攻隊：細胞基地大解密》',
-        desc: '整合 MicroScope Studio 顯微影像量測・比例尺校正・相似物體計數與縮時攝影！搭配五組視野細胞數實測、顯微對焦排序與動植物細胞 8 格填圖。',
-        pills: ['🔬 顯微影像量測計數', '📏 視野細胞數', '🧠 4關顯微排序', '🩻 細胞8格填圖'],
-        hubUrl: 'https://otterlin.github.io/cell-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/cell-lab/',
-        studioUrl: 'https://otterlin.github.io/microscope-studio/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/cell-lesson-hub/downloads/' + encodeURIComponent('01_細胞構造與細胞學說_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/cell-lesson-hub/downloads/' + encodeURIComponent('02_細胞構造與細胞學說_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/cell-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/cell-lesson-hub/downloads/' + encodeURIComponent('01_細胞構造與細胞學說_圖解教學簡報.pptx')
-      },
-      {
-        id: 'diffusion', omrId: 29, sem: 'g7a', ch: 'h7a-ch2', theme: 'sky',
-        chap: '七上 Ch2｜2-3 物質進出細胞',
-        title: '💧 擴散作用與滲透作用（物質進出細胞）',
-        comic: '💧 原創 AI 日系彩漫：《細胞門衛特攻隊：擴散、滲透與通道蛋白》',
-        desc: '五水溫紅墨水自然擴散耗時實測、3 關動態平衡/通道蛋白/醃漬出水排序、細胞膜四通道與紅血球/植物滲透 8 格填圖！',
-        pills: ['⏱️ 五水溫擴散', '🧠 3關滲透排序', '🩻 細胞膜8格填圖', '📄 雙面漫畫單'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/downloads/' + encodeURIComponent('01_擴散作用與滲透作用（物質進出細胞）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/downloads/' + encodeURIComponent('02_擴散作用與滲透作用（物質進出細胞）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/diffusion-lesson-hub/downloads/' + encodeURIComponent('01_擴散作用與滲透作用（物質進出細胞）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'org-levels', omrId: 32, sem: 'g7a', ch: 'h7a-ch2', theme: 'emerald',
-        chap: '七上 Ch2｜2-4 生物體的組成層次',
-        title: '🧱 生物體的組成層次（單細胞與多細胞生物）',
-        comic: '🧱 原創 AI 日系彩漫：《生命積木大帝國：動植物層次與植物少了哪一層？》',
-        desc: '五類生物標本層次鑑別挑戰、3 關動物五層次／植物四層次（無器官系統）／單多細胞演進排序、血液組織與皮膚種子器官 8 格填圖！',
-        pills: ['🧱 五階標本鑑別', '🧠 3關層次排序', '🩻 層次8格填圖', '📄 雙面人物彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/org-levels-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/org-levels-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/org-levels-lesson-hub/downloads/' + encodeURIComponent('01_生物體的組成層次（單細胞與多細胞生物）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/org-levels-lesson-hub/downloads/' + encodeURIComponent('02_生物體的組成層次（單細胞與多細胞生物）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/org-levels-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/org-levels-lesson-hub/downloads/' + encodeURIComponent('01_生物體的組成層次（單細胞與多細胞生物）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'nutrients-enzymes', omrId: 33, sem: 'g7a', ch: 'h7a-ch3', theme: 'amber',
-        chap: '七上 Ch3｜3-1～3-2 養分測定與酵素',
-        title: '🧪 食物中的養分測定與酵素作用',
-        comic: '🧪 原創 AI 日系彩漫：《營養偵測實驗室：碘液本氏液變色與酵素大作戰》',
-        desc: '五種酸鹼值（pH 2→11）唾液澱粉酶活性曲線、3 關本氏液變色／酵素專一重複／0°C～100°C 活性排序、4-4-9 熱量與雙試劑 8 格填圖！',
-        pills: ['📈 五pH活性曲線', '🧠 3關酵素排序', '🩻 試劑8格填圖', '📄 雙面人物彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/nutrients-enzymes-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/nutrients-enzymes-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/nutrients-enzymes-lesson-hub/downloads/' + encodeURIComponent('01_食物中的養分測定與酵素作用_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/nutrients-enzymes-lesson-hub/downloads/' + encodeURIComponent('02_食物中的養分測定與酵素作用_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/nutrients-enzymes-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/nutrients-enzymes-lesson-hub/downloads/' + encodeURIComponent('01_食物中的養分測定與酵素作用_圖解教學簡報.pptx')
-      },
-      {
-        id: 'photo', omrId: 2, sem: 'g7a', ch: 'h7a-ch3', theme: 'emerald',
-        chap: '七上 Ch3｜3-3 植物製造養分',
-        title: '☀️ 光合作用與葉片澱粉測定',
-        comic: '☀️ 漫畫主題：《葉綠體太陽能工廠：澱粉大作戰》',
-        desc: '水蘊草五距離產氧氣泡速率探究、澱粉測定與隔水加熱安全排序、葉片橫切面與光暗反應 8 格填圖錯題診斷。',
-        pills: ['🫧 五距離氣泡', '🧠 4關實驗排序', '🩻 葉片8格填圖', '📄 雙面漫畫單'],
-        hubUrl: 'https://otterlin.github.io/photo-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/photo-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/photo-lesson-hub/downloads/' + encodeURIComponent('01_光合作用與葉片澱粉測定_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/photo-lesson-hub/downloads/' + encodeURIComponent('02_光合作用與葉片澱粉測定_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/photo-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/photo-lesson-hub/downloads/' + encodeURIComponent('01_光合作用與葉片澱粉測定_圖解教學簡報.pptx')
-      },
-      {
-        id: 'digest', omrId: 3, sem: 'g7a', ch: 'h7a-ch3', theme: 'orange',
-        chap: '七上 Ch3｜3-2・3-4 酵素與消化',
-        title: '🍔 人體的消化系統與酵素作用',
-        comic: '🍔 漫畫主題：《消化特攻隊：營養分解大冒險》',
-        desc: '五溫度唾液澱粉酶鐘形活性曲線、消化道 7 站與膽汁乳化路徑排序、人體消化器官 8 格解剖填圖與錯題看板。',
-        pills: ['🌡️ 酵素溫度曲線', '🧠 4關消化排序', '🩻 器官8格填圖', '📄 雙面漫畫單'],
-        hubUrl: 'https://otterlin.github.io/digest-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/digest-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/digest-lesson-hub/downloads/' + encodeURIComponent('01_人體的消化系統與酵素作用_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/digest-lesson-hub/downloads/' + encodeURIComponent('02_人體的消化系統與酵素作用_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/digest-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/digest-lesson-hub/downloads/' + encodeURIComponent('01_人體的消化系統與酵素作用_圖解教學簡報.pptx')
-      },
-      {
-        id: 'plant', omrId: 4, sem: 'g7a', ch: 'h7a-ch4', theme: 'green',
-        chap: '七上 Ch4｜4-1～4-2 植物運輸',
-        title: '🌿 植物的運輸作用與維管束',
-        comic: '🌿 漫畫主題：《維管束雙向高鐵：蒸散拉水大作戰》',
-        desc: '芹菜五時段蒸散吸水量實測、木質部／韌皮部與環狀剝皮陷阱排序、單雙子葉莖切面與年輪 8 格填圖測驗。',
-        pills: ['💧 芹菜蒸散量', '🧠 4關運輸排序', '🩻 維管束8格填圖', '📄 雙面漫畫單'],
-        hubUrl: 'https://otterlin.github.io/plant-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/plant-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/plant-lesson-hub/downloads/' + encodeURIComponent('01_植物的運輸作用與維管束構造_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/plant-lesson-hub/downloads/' + encodeURIComponent('02_植物的運輸作用與維管束構造_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/plant-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/plant-lesson-hub/downloads/' + encodeURIComponent('01_植物的運輸作用與維管束構造_圖解教學簡報.pptx')
-      },
-      {
-        id: 'tree-rings', omrId: 30, sem: 'g7a', ch: 'h7a-ch4', theme: 'amber',
-        chap: '七上 Ch4｜4-1 年輪形成',
-        title: '🪵 年輪如何形成（形成層・春材秋材）',
-        comic: '🪵 原創 AI 日系彩漫：《神木年輪偵探：形成層與古氣候密碼》',
-        desc: '神木連續五年年輪寬度反推古氣候實測、3 關木本莖由內而外/春材秋材形成/生長錐排序、樹幹剖面與年輪 8 格填圖！',
-        pills: ['📏 五年年輪實測', '🧠 3關年輪排序', '🩻 年輪8格填圖', '📄 雙面漫畫單'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/downloads/' + encodeURIComponent('01_年輪如何形成（形成層・春材秋材與樹幹密碼）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/downloads/' + encodeURIComponent('02_年輪如何形成（形成層・春材秋材與樹幹密碼）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/tree-rings-lesson-hub/downloads/' + encodeURIComponent('01_年輪如何形成（形成層・春材秋材與樹幹密碼）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'circulatory', omrId: 5, sem: 'g7a', ch: 'h7a-ch4', theme: 'rose',
-        chap: '七上 Ch4｜4-3～4-4 血液循環',
-        title: '❤️ 人體的循環系統與雙重循環',
-        comic: '🚆 漫畫主題：《紅血球特快車：心肺大冒險》',
-        desc: '運動前後五時段脈搏實測、體／肺循環與靜脈注射路徑排序、心臟四腔室與四大血管 8 格解剖填圖與錯題統計。',
-        pills: ['💓 五時段脈搏', '🧠 3關循環排序', '🩻 心臟8格填圖', '📄 雙面彩漫單'],
-        hubUrl: 'https://otterlin.github.io/circulatory-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/circulatory-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/circulatory-lesson-hub/downloads/' + encodeURIComponent('01_人體的循環系統與雙重循環_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/circulatory-lesson-hub/downloads/' + encodeURIComponent('02_人體的循環系統與雙重循環_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/circulatory-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/circulatory-lesson-hub/downloads/' + encodeURIComponent('01_人體的循環系統與雙重循環_圖解教學簡報.pptx')
-      },
-      {
-        id: 'immune', omrId: 6, sem: 'g7a', ch: 'h7a-ch4', theme: 'sky',
-        chap: '七上 Ch4｜4-4 淋巴與人體防禦',
-        title: '🛡️ 人體的三道防線與免疫反應',
-        comic: '🛡️ 漫畫主題：《白血球防衛隊：病毒入侵大作戰》',
-        desc: '初次 vs. 再次免疫抗體濃度記憶曲線、發炎吞噬與疫苗路徑排序、三道防線 8 格概念填圖與錯題人數看板。',
-        pills: ['📈 抗體記憶曲線', '🧠 4關防線排序', '🩻 免疫8格填圖', '📄 雙面彩漫單'],
-        hubUrl: 'https://otterlin.github.io/immune-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/immune-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/immune-lesson-hub/downloads/' + encodeURIComponent('01_人體的三道防線與免疫反應_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/immune-lesson-hub/downloads/' + encodeURIComponent('02_人體的三道防線與免疫反應_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/immune-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/immune-lesson-hub/downloads/' + encodeURIComponent('01_人體的三道防線與免疫反應_圖解教學簡報.pptx')
-      },
-      {
-        id: 'reaction', omrId: 7, sem: 'g7a', ch: 'h7a-ch5', theme: 'amber',
-        chap: '七上 Ch5｜5-1～5-2 神經系統',
-        title: '⚡ 神經系統與反應時間測定',
-        comic: '⚡ 漫畫主題：《閃電特務：神經反應大作戰》',
-        desc: '六合一旗艦實驗室（實體接尺 × 視覺 × 聽覺 × 神槍手射擊 × 神經排序 × 中樞周圍填圖）＋ 15 頁互動網頁簡報！',
-        pills: ['⚡ 六合一實驗室', '🖥️ 15頁互動簡報', '🧠 神經路徑排序', '🩻 中樞周圍填圖'],
-        hubUrl: 'https://otterlin.github.io/reaction-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/reaction-lab/',
-        orderParam: 'pathway', labelParam: 'nervous',
-        slidesUrl: 'https://otterlin.github.io/reaction-slides/',
-        wsPdf: 'https://otterlin.github.io/reaction-lesson-hub/downloads/' + encodeURIComponent('國中自然第一冊_閃電特務神經反應大作戰_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/reaction-lesson-hub/downloads/' + encodeURIComponent('國中自然第一冊_閃電特務神經反應大作戰_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: '',
-        pptxUrl: 'https://otterlin.github.io/reaction-lesson-hub/downloads/' + encodeURIComponent('國中自然_神經傳導與反應時間測定_圖解教學簡報.pptx')
-      },
-      {
-        id: 'endocrine', omrId: 8, sem: 'g7a', ch: 'h7a-ch5', theme: 'teal',
-        chap: '七上 Ch5｜5-3 內分泌系統',
-        title: '🧬 內分泌系統與血糖恆定調節',
-        comic: '🧬 漫畫主題：《荷爾蒙特攻隊：血糖危機大作戰》',
-        desc: '餐後五時段血糖波動登錄、胰島素／升糖素／腎上腺素路徑排序、六大內分泌腺體 8 格解剖填圖與錯題看板。',
-        pills: ['🩸 餐後血糖曲線', '🧠 4關激素排序', '🩻 腺體8格填圖', '📄 雙面彩漫單'],
-        hubUrl: 'https://otterlin.github.io/endocrine-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/endocrine-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/endocrine-lesson-hub/downloads/' + encodeURIComponent('01_內分泌系統與血糖恆定調節_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/endocrine-lesson-hub/downloads/' + encodeURIComponent('02_內分泌系統與血糖恆定調節_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/endocrine-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/endocrine-lesson-hub/downloads/' + encodeURIComponent('01_內分泌系統與血糖恆定調節_圖解教學簡報.pptx')
-      },
-      {
-        id: 'behavior-tropism', omrId: 34, sem: 'g7a', ch: 'h7a-ch5', theme: 'green',
-        chap: '七上 Ch5｜5-4 動物行為與植物感應',
-        title: '🌻 動物行為與植物的感應（向性與膨壓運動）',
-        comic: '🌻 原創 AI 日系彩漫：《動植物感應特務：向光生長素 vs. 含羞草膨壓密碼》',
-        desc: '綠豆單側照光五日彎曲角度實測（0°→68°）、3 關向光性背光側／含羞草膨壓／本能趨性vs學習排序、向性 vs 膨壓運動 8 格填圖！',
-        pills: ['📐 五日向光角度', '🧠 3關感應排序', '🩻 感應8格填圖', '📄 雙面人物彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/behavior-tropism-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/behavior-tropism-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/behavior-tropism-lesson-hub/downloads/' + encodeURIComponent('01_動物行為與植物的感應（向性與膨壓運動）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/behavior-tropism-lesson-hub/downloads/' + encodeURIComponent('02_動物行為與植物的感應（向性與膨壓運動）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/behavior-tropism-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/behavior-tropism-lesson-hub/downloads/' + encodeURIComponent('01_動物行為與植物的感應（向性與膨壓運動）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'homeo', omrId: 9, sem: 'g7a', ch: 'h7a-ch6', theme: 'purple',
-        chap: '七上 Ch6｜6-1～6-3 生物體恆定',
-        title: '🌡️ 生物的恆定性（呼吸・體溫・排泄）',
-        comic: '🌡️ 漫畫主題：《恆定守護神：體溫呼吸排泄平衡戰》',
-        desc: '運動前後五時段呼吸頻率曲線、吸氣力學與肝腎解毒排泄排序、呼吸／泌尿／體溫與水分恆定 8 格總複習填圖！',
-        pills: ['🫁 五時段呼吸', '🧠 4關恆定排序', '🩻 恆定8格填圖', '📄 雙面漫畫單'],
-        hubUrl: 'https://otterlin.github.io/homeo-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/homeo-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/homeo-lesson-hub/downloads/' + encodeURIComponent('01_生物的恆定性（呼吸・體溫・排泄）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/homeo-lesson-hub/downloads/' + encodeURIComponent('02_生物的恆定性（呼吸・體溫・排泄）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/homeo-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/homeo-lesson-hub/downloads/' + encodeURIComponent('01_生物的恆定性（呼吸・體溫・排泄）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'division', omrId: 10, sem: 'g7b', ch: 'h7b-ch1', theme: 'indigo',
-        chap: '七下 Ch1｜1-1 細胞的分裂',
-        title: '🧬 細胞分裂與減數分裂',
-        comic: '🧬 漫畫主題：《染色體雙胞胎特攻隊：分裂大決戰》',
-        desc: '人類減數分裂五階段 DNA 曲線（46→92→46→23→46）、細胞分裂 vs. 減數分裂與複製次數陷阱排序、雙圖染色體變化 8 格解剖填圖！',
-        pills: ['📈 DNA五階曲線', '🧠 4關分裂排序', '🩻 染色體8格填圖', '📄 雙面漫畫單'],
-        hubUrl: 'https://otterlin.github.io/division-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/division-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/division-lesson-hub/downloads/' + encodeURIComponent('01_細胞分裂與減數分裂_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/division-lesson-hub/downloads/' + encodeURIComponent('02_細胞分裂與減數分裂_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/division-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/division-lesson-hub/downloads/' + encodeURIComponent('01_細胞分裂與減數分裂_圖解教學簡報.pptx')
-      },
-      {
-        id: 'repro', omrId: 11, sem: 'g7b', ch: 'h7b-ch1', theme: 'rose',
-        chap: '七下 Ch1｜1-2～1-3 無性與有性生殖',
-        title: '🌸 有性生殖與無性生殖',
-        comic: '🌸 AI 彩漫：《生命繁衍大作戰：無性 vs. 有性》',
-        desc: '落地生根五時段發芽實測、被子植物受精變果實與動物登陸排序、花朵果實＋生雞蛋胚盤繫帶＋胎盤 8 格解剖填圖！',
-        pills: ['🌱 五日發芽曲線', '🧠 4關生殖排序', '🩻 花卵8格填圖', '🎨 AI擬人彩漫'],
-        hubUrl: 'https://otterlin.github.io/repro-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/repro-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/repro-lesson-hub/downloads/' + encodeURIComponent('01_有性生殖與無性生殖_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/repro-lesson-hub/downloads/' + encodeURIComponent('02_有性生殖與無性生殖_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/repro-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/repro-lesson-hub/downloads/' + encodeURIComponent('01_有性生殖與無性生殖_圖解教學簡報.pptx')
-      },
-      {
-        id: 'genetics', omrId: 12, sem: 'g7b', ch: 'h7b-ch2', theme: 'sky',
-        chap: '七下 Ch2｜2-1～2-2 遺傳與人類遺傳',
-        title: '🧬 孟德爾遺傳法則與人類遺傳',
-        comic: '🧬 AI 彩漫：《豌豆密碼偵探：棋盤與血型性別》',
-        desc: '雙硬幣模擬 Tt×Tt 五輪大數據逼近 75%（3:1）、ABO 血型破案與性別決定排序、棋盤方格＋XX/XY＋血型 8 格填圖！',
-        pills: ['🎲 75%機率實測', '🧠 4關遺傳排序', '🩻 棋盤8格填圖', '🎨 AI擬人彩漫'],
-        hubUrl: 'https://otterlin.github.io/genetics-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/genetics-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/genetics-lesson-hub/downloads/' + encodeURIComponent('01_遺傳法則（孟德爾・棋盤方格・血型與性別）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/genetics-lesson-hub/downloads/' + encodeURIComponent('02_遺傳法則（孟德爾・棋盤方格・血型與性別）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/genetics-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/genetics-lesson-hub/downloads/' + encodeURIComponent('01_遺傳法則（孟德爾・棋盤方格・血型與性別）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'biotech', omrId: 13, sem: 'g7b', ch: 'h7b-ch2', theme: 'purple',
-        chap: '七下 Ch2｜2-3～2-4 突變與生物技術',
-        title: '🧪 突變、遺傳諮詢與生物科技',
-        comic: '🧪 AI 彩漫：《基因魔法實驗室：突變與複製羊》',
-        desc: '轉基因細菌產胰島素五時段曲線、桃莉羊無性複製與重組 DNA 排序、突變誘因＋三母羊桃莉＋DNA指紋 8 格填圖！',
-        pills: ['💉 胰島素產量', '🧠 4關生技排序', '🩻 生技8格填圖', '🎨 AI擬人彩漫'],
-        hubUrl: 'https://otterlin.github.io/biotech-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/biotech-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/biotech-lesson-hub/downloads/' + encodeURIComponent('01_突變、遺傳諮詢與生物科技_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/biotech-lesson-hub/downloads/' + encodeURIComponent('02_突變、遺傳諮詢與生物科技_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/biotech-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/biotech-lesson-hub/downloads/' + encodeURIComponent('01_突變、遺傳諮詢與生物科技_圖解教學簡報.pptx')
-      },
-      {
-        id: 'evolution', omrId: 23, sem: 'g7b', ch: 'h7b-ch3', theme: 'amber',
-        chap: '七下 Ch3｜3-1 化石與演化',
-        title: '🦖 演化與化石（天擇說・地層與年代）',
-        comic: '🦖 AI 彩漫：《時光化石獵人：達爾文天擇與地層》',
-        desc: '工業革命深色樺尺蛾五世代比例實測、3 關天擇四部曲/超級細菌/三大年代排序、天擇與沉積岩地層 8 格填圖！',
-        pills: ['🦋 五世代天擇', '🧠 3關演化排序', '🩻 地層8格填圖', '🎨 AI動漫彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/evolution-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/evolution-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/evolution-lesson-hub/downloads/' + encodeURIComponent('01_演化與化石（天擇說・化石證據與地質年代）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/evolution-lesson-hub/downloads/' + encodeURIComponent('02_演化與化石（天擇說・化石證據與地質年代）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/evolution-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/evolution-lesson-hub/downloads/' + encodeURIComponent('01_演化與化石（天擇說・化石證據與地質年代）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'taxonomy', omrId: 14, sem: 'g7b', ch: 'h7b-ch3', theme: 'emerald',
-        chap: '七下 Ch3｜3-2 生物的分類',
-        title: '🏷️ 生物的命名與分類階層',
-        comic: '🏷️ AI 彩漫：《林奈分類特攻隊：二名法與七階層》',
-        desc: '校園五區檢索表累計物種鑑定、界門綱目科屬種與騾子同種定義排序、七階層倒金字塔＋二名法＋五界檢索表 8 格填圖！',
-        pills: ['🔎 五區檢索鑑定', '🧠 4關分類排序', '🩻 分類8格填圖', '🎨 AI擬人彩漫'],
-        hubUrl: 'https://otterlin.github.io/taxonomy-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/taxonomy-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/taxonomy-lesson-hub/downloads/' + encodeURIComponent('01_生物的命名與分類階層（二名法・七階層・檢索表）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/taxonomy-lesson-hub/downloads/' + encodeURIComponent('02_生物的命名與分類階層（二名法・七階層・檢索表）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/taxonomy-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/taxonomy-lesson-hub/downloads/' + encodeURIComponent('01_生物的命名與分類階層（二名法・七階層・檢索表）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'monera-protist', omrId: 24, sem: 'g7b', ch: 'h7b-ch3', theme: 'purple',
-        chap: '七下 Ch3｜3-3 原核與原生生物界',
-        title: '🦠 原核生物界與原生生物界',
-        comic: '🦠 AI 彩漫：《微觀星球大探索：無核 vs 真核》',
-        desc: '細菌二分分裂五時段指數倍增、3 關原核演化/優格發酵/藻華優養化排序、無核膜藍綠菌與原生三大類 8 格填圖！',
-        pills: ['🦠 細菌倍增實測', '🧠 3關微觀排序', '🩻 微觀8格填圖', '🎨 AI動漫彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/monera-protist-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/monera-protist-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/monera-protist-lesson-hub/downloads/' + encodeURIComponent('01_原核生物界與原生生物界（細菌・藍綠菌・藻類・原生動物）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/monera-protist-lesson-hub/downloads/' + encodeURIComponent('02_原核生物界與原生生物界（細菌・藍綠菌・藻類・原生動物）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/monera-protist-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/monera-protist-lesson-hub/downloads/' + encodeURIComponent('01_原核生物界與原生生物界（細菌・藍綠菌・藻類・原生動物）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'fungi', omrId: 25, sem: 'g7b', ch: 'h7b-ch3', theme: 'orange',
-        chap: '七下 Ch3｜3-3 真菌界（菌物界）',
-        title: '🍄 真菌界（酵母・黴菌・蕈類）',
-        comic: '🍄 AI 彩漫：《蘑菇分解特攻隊：無葉綠體王國》',
-        desc: '35°C 溫糖水酵母菌五時段 CO₂ 產氣實測、3 關孢子發黴/麵包發酵/盤尼西林排序、無葉綠體與三大真菌 8 格填圖！',
-        pills: ['🎈 酵母產氣實測', '🧠 3關真菌排序', '🩻 真菌8格填圖', '🎨 AI動漫彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/fungi-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/fungi-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/fungi-lesson-hub/downloads/' + encodeURIComponent('01_真菌界（酵母菌・黴菌・蕈類與自然清道夫）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/fungi-lesson-hub/downloads/' + encodeURIComponent('02_真菌界（酵母菌・黴菌・蕈類與自然清道夫）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/fungi-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/fungi-lesson-hub/downloads/' + encodeURIComponent('01_真菌界（酵母菌・黴菌・蕈類與自然清道夫）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'plantae', omrId: 26, sem: 'g7b', ch: 'h7b-ch3', theme: 'green',
-        chap: '七下 Ch3｜3-4 植物界',
-        title: '🌿 植物界（蘚苔・蕨・裸子・被子）',
-        comic: '🌿 AI 彩漫：《綠葉登陸遠征軍：四大植物演化樹》',
-        desc: '校園五微棲地植物累計物種數實測、3 關登陸演化/檢索分類/花果散播排序、四大植物與單雙子葉 8 格填圖！',
-        pills: ['🌿 五區植物調查', '🧠 3關植物排序', '🩻 植物8格填圖', '🎨 AI動漫彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/plantae-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/plantae-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/plantae-lesson-hub/downloads/' + encodeURIComponent('01_植物界（蘚苔・蕨類・裸子・被子植物演化樹）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/plantae-lesson-hub/downloads/' + encodeURIComponent('02_植物界（蘚苔・蕨類・裸子・被子植物演化樹）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/plantae-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/plantae-lesson-hub/downloads/' + encodeURIComponent('01_植物界（蘚苔・蕨類・裸子・被子植物演化樹）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'invertebrates', omrId: 27, sem: 'g7b', ch: 'h7b-ch3', theme: 'teal',
-        chap: '七下 Ch3｜3-5 動物界－無脊椎',
-        title: '🦋 動物界－無脊椎動物（六大門）',
-        comic: '🦋 AI 彩漫：《海底奇兵與昆蟲王國：六大門》',
-        desc: '無脊椎五大門全球物種數規模實測、3 關蝴蝶完全變態/外骨骼蛻皮/六大門演進排序、六大門與節肢 8 格填圖！',
-        pills: ['🦋 節肢120萬種', '🧠 3關變態排序', '🩻 無脊椎8格填圖', '🎨 AI動漫彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/invertebrates-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/invertebrates-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/invertebrates-lesson-hub/downloads/' + encodeURIComponent('01_動物界－無脊椎動物（刺絲胞・扁形・軟體・環節・節肢・棘皮）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/invertebrates-lesson-hub/downloads/' + encodeURIComponent('02_動物界－無脊椎動物（刺絲胞・扁形・軟體・環節・節肢・棘皮）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/invertebrates-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/invertebrates-lesson-hub/downloads/' + encodeURIComponent('01_動物界－無脊椎動物（刺絲胞・扁形・軟體・環節・節肢・棘皮）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'chordates', omrId: 28, sem: 'g7b', ch: 'h7b-ch3', theme: 'indigo',
-        chap: '七下 Ch3｜3-5 動物界－脊索動物',
-        title: '🦅 動物界－脊索動物門（五大脊椎）',
-        comic: '🦅 AI 彩漫：《脊椎英雄聯盟：水陸空五大綱》',
-        desc: '外溫動物隨環境氣溫 5→35°C 體溫實測、3 關五大脊椎演化/青蛙變態/鳥類飛行排序、內外溫與鯨豚鴨嘴獸 8 格填圖！',
-        pills: ['🌡️ 內外溫對照', '🧠 3關脊椎排序', '🩻 脊椎8格填圖', '🎨 AI動漫彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/chordates-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/chordates-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/chordates-lesson-hub/downloads/' + encodeURIComponent('01_動物界－脊索動物門（魚・兩生・爬蟲・鳥・哺乳類）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/chordates-lesson-hub/downloads/' + encodeURIComponent('02_動物界－脊索動物門（魚・兩生・爬蟲・鳥・哺乳類）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/chordates-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/chordates-lesson-hub/downloads/' + encodeURIComponent('01_動物界－脊索動物門（魚・兩生・爬蟲・鳥・哺乳類）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'pop-est', omrId: 15, sem: 'g7b', ch: 'h7b-ch4', theme: 'sky',
-        chap: '七下 Ch4｜4-1 族群個體數調查',
-        title: '🐾 族群的估算：抓放法與樣區採樣法',
-        comic: '🐾 人物彩漫：《生態數豆大偵探：抓放與樣區採樣》',
-        desc: '豆子捉放法五輪推算 N=(M×n)/m、樣區採樣與標記脫落偏大誤差排序、捉放誤差與環境負荷量 S 型曲線 8 格填圖！',
-        pills: ['🐾 五輪捉放估算', '🧠 4關採樣排序', '🩻 估算8格填圖', '📄 雙面人物彩漫'],
-        hubUrl: 'https://otterlin.github.io/pop-est-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/pop-est-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/pop-est-lesson-hub/downloads/' + encodeURIComponent('01_族群的估算：抓放法與樣區採樣法_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/pop-est-lesson-hub/downloads/' + encodeURIComponent('02_族群的估算：抓放法與樣區採樣法_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/pop-est-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/pop-est-lesson-hub/downloads/' + encodeURIComponent('01_族群的估算：抓放法與樣區採樣法_圖解教學簡報.pptx')
-      },
-      {
-        id: 'eco-levels', omrId: 16, sem: 'g7b', ch: 'h7b-ch4', theme: 'green',
-        chap: '七下 Ch4｜4-1 族群、群集與生態系',
-        title: '🌍 族群、群集、生態系與生物圈',
-        comic: '🌍 人物彩漫：《地球生態艦隊：族群群集與生物圈》',
-        desc: '生態池五棲地群集物種豐富度實測、個體→生物圈五層次與「所有魚」陷阱排序、同心圓五層次與三大生物角色 8 格填圖！',
-        pills: ['🌍 五棲地豐富度', '🧠 4關層次排序', '🩻 生態8格填圖', '📄 雙面人物彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/downloads/' + encodeURIComponent('01_族群、群集、生態系與生物圈_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/downloads/' + encodeURIComponent('02_族群、群集、生態系與生物圈_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-levels-lesson-hub/downloads/' + encodeURIComponent('01_族群、群集、生態系與生物圈_圖解教學簡報.pptx')
-      },
-      {
-        id: 'eco-inter', omrId: 21, sem: 'g7b', ch: 'h7b-ch4', theme: 'sky',
-        chap: '七下 Ch4｜4-2 生物間的互動關係',
-        title: '🤝 生物之間的交互關係（掠食・競爭・寄生・共生）',
-        comic: '🤝 AI 彩漫：《森林關係偵探社：五大交互作用＋－0》',
-        desc: '雪兔與猞猁五季掠食滯後波動實測、3 關掠食／競爭區位分化／互利共生排序、五大交互符號與附生蘭花 vs 菟絲子 8 格填圖！',
-        pills: ['🐇 五季掠食波動', '🧠 3關關係排序', '🩻 關係8格填圖', '🎨 AI動漫彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/downloads/' + encodeURIComponent('01_生物之間的交互關係（掠食・競爭・寄生・共生）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/downloads/' + encodeURIComponent('02_生物之間的交互關係（掠食・競爭・寄生・共生）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-inter-lesson-hub/downloads/' + encodeURIComponent('01_生物之間的交互關係（掠食・競爭・寄生・共生）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'foodweb', omrId: 17, sem: 'g7b', ch: 'h7b-ch4', theme: 'teal',
-        chap: '七下 Ch4｜4-3 食物鏈與食物網',
-        title: '🕸️ 食物鏈與食物網（交互作用與生物放大）',
-        comic: '🕸️ 人物彩漫：《森林食物網大偵探：誰吃誰與連動》',
-        desc: '移除天敵五季野兔波動曲線、食物鏈箭頭與五大共生排序、草原食物網＋捕食兼競爭＋生物放大效應 8 格填圖！',
-        pills: ['🐇 五季族群波動', '🧠 4關食網排序', '🩻 食網8格填圖', '📄 雙面人物彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/downloads/' + encodeURIComponent('01_食物鏈與食物網（交互作用與生物放大）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/downloads/' + encodeURIComponent('02_食物鏈與食物網（交互作用與生物放大）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/foodweb-lesson-hub/downloads/' + encodeURIComponent('01_食物鏈與食物網（交互作用與生物放大）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'energy-cycle', omrId: 18, sem: 'g7b', ch: 'h7b-ch4', theme: 'amber',
-        chap: '七下 Ch4｜4-3 能量流動與物質循環',
-        title: '🔺 能量塔：能量流動與物質循環',
-        comic: '🔺 人物彩漫：《十分之一能源塔：能量與碳氮水循環》',
-        desc: '能量金字塔五階層十分之一遞減實測（10000→1 kcal）、碳氮循環與能量單向陷阱排序、能量塔與三大循環 8 格填圖！',
-        pills: ['🔺 十分之一遞減', '🧠 3關循環排序', '🩻 循環8格填圖', '📄 雙面人物彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/downloads/' + encodeURIComponent('01_能量塔：能量流動與物質循環（碳・氮・水）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/downloads/' + encodeURIComponent('02_能量塔：能量流動與物質循環（碳・氮・水）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/energy-cycle-lesson-hub/downloads/' + encodeURIComponent('01_能量塔：能量流動與物質循環（碳・氮・水）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'eco-types', omrId: 35, sem: 'g7b', ch: 'h7b-ch4', theme: 'sky',
-        chap: '七下 Ch4｜4-4 生態系的類型',
-        title: '🌊 生態系的類型（陸域與水域生態系）',
-        comic: '🌊 原創 AI 日系彩漫：《地球生態大探險：森林沙漠、紅樹林與深海奧秘》',
-        desc: '海洋五深度光照穿透率實測（100%→0.1%）、3 關陸域雨量梯度／水筆仔胎生苗／海洋分區排序、陸域四大與水域四大生態系 8 格填圖！',
-        pills: ['🌊 五深度光照率', '🧠 3關生態排序', '🩻 陸海8格填圖', '📄 雙面人物彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-types-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-types-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-types-lesson-hub/downloads/' + encodeURIComponent('01_生態系的類型（陸域與水域生態系）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-types-lesson-hub/downloads/' + encodeURIComponent('02_生態系的類型（陸域與水域生態系）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/eco-types-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/eco-types-lesson-hub/downloads/' + encodeURIComponent('01_生態系的類型（陸域與水域生態系）_圖解教學簡報.pptx')
-      },
-      {
-        id: 'biodiversity', omrId: 36, sem: 'g7b', ch: 'h7b-ch5', theme: 'emerald',
-        chap: '七下 Ch5｜5-1～5-3 生物多樣性與保育',
-        title: '🌿 生物多樣性、外來種危機與生態保育',
-        comic: '🌿 原創 AI 日系彩漫：《地球方舟守護隊：三大層次、外來入侵種與國際公約》',
-        desc: '移除小花蔓澤蘭五季原生種恢復實測（3→24 種）、3 關三大層次／外來種失控／國際保育行動排序、三層次與拉姆薩／華盛頓公約 8 格填圖！',
-        pills: ['🌱 五季復育實測', '🧠 3關保育排序', '🩻 保育8格填圖', '📄 雙面人物彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/biodiversity-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/biodiversity-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/biodiversity-lesson-hub/downloads/' + encodeURIComponent('01_生物多樣性、外來種危機與生態保育_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/biodiversity-lesson-hub/downloads/' + encodeURIComponent('02_生物多樣性、外來種危機與生態保育_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/biodiversity-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/biodiversity-lesson-hub/downloads/' + encodeURIComponent('01_生物多樣性、外來種危機與生態保育_圖解教學簡報.pptx')
-      },
-      {
-        id: 'biomagnify', omrId: 22, sem: 'g7b', ch: 'h7b-ch5', theme: 'rose',
-        chap: '七下 Ch5｜5-2 生物多樣性危機',
-        title: '☠️ 生物放大作用（重金屬・農藥與食安）',
-        comic: '☠️ AI 彩漫：《毒物追蹤特務：食物鏈生物放大》',
-        desc: '五階層海洋重金屬 0.04→400 ppm 累積模擬、3 關重金屬/DDT/底食排序、能量正塔 vs 毒物倒塔 8 格圖解填圖！',
-        pills: ['☠️ 萬倍濃縮模擬', '🧠 3關毒物排序', '🩻 正倒塔8格填圖', '🎨 AI動漫彩漫'],
-        hubUrl: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/',
-        labUrl: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lab/',
-        orderParam: 'order', labelParam: 'label', slidesUrl: '',
-        wsPdf: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/downloads/' + encodeURIComponent('01_生物放大作用（重金屬・農藥累積與食安保育）_漫畫任務自主學習單.pdf'),
-        keyPdf: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/downloads/' + encodeURIComponent('02_生物放大作用（重金屬・農藥累積與食安保育）_漫畫任務自主學習單_教師參考答案版.pdf'),
-        signPdf: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/downloads/' + encodeURIComponent('03_公開授課觀課簽到單.pdf'),
-        pptxUrl: 'https://otterlin.github.io/bio7-srl-hub/biomagnify-lesson-hub/downloads/' + encodeURIComponent('01_生物放大作用（重金屬・農藥累積與食安保育）_圖解教學簡報.pptx')
-      }
-    ];
+    const UNITS = window.BIO_UNITS || [];
 
     function withApi(baseUrl, mode = '', hash = '') {
       const p = new URLSearchParams();
@@ -1548,8 +1048,6 @@
     const PIERENT_LOCAL_KEY = 'pierent_fb_local_attempts_v1';
     const WEEKLY_UNIT_KEY = 'srl_bio_weekly_unit_v1';
     const MASTERED_TAGS_KEY = 'srl_bio_mastered_tags_v1';
-    const TEACHER_PIN = '9502';
-    const PIN_SESSION_KEY = 'srl_teacher_pin_ok';
     let searchQuery = '';
     let reviewListOpen = true;
 
@@ -1722,16 +1220,6 @@
       document.getElementById('masterQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(mUrl)}`;
       renderPassportDashboard();
 
-      const pill = document.getElementById('globalCloudPill');
-      if (globalApi) {
-        pill.className = 'cloud-pill ok teacher-only-ctrl';
-        pill.textContent = '🟢 全站已綁定 Google Sheet';
-      } else {
-        pill.className = 'cloud-pill teacher-only-ctrl';
-        pill.textContent = '⚪ 雲端試算表：未綁定（可單獨於各單元設定）';
-      }
-
-      const isTeacher = document.body.classList.contains('mode-teacher') && sessionStorage.getItem(PIN_SESSION_KEY) === '1';
       const passport = readPassport();
       const q = (searchQuery || '').trim().toLowerCase();
       const baseShown = activeChapter === 'all' ? UNITS : (activeChapter === 'g7a' || activeChapter === 'g7b') ? UNITS.filter(u => u.sem === activeChapter) : UNITS.filter(u => u.ch === activeChapter);
@@ -1750,13 +1238,9 @@
         const labMain = withApi(u.labUrl);
         const labOrder = withApi(u.labUrl, u.orderParam);
         const labLabel = withApi(u.labUrl, u.labelParam);
-        const hubMain = withApi(u.hubUrl);
-        const hubAdmin = withApi(u.hubUrl, '', '#admin');
-        const hubFb = withApi(u.hubUrl, '', '#feedback');
-        const omrId2 = String(u.omrId || (idx + 1)).padStart(2, '0');
+const omrId2 = String(u.omrId || (idx + 1)).padStart(2, '0');
         const quizPdf = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/quizzes/${omrId2}_${u.id}_quiz.pdf`;
-        const quizKeyPdf = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/quizzes/${omrId2}_${u.id}_key.pdf`;
-        const onlineQuizUrl = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/quiz.html?unit=${u.id}` + (globalApi ? `&api=${encodeURIComponent(globalApi)}` : '');
+const onlineQuizUrl = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/quiz.html?unit=${u.id}` + (globalApi ? `&api=${encodeURIComponent(globalApi)}` : '');
         const omrScanUrl = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/?unit=${u.id}` + (globalApi ? `&api=${encodeURIComponent(globalApi)}` : '');
         const slidesHref = u.slidesUrl || ('https://otterlin.github.io/phychem-srl-hub/slides/?unit=' + u.id);
         const simHref = 'https://otterlin.github.io/phychem-srl-hub/sim-lab/?unit=' + u.id;
@@ -1776,23 +1260,7 @@
           'digest': { id: '2-4', lbl: '📖 探究彩漫' }
         };
         const inqComic = INQUIRY_COMIC_MAP[u.id];
-        const teacherPanelHtml = isTeacher ? `
-            <div class="teacher-panel" style="display:block;">
-              <div class="teacher-panel-title">👨‍🏫 教師已驗證｜公開授課・說觀議課・解答下載與 OMR 管理</div>
-              <div class="btn-row" style="margin-top:0;">
-                <a class="btn sky sm" href="${hubMain}" target="_blank">🏫 單元入口網</a>
-                ${u.studioUrl ? `<a class="btn indigo sm" href="${u.studioUrl}" target="_blank">🔬 MicroScope Studio</a>` : ''}
-                <a class="btn emerald sm" href="${omrScanUrl}" target="_blank">📷 OMR 讀卡</a>
-                <a class="btn teal sm" href="${hubAdmin}" target="_blank">⚙️ 管理後台</a>
-                <a class="btn amber sm" href="${hubFb}" target="_blank">📝 線上議課</a>
-                <a class="btn outline sm" href="${u.pptxUrl}" download>📊 PPTX</a>
-                <a class="btn outline sm" href="${u.keyPdf}" target="_blank">✅ 學習單解答</a>
-                <a class="btn outline sm" href="${quizKeyPdf}" target="_blank" style="border-color:#34d399; color:#86efac;">✅ 測驗卷解答</a>
-                ${u.signPdf ? `<a class="btn outline sm" href="${u.signPdf}" target="_blank">✍️ 簽到單</a>` : ''}
-              </div>
-            </div>` : '';
-
-        return `
+return `
           <article class="unit-card ${u.theme}">
             <div class="unit-head">
               <div>
@@ -1829,7 +1297,6 @@
               ${u.studioUrl ? `<a class="btn outline sm" href="${u.studioUrl}" target="_blank" style="border-color:#818cf8; color:#c7d2fe;">🔬 顯微量測</a>` : ''}
             </div>
 
-            ${teacherPanelHtml}
           </article>
         `;
       }).join('');
@@ -1837,13 +1304,11 @@
       grid.querySelectorAll('[data-unit-qr]').forEach(btn => {
         const u = UNITS[Number(btn.dataset.unitQr)];
         btn.addEventListener('click', () => {
-          const isTeacher = document.body.classList.contains('mode-teacher');
-          const url = isTeacher ? withApi(u.hubUrl) : withApi(u.labUrl);
-          const title = isTeacher ? `🏫 ${u.title}｜公開授課入口網` : `🧪 ${u.title}｜學生互動實驗室`;
-          const sub = isTeacher
-            ? '觀課師長掃碼瀏覽說觀課流程、下載檔案或填寫線上議課建議'
-            : '學生掃碼直接進入實驗室、路徑排序遊戲與 8 格解剖填圖測驗';
-          openQrModal(title, sub, url);
+          openQrModal(
+            `🧪 ${u.title}｜學生互動實驗室`,
+            '學生掃碼直接進入本單元互動實驗室、排序遊戲與 8 格填圖測驗',
+            withApi(u.labUrl)
+          );
         });
       });
     }
@@ -1878,51 +1343,8 @@
       toggleRevBtn.addEventListener('click', () => { reviewListOpen = !reviewListOpen; renderPassportDashboard(); });
     }
 
-    const btnStu = document.getElementById('btnRoleStudent');
-    const btnTch = document.getElementById('btnRoleTeacher');
-    btnStu.addEventListener('click', () => {
-      document.body.classList.remove('mode-teacher');
-      btnStu.className = 'role-btn active-stu';
-      btnTch.className = 'role-btn';
-      btnTch.textContent = sessionStorage.getItem(PIN_SESSION_KEY) === '1'
-        ? '👨‍🏫 教師公開授課模式（已驗證）' : '🔒 教師公開授課模式（需 PIN 碼）';
-      renderUnits();
-    });
-    btnTch.addEventListener('click', () => {
-      if (sessionStorage.getItem(PIN_SESSION_KEY) !== '1') {
-        const pin = prompt('🔒 教師公開授課模式包含 PPTX、參考解答與 OMR 管理後台，請輸入教師 4 位數 PIN 碼：');
-        if (pin === null) return;
-        if (pin.trim() !== TEACHER_PIN) {
-          alert('❌ 教師 PIN 碼不正確，已保持於學生自主學習模式！');
-          return;
-        }
-        sessionStorage.setItem(PIN_SESSION_KEY, '1');
-      }
-      document.body.classList.add('mode-teacher');
-      btnStu.className = 'role-btn';
-      btnTch.className = 'role-btn active-tch';
-      btnTch.textContent = '👨‍🏫 教師公開授課模式（已驗證）';
-      renderUnits();
-    });
     window.addEventListener('storage', e => {
       if (e.key === PASSPORT_KEY || e.key === PIERENT_LOCAL_KEY) renderUnits();
-    });
-
-    // Cloud drawer
-    const drawer = document.getElementById('cloudDrawer');
-    document.getElementById('toggleCloudDrawerBtn').addEventListener('click', () => drawer.classList.toggle('open'));
-    document.getElementById('saveGlobalApiBtn').addEventListener('click', () => {
-      globalApi = document.getElementById('globalApiInput').value.trim();
-      if (globalApi) localStorage.setItem(GLOBAL_API_KEY, globalApi);
-      else localStorage.removeItem(GLOBAL_API_KEY);
-      renderUnits();
-      drawer.classList.remove('open');
-    });
-    document.getElementById('clearGlobalApiBtn').addEventListener('click', () => {
-      globalApi = '';
-      localStorage.removeItem(GLOBAL_API_KEY);
-      document.getElementById('globalApiInput').value = '';
-      renderUnits();
     });
 
     // Modal
@@ -1947,8 +1369,7 @@
     } else {
       globalApi = (localStorage.getItem(GLOBAL_API_KEY) || '').trim();
     }
-    document.getElementById('globalApiInput').value = globalApi;
-    if (window.location.hash === '#teacher') btnTch.click();
+    if (window.location.hash === '#teacher') { window.location.replace('./teacher.html'); return; }
     renderUnits();
   </script>
 
