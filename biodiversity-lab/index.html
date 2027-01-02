@@ -58,8 +58,21 @@
     .lbl-slot.filled { border-style:solid; border-color:var(--teal); background:rgba(13,148,136,0.22); }
     .lbl-slot.ok { border-color:var(--green)!important; background:rgba(34,197,94,0.22)!important; }
     .lbl-slot.err { border-color:var(--red)!important; background:rgba(239,68,68,0.24)!important; }
-    .modal-bg { position:fixed; inset:0; background:rgba(5,10,22,0.9); display:none; align-items:center; justify-content:center; z-index:70; padding:16px; }
+        .modal-bg { position:fixed; inset:0; background:rgba(5,10,22,0.92); display:none; align-items:center; justify-content:center; z-index:10050; padding:16px; }
     .modal-bg.open { display:flex; }
+    .zoom-modal { position:fixed; inset:0; background:rgba(2,6,23,0.95); display:none; align-items:center; justify-content:center; z-index:10060; padding:16px; }
+    .zoom-modal.open { display:flex; }
+    .zoom-inner { background:#0b1224; border:2px solid #38bdf8; border-radius:16px; width:min(96vw,1180px); max-height:92vh; overflow:auto; padding:14px 16px; }
+    .inquiry-box { background:rgba(14,116,144,0.14); border:1.5px solid rgba(56,189,248,0.42); border-radius:13px; padding:12px 14px; margin:12px 0; }
+    .inquiry-box.reflect { background:rgba(124,58,237,0.14); border-color:rgba(192,132,252,0.45); }
+    .inquiry-box label { display:block; font-size:0.84rem; font-weight:800; color:#7dd3fc; margin-bottom:6px; }
+    .inquiry-box.reflect label { color:#e9d5ff; }
+    .inquiry-box select, .inquiry-box textarea { width:100%; background:#070d1c; color:#f8fafc; border:1px solid rgba(148,163,184,0.35); border-radius:9px; padding:8px 10px; font-size:0.86rem; font-family:inherit; margin-top:4px; }
+    .inquiry-box textarea { min-height:60px; resize:vertical; }
+    .svg-toolbar { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+    .svg-status-pill { font-size:0.74rem; font-weight:800; padding:3px 10px; border-radius:999px; background:rgba(250,204,21,0.16); border:1px solid rgba(250,204,21,0.45); color:#fde047; }
+    .svg-status-pill.revealed { background:rgba(74,222,128,0.16); border-color:rgba(74,222,128,0.45); color:#86efac; }
+    .save-toast { font-size:0.76rem; color:#86efac; font-weight:700; margin-top:6px; text-align:right; }
     .dash { background:#0f172a; border:1px solid rgba(56,189,248,0.45); border-radius:18px; width:min(98vw,1080px); max-height:92vh; overflow-y:auto; padding:18px 20px; }
     table { width:100%; border-collapse:collapse; font-size:0.8rem; margin-top:10px; }
     th, td { padding:7px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.08); white-space:nowrap; }
@@ -106,7 +119,7 @@
   <header>
     <div><h1 id="labTitle"></h1><p id="labSub"></p></div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button class="btn primary" id="openDashBtn" type="button">📊 全班統計與錯題人數看板</button>
+      <button class="btn primary" id="openDashBtn" type="button">🔒 教師看板（需PIN碼）</button>
     </div>
   </header>
 
@@ -147,7 +160,7 @@
     <section class="panel" id="panel-order">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <h2 style="color:var(--pink);">🧠 科學流程／路徑排序大挑戰（3 關）</h2>
-        <button class="btn outline" id="ordOpenDashBtn" type="button" style="border-color:var(--pink); color:#fbcfe8;">📊 查看全班正確率</button>
+        <button class="btn outline" id="ordOpenDashBtn" type="button" style="border-color:var(--pink); color:#fbcfe8;">🔒 教師看全班正確率</button>
       </div>
       <div class="grid-3" id="ordTabs"></div>
       <div style="background:rgba(15,23,42,0.85); border:1px solid rgba(244,114,182,0.3); border-radius:12px; padding:12px;">
@@ -170,7 +183,7 @@
     <section class="panel" id="panel-label">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <h2 id="lblMainTitle" style="color:var(--teal);"></h2>
-        <button class="btn outline" id="lblOpenDashBtn" type="button" style="border-color:var(--teal); color:#99f6e4;">🚨 查看各題錯題人數統計</button>
+        <button class="btn outline" id="lblOpenDashBtn" type="button" style="border-color:var(--teal); color:#99f6e4;">🔒 教師看錯題統計</button>
       </div>
             <div class="lbl-card" style="margin:12px 0; padding:12px; background:linear-gradient(135deg,#071a16,#1e1129); border:1px solid rgba(52,211,153,0.45);">
         <div style="font-size:0.86rem; font-weight:800; color:#6ee7b7; margin-bottom:8px; text-align:center;">🌿 生物多樣性三大層次 × 四大危機與外來入侵種 × 國際保育公約 8 格對照圖</div>
@@ -270,33 +283,136 @@
     const LKEY_ORD = 'srl_loc_ord_' + (UNIT_CONFIG.unit_id || 'default');
     const LKEY_LBL = 'srl_loc_lbl_' + (UNIT_CONFIG.unit_id || 'default');
 
+    const PASSPORT_KEY = 'srl_bio_passport_v1';
+    const STATE_KEY = 'srl_lab_state_' + (UNIT_CONFIG.unit_id || 'default');
+    const UNIT_SLUG = "biodiversity";
+    const PREDICT_OPTS = ["隨組別／時間呈現明顯遞增趨勢", "隨組別／時間呈現明顯遞減趨勢", "先升高達高峰後再下降回穩（鐘形／峰值曲線）", "全程維持穩定不變或僅在理論值上下微幅波動"];
+    const STAGE_HINTS = {"Q1": ["先找出最源頭的『起點條件／初始構造』放第 1 步，再一步步沿因果箭頭往後推演！", "確認『第 1 步（起點）』與『最後一步（最終結果）』的位置，再把中間轉折步驟銜接起來。"], "Q2": ["先找出最源頭的『起點條件／初始構造』放第 1 步，再一步步沿因果箭頭往後推演！", "確認『第 1 步（起點）』與『最後一步（最終結果）』的位置，再把中間轉折步驟銜接起來。"], "Q3": ["先找出最源頭的『起點條件／初始構造』放第 1 步，再一步步沿因果箭頭往後推演！", "確認『第 1 步（起點）』與『最後一步（最終結果）』的位置，再把中間轉折步驟銜接起來。"]};
+    const TEACHER_PIN = '9502';
+    const PIN_SESSION_KEY = 'srl_teacher_pin_ok';
+
     let gasApiUrl = '';
     let cloudData = { experiment:{records:[]}, pathway:{records:[]}, labeling:{records:[]} };
     let dashTab = 'label';
+    let showWrongNames = false;
 
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const shuffle = a => { const x = a.slice(); for (let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];} return x; };
     const getLoc = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch(_) { return []; } };
     const saveLoc = (k, rec) => { const l = getLoc(k); l.unshift(rec); localStorage.setItem(k, JSON.stringify(l.slice(0, 100))); };
+    function readState() { try { return JSON.parse(localStorage.getItem(STATE_KEY) || 'null') || {}; } catch(_) { return {}; } }
+    function writeState(patch) {
+      try {
+        const cur = readState();
+        const next = { ...cur, ...patch, savedAt: Date.now() };
+        localStorage.setItem(STATE_KEY, JSON.stringify(next));
+      } catch(_) {}
+    }
+    function syncPassport(patch, wrongTags) {
+      try {
+        const p = JSON.parse(localStorage.getItem(PASSPORT_KEY) || 'null') || { units: {} };
+        if (!p.units) p.units = {};
+        const u = p.units[UNIT_SLUG] || {};
+        Object.assign(u, patch);
+        u.labVisitedAt = Date.now();
+        if (u.expDone || u.ordDone || u.lblDone) u.labDone = true;
+        if (Array.isArray(wrongTags) && wrongTags.length) {
+          const prevW = Array.isArray(u.wrongs) ? u.wrongs : [];
+          const nowTs = Date.now();
+          wrongTags.forEach(tag => {
+            if (!prevW.some(w => w.tag === tag && (nowTs - (w.at || 0)) < 60000)) {
+              prevW.unshift({ tag, unit: UNIT_SLUG, unitTitle: UNIT_CONFIG.title, source: '互動實驗室', at: nowTs, url: location.href });
+            }
+          });
+          u.wrongs = prevW.slice(0, 20);
+        }
+        p.units[UNIT_SLUG] = u;
+        p.lastUnit = UNIT_SLUG;
+        p.lastTitle = UNIT_CONFIG.title;
+        p.lastStep = '互動實驗室';
+        p.lastUrl = location.href;
+        p.updatedAt = Date.now();
+        localStorage.setItem(PASSPORT_KEY, JSON.stringify(p));
+      } catch(_) {}
+    }
 
-    // Init Header & Mode Switch
+    // Restore student seat/name (optional in local mode)
+    const savedSt = readState();
+    const seatEl = document.getElementById('seatInput');
+    const nameEl = document.getElementById('nameInput');
+    if (seatEl) { seatEl.placeholder = '座號(選填)'; if (savedSt.seat) seatEl.value = savedSt.seat; seatEl.addEventListener('input', () => writeState({ seat: seatEl.value.trim() })); }
+    if (nameEl) { nameEl.placeholder = '姓名(本機免填)'; if (savedSt.name) nameEl.value = savedSt.name; nameEl.addEventListener('input', () => writeState({ name: nameEl.value.trim() })); }
+
+    // Init Header & Mode Switch (supports extra studio/microscope mode on cell-lab)
     document.getElementById('labTitle').textContent = `⚡ ${UNIT_CONFIG.title}｜互動實驗室`;
     document.getElementById('labSub').textContent = `${UNIT_CONFIG.grade} • ${UNIT_CONFIG.chapter}`;
     function setMode(m) {
+      if (m === 'microscope') m = 'studio';
       document.querySelectorAll('.mode-btn').forEach(b => {
-        b.className = 'mode-btn' + (b.dataset.mode === m ? (m==='exp'?' act-exp':(m==='order'?' act-ord':' act-lbl')) : '');
+        b.className = 'mode-btn' + (b.dataset.mode === m ? (m==='exp'?' act-exp':(m==='order'?' act-ord':(m==='label'?' act-lbl':' act-stu'))) : '');
       });
       document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${m}`));
+      const wrapEl = document.querySelector('.wrap');
+      if (wrapEl) wrapEl.classList.toggle('wide', m === 'studio');
+      if (m === 'studio') {
+        const fr = document.getElementById('microscopeFrame');
+        if (fr && !fr.src && fr.dataset && fr.dataset.src) fr.src = fr.dataset.src;
+      }
+      writeState({ activeMode: m });
     }
     document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
 
-    // --- MODE 1: Experiment ---
+    // --- MODE 1: Experiment + Hypothesis Prediction & Conclusion Reflection ---
     const expCfg = UNIT_CONFIG.experiment || { name:'實驗登錄', unit_label:'', instruction:'', sample_values:[10,9,8,7,6], trend_hint:'' };
     document.getElementById('expTitle').textContent = `📏 ${expCfg.name}`;
-    document.getElementById('expDesc').textContent = expCfg.instruction;
-    document.getElementById('expInputs').innerHTML = [0,1,2,3,4].map(i => `<div class="trial-box"><label style="font-size:0.8rem;color:#bbf7d0;">第 ${i+1} 次 (${esc(expCfg.unit_label)})</label><input type="number" step="any" id="ev-${i}" placeholder="數值" /></div>`).join('');
+    document.getElementById('expDesc').textContent = "記錄某淺山樣區移除「綠癌」小花蔓澤蘭後，連續 5 季調查到的本土原生植物物種豐富度（請實測或模擬記錄 5 次數值），上傳全班看板驗證棲地復育與防治外來入侵種對重建生物多樣性的關鍵效果！";
+
+    const expInputsEl = document.getElementById('expInputs');
+    const predBox = document.createElement('div');
+    predBox.className = 'inquiry-box';
+    predBox.innerHTML = `
+      <label for="expPredSel">🔮 步驟 1｜實驗前預測與假說（先寫預測再登錄數據，才是真正的科學探究！）</label>
+      <select id="expPredSel">
+        <option value="">-- 請先選擇你預測的數據趨勢 --</option>
+        ${PREDICT_OPTS.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}
+      </select>
+      <textarea id="expPredReason" placeholder="寫下你的科學理由（例：我認為...因為...）"></textarea>
+    `;
+    expInputsEl.parentNode.insertBefore(predBox, expInputsEl);
+
+    const expMsgEl = document.getElementById('expMsg');
+    const reflBox = document.createElement('div');
+    reflBox.className = 'inquiry-box reflect';
+    reflBox.innerHTML = `
+      <label for="expConclusion">📝 步驟 3｜對照預測寫一句實驗結論（你的 5 次數據是否支持原本的假說？為什麼？）</label>
+      <textarea id="expConclusion" placeholder="例：實測 5 次平均為 ...，趨勢與我原本預測【相符／不符】，這說明了..."></textarea>
+      <div class="save-toast" id="expSaveToast">💾 本頁預測、數據與結論將自動保存於本機裝置，重新整理不遺失</div>
+    `;
+    expMsgEl.parentNode.insertBefore(reflBox, expMsgEl);
+
+    const predSelEl = document.getElementById('expPredSel');
+    const predReasonEl = document.getElementById('expPredReason');
+    const conclusionEl = document.getElementById('expConclusion');
+    if (savedSt.predSel) predSelEl.value = savedSt.predSel;
+    if (savedSt.predReason) predReasonEl.value = savedSt.predReason;
+    if (savedSt.conclusion) conclusionEl.value = savedSt.conclusion;
+
+    expInputsEl.innerHTML = [0,1,2,3,4].map(i => `<div class="trial-box"><label style="font-size:0.8rem;color:#bbf7d0;">第 ${i+1} 次 (${esc(expCfg.unit_label)})</label><input type="number" step="any" id="ev-${i}" placeholder="實測數值" /></div>`).join('');
     const evInputs = [0,1,2,3,4].map(i => document.getElementById(`ev-${i}`));
+    if (Array.isArray(savedSt.expVals)) {
+      savedSt.expVals.forEach((v, i) => { if (evInputs[i] && v !== '' && v !== null && v !== undefined) evInputs[i].value = v; });
+    }
+
+    function persistExpDraft() {
+      writeState({
+        expVals: evInputs.map(el => el.value),
+        predSel: predSelEl.value,
+        predReason: predReasonEl.value,
+        conclusion: conclusionEl.value
+      });
+    }
     function recalcExp() {
+      persistExpDraft();
       const vs = evInputs.map(el => parseFloat(el.value));
       if (vs.every(v => !isNaN(v))) {
         const avg = vs.reduce((a,b)=>a+b,0)/5;
@@ -309,92 +425,273 @@
       }
     }
     evInputs.forEach(el => el.addEventListener('input', recalcExp));
-    document.getElementById('fillSampleBtn').addEventListener('click', () => { (expCfg.sample_values||[240,225,212,200,190]).forEach((v,i)=>{ evInputs[i].value = v; }); recalcExp(); });
-    document.getElementById('clearExpBtn').addEventListener('click', () => { evInputs.forEach(e=>e.value=''); document.getElementById('expAvg').textContent='--'; });
+    [predSelEl, predReasonEl, conclusionEl].forEach(el => el.addEventListener('input', persistExpDraft));
+    recalcExp();
+
+    const fillBtn = document.getElementById('fillSampleBtn');
+    if (fillBtn) {
+      fillBtn.textContent = '🎲 產生一組模擬實測數據（含自然誤差）';
+      fillBtn.addEventListener('click', () => {
+        const base = expCfg.sample_values || [240,225,212,200,190];
+        const jittered = base.map(v => {
+          const mag = Math.max(0.2, Math.abs(v) * 0.08);
+          const nv = v + (Math.random() * 2 - 1) * mag;
+          return Number(nv.toFixed(Number.isInteger(v) ? 0 : 1));
+        });
+        jittered.forEach((v, i) => { evInputs[i].value = v; });
+        recalcExp();
+        const msg = document.getElementById('expMsg');
+        msg.className = 'feedback ok show';
+        msg.textContent = '🎲 已產生一組含自然隨機誤差的模擬實測數據！請觀察平均與趨勢，對照你的預測寫下結論。';
+      });
+    }
+    document.getElementById('clearExpBtn').addEventListener('click', () => {
+      evInputs.forEach(e => e.value = '');
+      predSelEl.value = ''; predReasonEl.value = ''; conclusionEl.value = '';
+      document.getElementById('expAvg').textContent = '--';
+      document.getElementById('expSd').textContent = '--';
+      document.getElementById('expDiff').textContent = '--';
+      document.getElementById('expHint').textContent = '輸入 5 次計算';
+      persistExpDraft();
+    });
     document.getElementById('uploadExpBtn').addEventListener('click', async () => {
-      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      let name = nameEl.value.trim(), seat = seatEl.value.trim();
       const times = evInputs.map(el => parseFloat(el.value));
       const msg = document.getElementById('expMsg');
-      if (!name || times.some(isNaN)) { msg.className='feedback err show'; msg.textContent='⚠️ 請填妥姓名與全部 5 次數值！'; return; }
+      if (times.some(isNaN)) { msg.className='feedback err show'; msg.textContent='⚠️ 請先填妥全部 5 次量測數值（或點擊「🎲 產生一組模擬實測數據」）！'; return; }
+      if (!predSelEl.value && !predReasonEl.value.trim()) {
+        msg.className='feedback err show'; msg.textContent='🔮 建議先在上方「步驟 1」完成你的實驗前預測，再儲存／上傳紀錄！'; return;
+      }
+      if (gasApiUrl && !name) { msg.className='feedback err show'; msg.textContent='⚠️ 已連線教師雲端看板，請先於上方填寫姓名再上傳！'; return; }
+      if (!name) name = '本機練習生';
+      if (!seat) seat = '00';
       const avg = Number((times.reduce((a,b)=>a+b,0)/5).toFixed(1)), diff51 = Number((times[4]-times[0]).toFixed(1));
-      const rec = { seat, name, modeLabel: expCfg.name, times, avg, diff51 };
+      const rec = { seat, name, modeLabel: expCfg.name, times, avg, diff51, prediction: predSelEl.value, conclusion: conclusionEl.value.trim() };
       saveLoc(LKEY_EXP, rec);
+      syncPassport({ expDone: true, expAvg: avg });
       if (gasApiUrl) {
         try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ ...rec, mode:'experiment' }) }); } catch(_) {}
       }
-      msg.className='feedback ok show'; msg.textContent=`✅ ${name} 的五次實驗數據（平均 ${avg} ${expCfg.unit_label}）已送出！`;
+      msg.className='feedback ok show';
+      msg.textContent=`✅ ${name} 的五次實驗數據（平均 ${avg} ${expCfg.unit_label}）與預測結論已保存至本機${gasApiUrl ? '並同步至雲端看板' : '自主學習護照'}！`;
     });
 
-    // --- MODE 2: Ordering Game (4 Stages) ---
+    // --- MODE 2: Ordering Game (Tiered Hints & Must Fix Before Advancing) ---
     const STAGES = UNIT_CONFIG.ordering_stages || [];
-    let ordIdx = 0, ordBanks = STAGES.map(s => shuffle(s.cards)), ordPlaced = STAGES.map(s => new Array(s.answer.length).fill(null));
-    let ordChecked = STAGES.map(() => false), ordFirst = STAGES.map(() => null), ordStart = Date.now();
+    let ordIdx = savedSt.ordIdx || 0;
+    if (ordIdx >= STAGES.length) ordIdx = 0;
+    let ordBanks = STAGES.map(s => shuffle(s.cards));
+    let ordPlaced = (Array.isArray(savedSt.ordPlaced) && savedSt.ordPlaced.length === STAGES.length)
+      ? savedSt.ordPlaced : STAGES.map(s => new Array(s.answer.length).fill(null));
+    let ordChecked = STAGES.map(() => false);
+    let ordAttempts = (Array.isArray(savedSt.ordAttempts) && savedSt.ordAttempts.length === STAGES.length)
+      ? savedSt.ordAttempts : STAGES.map(() => 0);
+    let ordCleared = (Array.isArray(savedSt.ordCleared) && savedSt.ordCleared.length === STAGES.length)
+      ? savedSt.ordCleared : STAGES.map(() => false);
+    let ordFirst = (Array.isArray(savedSt.ordFirst) && savedSt.ordFirst.length === STAGES.length)
+      ? savedSt.ordFirst : STAGES.map(() => null);
+    let ordHintLevel = STAGES.map(() => 0);
+    let ordStart = Date.now();
+
+    function persistOrderState() {
+      writeState({ ordIdx, ordPlaced, ordAttempts, ordCleared, ordFirst });
+    }
+
     function renderOrder() {
       const st = STAGES[ordIdx]; if (!st) return;
       const cmap = Object.fromEntries(st.cards.map(c => [c.id, c]));
       document.getElementById('ordTabs').innerHTML = STAGES.map((s,i) => {
-        const icon = ordFirst[i]===true?'✅':(ordFirst[i]===false?'❌':(i===ordIdx?'🔵':'⚪'));
+        const icon = ordCleared[i] ? (ordFirst[i]===true ? '✅' : '🔧✅') : (ordAttempts[i] > 0 ? '⚠️' : (i===ordIdx ? '🔵' : '⚪'));
         return `<button class="btn ${i===ordIdx?'pink':'outline'}" data-os="${i}" type="button" style="justify-content:space-between;"><span>${esc(s.shortName)}</span><span>${icon}</span></button>`;
       }).join('');
-      document.querySelectorAll('[data-os]').forEach(b => b.addEventListener('click', () => { ordIdx = Number(b.dataset.os); renderOrder(); }));
+      document.querySelectorAll('[data-os]').forEach(b => b.addEventListener('click', () => { ordIdx = Number(b.dataset.os); persistOrderState(); renderOrder(); }));
       document.getElementById('ordTitle').textContent = st.title;
       document.getElementById('ordDesc').textContent = st.desc;
-      document.getElementById('ordTrap').textContent = st.trapNote || '';
-      const pl = ordPlaced[ordIdx], chk = ordChecked[ordIdx];
+
+      const hLvl = ordHintLevel[ordIdx];
+      const hArr = STAGE_HINTS[st.id] || ['思考每一步的因果先後順序：誰是起點、誰是結果？', '請先確認第 1 步（最初始原因）與最後 1 步（最終結果）的位置！'];
+      const trapEl = document.getElementById('ordTrap');
+      if (ordCleared[ordIdx]) {
+        trapEl.innerHTML = `<span style="color:#86efac;">✅ 本關已通關！</span>`;
+      } else {
+        const hintMsg = hLvl === 0
+          ? '💡 先憑科學概念嘗試排序！卡關時再點右側按鈕逐步開啟分層線索（不會直接劇透答案）。'
+          : (hLvl === 1 ? `🧭 分層提示 1（方向線索）：${esc(hArr[0])}` : `🔑 分層提示 2（關鍵錨點）：${esc(hArr[1] || hArr[0])}`);
+        trapEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span>${hintMsg}</span>${hLvl < 2 ? `<button class="btn outline" id="btnOrdHint" type="button" style="padding:4px 10px;font-size:0.74rem;border-color:#facc15;color:#fde047;">💡 請求第 ${hLvl+1} 層線索</button>` : ''}</div>`;
+        const hb = document.getElementById('btnOrdHint');
+        if (hb) hb.addEventListener('click', () => { ordHintLevel[ordIdx] = Math.min(2, ordHintLevel[ordIdx] + 1); renderOrder(); });
+      }
+
+      const pl = ordPlaced[ordIdx], chk = ordChecked[ordIdx], att = ordAttempts[ordIdx];
+      const showSlotMarks = chk && (ordCleared[ordIdx] || att >= 2);
       document.getElementById('ordSlots').innerHTML = pl.map((cid, i) => {
         const c = cid ? cmap[cid] : null;
-        const cls = 'slot' + (c?' filled':'') + (chk?(cid===st.answer[i]?' ok':' err'):'');
+        const cls = 'slot' + (c?' filled':'') + (showSlotMarks ? (cid===st.answer[i]?' ok':' err') : '');
         return `${i>0?'<span style="color:var(--pink);font-weight:900;">➔</span>':''}<div class="${cls}" data-rm="${i}"><div style="font-size:0.7rem;color:var(--muted);">步驟 ${i+1}</div><div style="font-weight:800;font-size:0.84rem;">${c?esc(c.label):'點下方卡片'}</div></div>`;
       }).join('');
-      document.querySelectorAll('[data-rm]').forEach(el => el.addEventListener('click', () => { pl[Number(el.dataset.rm)] = null; ordChecked[ordIdx] = false; renderOrder(); }));
+      document.querySelectorAll('[data-rm]').forEach(el => el.addEventListener('click', () => {
+        pl[Number(el.dataset.rm)] = null; ordChecked[ordIdx] = false; persistOrderState(); renderOrder();
+      }));
       const used = new Set(pl.filter(Boolean));
       document.getElementById('ordBank').innerHTML = ordBanks[ordIdx].filter(c => !used.has(c.id)).map(c =>
         `<button class="chip" data-add="${c.id}" type="button">${esc(c.label)}<div style="font-size:0.7rem;color:var(--muted);">${esc(c.sub||'')}</div></button>`
       ).join('') || '<span style="color:var(--muted);font-size:0.82rem;">卡片已全部填入空格！</span>';
       document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
-        const ei = pl.indexOf(null); if (ei >= 0) { pl[ei] = b.dataset.add; ordChecked[ordIdx] = false; renderOrder(); }
+        const ei = pl.indexOf(null); if (ei >= 0) { pl[ei] = b.dataset.add; ordChecked[ordIdx] = false; persistOrderState(); renderOrder(); }
       }));
+
       const fb = document.getElementById('ordFb');
       if (chk) {
         const ok = pl.every((id, i) => id === st.answer[i]);
-        fb.className = 'feedback show ' + (ok ? 'ok' : 'err');
-        fb.innerHTML = (ok ? '<strong>🎉 本關排序完全正確！</strong> ' : '<strong>❌ 部分順序有誤！</strong> ') + `<br/>💡 解析：${esc(st.explain)}`;
-      } else fb.className = 'feedback';
-      document.getElementById('ordNextBtn').style.display = (chk && ordIdx < STAGES.length - 1) ? 'inline-flex' : 'none';
-      document.getElementById('ordUploadBtn').style.display = ordFirst.every(v => v !== null) ? 'inline-flex' : 'none';
+        const rightCnt = pl.filter((id, i) => id === st.answer[i]).length;
+        if (ok) {
+          fb.className = 'feedback show ok';
+          fb.innerHTML = `<strong>🎉 本關排序完全正確！</strong><br/>💡 科學解析：${esc(st.explain)}`;
+        } else if (att === 1) {
+          fb.className = 'feedback show err';
+          fb.innerHTML = `<strong>🔍 第 1 次檢核：你排對了 ${rightCnt} / ${st.answer.length} 步（暫不劇透正解）！</strong><br/>🧭 線索：${esc(hArr[0])}<br/>👉 請點擊想調整的步驟卡片收回重排，修正後再送出檢查！`;
+        } else {
+          const firstCard = cmap[st.answer[0]];
+          fb.className = 'feedback show err';
+          fb.innerHTML = `<strong>⚠️ 第 ${att} 次檢核：答對 ${rightCnt} / ${st.answer.length} 步（紅框為待修正位置）！</strong><br/>🔑 進階線索：第 1 步應為「${esc(firstCard ? firstCard.label : '')}」；${esc(hArr[1] || hArr[0])}<br/>👉 請把紅框步驟修正成全綠即可解鎖下一關！`;
+        }
+      } else if (ordCleared[ordIdx]) {
+        fb.className = 'feedback show ok';
+        fb.innerHTML = `<strong>✅ 本關已完成！</strong><br/>💡 科學解析：${esc(st.explain)}`;
+      } else {
+        fb.className = 'feedback';
+      }
+      document.getElementById('ordNextBtn').style.display = (ordCleared[ordIdx] && ordIdx < STAGES.length - 1) ? 'inline-flex' : 'none';
+      document.getElementById('ordUploadBtn').style.display = ordCleared.every(Boolean) ? 'inline-flex' : 'none';
     }
+
     document.getElementById('ordCheckBtn').addEventListener('click', () => {
       const st = STAGES[ordIdx], pl = ordPlaced[ordIdx];
       if (pl.some(v => v === null)) { const fb=document.getElementById('ordFb'); fb.className='feedback show err'; fb.textContent='⚠️ 請將全部空格排滿再送出檢查！'; return; }
       const ok = pl.every((id, i) => id === st.answer[i]);
       ordChecked[ordIdx] = true;
+      ordAttempts[ordIdx] = (ordAttempts[ordIdx] || 0) + 1;
       if (ordFirst[ordIdx] === null) ordFirst[ordIdx] = ok;
+      if (ok) ordCleared[ordIdx] = true;
+      persistOrderState();
+      if (ordCleared.every(Boolean)) {
+        const cc = ordFirst.filter(Boolean).length;
+        const wrongSt = STAGES.filter((_, i) => !ordFirst[i]).map(s => s.shortName);
+        syncPassport({ ordDone: true, ordScore: Math.round((cc / STAGES.length) * 100) }, wrongSt);
+      }
       renderOrder();
     });
-    document.getElementById('ordClearBtn').addEventListener('click', () => { ordPlaced[ordIdx] = new Array(STAGES[ordIdx].answer.length).fill(null); ordChecked[ordIdx] = false; renderOrder(); });
-    document.getElementById('ordNextBtn').addEventListener('click', () => { if (ordIdx < STAGES.length - 1) { ordIdx++; renderOrder(); } });
+    document.getElementById('ordClearBtn').addEventListener('click', () => {
+      ordPlaced[ordIdx] = new Array(STAGES[ordIdx].answer.length).fill(null);
+      ordChecked[ordIdx] = false;
+      persistOrderState();
+      renderOrder();
+    });
+    document.getElementById('ordNextBtn').addEventListener('click', () => { if (ordIdx < STAGES.length - 1) { ordIdx++; persistOrderState(); renderOrder(); } });
     document.getElementById('ordUploadBtn').addEventListener('click', async () => {
-      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      let name = nameEl.value.trim(), seat = seatEl.value.trim();
       const fb = document.getElementById('ordFb');
-      if (!name) { fb.className='feedback show err'; fb.textContent='⚠️ 請先於上方輸入姓名！'; return; }
+      if (gasApiUrl && !name) { fb.className='feedback show err'; fb.textContent='⚠️ 已連線教師雲端看板，請先於上方輸入姓名！'; return; }
+      if (!name) name = '本機練習生';
+      if (!seat) seat = '00';
       const results = ordFirst.map(Boolean), cc = results.filter(Boolean).length, acc = Math.round((cc / STAGES.length) * 100);
-      const mis = STAGES.filter((_,i)=>!results[i]).map(s=>s.shortName).join('、') || '✨ 全對';
+      const mis = STAGES.filter((_,i)=>!results[i]).map(s=>s.shortName).join('、') || '✨ 首次全對';
       const rec = { seat, name, results, correctCount: cc, accuracy: acc, durationSec: Math.floor((Date.now()-ordStart)/1000), misconception: mis };
       saveLoc(LKEY_ORD, rec);
+      syncPassport({ ordDone: true, ordScore: acc }, STAGES.filter((_,i)=>!results[i]).map(s=>s.shortName));
       if (gasApiUrl) { try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ type:'pathway', ...rec }) }); } catch(_) {} }
-      fb.className='feedback show ok'; fb.textContent=`🎉 ${name} 的排序測驗（${cc}/${STAGES.length} 題正確，${acc}%）已送出至全班看板！`;
+      fb.className='feedback show ok'; fb.textContent=`🎉 ${name} 的排序測驗（首次答對 ${cc}/${STAGES.length} 關，${acc}%，全部已修正通關）已保存！`;
     });
 
-    // --- MODE 3: 8-Blank Labeling Quiz (With Wrong-Count Analytics) ---
+    // --- MODE 3: 8-Blank Labeling Quiz (Blind SVG Diagram + Zoom + Sequential ①~④ / ⑤~⑧) ---
     const LCFG = UNIT_CONFIG.labeling_quiz || { title:'8 格填圖測驗', items:[] };
     const LITEMS = LCFG.items || [];
     const LMAP = Object.fromEntries(LITEMS.map(it => [it.id, it]));
-    let lblBank = shuffle(LITEMS), lblPlaced = new Array(LITEMS.length).fill(null), lblSel = 0, lblChecked = false, lblFirst = null, lblStart = Date.now();
+    let lblBank = shuffle(LITEMS);
+    let lblPlaced = (Array.isArray(savedSt.lblPlaced) && savedSt.lblPlaced.length === LITEMS.length) ? savedSt.lblPlaced : new Array(LITEMS.length).fill(null);
+    let lblSel = 0, lblChecked = !!savedSt.lblChecked, lblFirst = savedSt.lblFirst || null, lblStart = Date.now();
     document.getElementById('lblMainTitle').textContent = `🩻 ${LCFG.title}`;
-    document.getElementById('lblLeftTitle').textContent = LCFG.left_panel_title || '區塊一（①～③ ＋ ⑦）';
-    document.getElementById('lblRightTitle').textContent = LCFG.right_panel_title || '區塊二（④～⑥ ＋ ⑧）';
+    document.getElementById('lblLeftTitle').textContent = '左側編號（①～④）';
+    document.getElementById('lblRightTitle').textContent = '右側編號（⑤～⑧）';
+
+    const lblSvg = document.querySelector('#panel-label svg');
+    let svgStatusPill = null;
+    if (lblSvg) {
+      const svgParent = lblSvg.parentElement;
+      const tb = document.createElement('div');
+      tb.className = 'svg-toolbar';
+      tb.innerHTML = `
+        <span class="svg-status-pill" id="svgMaskPill">🔒 評量盲圖模式（圖上答案文字已隱藏，交卷批改後自動揭曉）</span>
+        <button class="btn outline" id="btnZoomSvg" type="button" style="padding:5px 11px;font-size:0.78rem;border-color:#38bdf8;color:#7dd3fc;">🔍 放大檢視原圖</button>
+      `;
+      svgParent.insertBefore(tb, lblSvg);
+      svgStatusPill = document.getElementById('svgMaskPill');
+
+      lblSvg.querySelectorAll('text').forEach(t => {
+        t.dataset.origTxt = (t.textContent || '').trim();
+      });
+
+      const zm = document.createElement('div');
+      zm.className = 'zoom-modal';
+      zm.id = 'svgZoomModal';
+      zm.innerHTML = `
+        <div class="zoom-inner">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="color:#7dd3fc;">🔍 圖解放大檢視（可雙指或捲動細看）</strong>
+            <button class="btn outline" id="btnCloseZoom" type="button" style="border-color:var(--red);color:#ff7b93;">✕ 關閉放大</button>
+          </div>
+          <div id="svgZoomHost" style="min-width:760px;"></div>
+        </div>
+      `;
+      document.body.appendChild(zm);
+      document.getElementById('btnZoomSvg').addEventListener('click', () => {
+        const host = document.getElementById('svgZoomHost');
+        host.innerHTML = '';
+        const clone = lblSvg.cloneNode(true);
+        clone.style.maxHeight = 'none';
+        clone.style.width = '100%';
+        host.appendChild(clone);
+        zm.classList.add('open');
+      });
+      document.getElementById('btnCloseZoom').addEventListener('click', () => zm.classList.remove('open'));
+      zm.addEventListener('click', e => { if (e.target === zm) zm.classList.remove('open'); });
+    }
+
+    function applySvgBlindMode(revealed) {
+      if (!lblSvg) return;
+      const keepExact = /^[①②③④⑤⑥⑦⑧Tt]|^(b\s*➔\s*[qb]|⬇.*|⬆.*|➔|→|←|vs\.?)$/;
+      const keepGroupHdr = /[（(][①②③④⑤⑥⑦⑧][～\-・][①②③④⑤⑥⑦⑧][）)]/;
+      lblSvg.querySelectorAll('text').forEach(t => {
+        const orig = t.dataset.origTxt || '';
+        if (revealed) {
+          t.textContent = orig;
+          t.style.opacity = '1';
+        } else {
+          if (keepExact.test(orig) || keepGroupHdr.test(orig)) {
+            t.textContent = orig;
+            t.style.opacity = '1';
+          } else {
+            const numMatch = orig.match(/[①②③④⑤⑥⑦⑧]/);
+            if (numMatch) {
+              t.textContent = `${numMatch[0]} 【 ? 待填 】`;
+              t.style.opacity = '0.95';
+            } else {
+              t.textContent = '••••••';
+              t.style.opacity = '0.28';
+            }
+          }
+        }
+      });
+      if (svgStatusPill) {
+        svgStatusPill.classList.toggle('revealed', revealed);
+        svgStatusPill.textContent = revealed
+          ? '🔓 已完成批改：完整圖解標註已解鎖顯示！'
+          : '🔒 評量盲圖模式（圖上答案文字已隱藏，交卷批改後自動揭曉）';
+      }
+    }
 
     function renderLabelQuiz() {
+      applySvgBlindMode(lblChecked);
       const makeSlotHtml = idx => {
         const it = LITEMS[idx]; if (!it) return '';
         const pid = lblPlaced[idx], pObj = pid ? LMAP[pid] : null;
@@ -402,11 +699,12 @@
         const cls = 'lbl-slot' + (pObj?' filled':'') + (idx===lblSel&&!lblChecked?' sel':'') + (ok?' ok':'') + (err?' err':'');
         return `<div class="${cls}" data-ls="${idx}"><div><strong style="color:#5eead4;">${esc(it.num)}</strong> <span style="font-size:0.76rem;color:var(--muted);">(${esc(it.hint)})</span></div><div style="text-align:right;"><strong style="color:#fff;">${pObj?esc(pObj.label):'點擊填入'}</strong>${err?`<div style="font-size:0.7rem;color:#fde047;">正解：${esc(it.label)}</div>`:''}</div></div>`;
       };
-      document.getElementById('lblLeftSlots').innerHTML = [0,1,2,6].map(makeSlotHtml).join('');
-      document.getElementById('lblRightSlots').innerHTML = [3,4,5,7].map(makeSlotHtml).join('');
+      document.getElementById('lblLeftSlots').innerHTML = [0,1,2,3].map(makeSlotHtml).join('');
+      document.getElementById('lblRightSlots').innerHTML = [4,5,6,7].map(makeSlotHtml).join('');
       document.querySelectorAll('[data-ls]').forEach(el => el.addEventListener('click', () => {
         const i = Number(el.dataset.ls);
         if (lblPlaced[i]) { lblPlaced[i] = null; lblSel = i; lblChecked = false; } else { lblSel = i; }
+        writeState({ lblPlaced, lblChecked });
         renderLabelQuiz();
       }));
       const used = new Set(lblPlaced.filter(Boolean));
@@ -415,7 +713,12 @@
       ).join('') || '<span style="color:var(--muted);font-size:0.82rem;">全部 8 張標籤已填入，請點「✅ 送出 8 格填圖批改」！</span>';
       document.querySelectorAll('[data-lc]').forEach(b => b.addEventListener('click', () => {
         const target = (lblSel >= 0 && !lblPlaced[lblSel]) ? lblSel : lblPlaced.indexOf(null);
-        if (target >= 0) { lblPlaced[target] = b.dataset.lc; lblChecked = false; const nx = lblPlaced.indexOf(null); lblSel = nx >= 0 ? nx : -1; renderLabelQuiz(); }
+        if (target >= 0) {
+          lblPlaced[target] = b.dataset.lc; lblChecked = false;
+          const nx = lblPlaced.indexOf(null); lblSel = nx >= 0 ? nx : -1;
+          writeState({ lblPlaced, lblChecked });
+          renderLabelQuiz();
+        }
       }));
     }
     document.getElementById('lblCheckBtn').addEventListener('click', () => {
@@ -425,26 +728,54 @@
       const res = LITEMS.map((it, i) => lblPlaced[i] === it.id);
       if (!lblFirst) lblFirst = res;
       const cc = res.filter(Boolean).length, wc = res.length - cc;
-      const missed = LITEMS.filter((_,i)=>!res[i]).map(it=>it.short).join('、');
+      const missedArr = LITEMS.filter((_,i)=>!res[i]).map(it => it.short || it.label);
+      const missed = missedArr.join('、');
+      const score = Number(((cc / LITEMS.length) * 100).toFixed(1));
+      writeState({ lblPlaced, lblChecked, lblFirst });
+      syncPassport({ lblDone: true, lblScore: score }, missedArr);
       fb.className = 'feedback show ' + (wc === 0 ? 'ok' : 'err');
-      fb.innerHTML = wc === 0 ? '<strong>🎉 全部 8 格完全正確（100 分）！</strong> 請點擊送出匯入全班看板！' : `<strong>📋 批改完成：答對 ${cc}/8 格，錯 ${wc} 題（${esc(missed)}）</strong>，紅框處已顯示正確答案！`;
+      fb.innerHTML = wc === 0
+        ? '<strong>🎉 全部 8 格完全正確（100 分）！</strong> 圖解已完整揭曉，紀錄已自動保存至自主學習護照！'
+        : `<strong>📋 批改完成：答對 ${cc}/8 格，錯 ${wc} 題（${esc(missed)}）</strong>，圖解與紅框處已揭曉正確答案，錯題已寫入自主學習護照！`;
       document.getElementById('lblUploadBtn').style.display = 'inline-flex';
       renderLabelQuiz();
     });
-    document.getElementById('lblClearBtn').addEventListener('click', () => { lblPlaced.fill(null); lblSel=0; lblChecked=false; lblFirst=null; document.getElementById('lblFb').className='feedback'; document.getElementById('lblUploadBtn').style.display='none'; renderLabelQuiz(); });
+    document.getElementById('lblClearBtn').addEventListener('click', () => {
+      lblPlaced.fill(null); lblSel=0; lblChecked=false; lblFirst=null;
+      writeState({ lblPlaced, lblChecked, lblFirst });
+      document.getElementById('lblFb').className='feedback';
+      document.getElementById('lblUploadBtn').style.display='none';
+      renderLabelQuiz();
+    });
     document.getElementById('lblUploadBtn').addEventListener('click', async () => {
-      const name = document.getElementById('nameInput').value.trim(), seat = document.getElementById('seatInput').value.trim();
+      let name = nameEl.value.trim(), seat = seatEl.value.trim();
       const fb = document.getElementById('lblFb');
-      if (!name) { fb.className='feedback show err'; fb.textContent='⚠️ 請先於上方輸入姓名！'; return; }
-      const results = lblFirst.slice(0, 8), cc = results.filter(Boolean).length, wc = 8 - cc, score = Number(((cc/8)*100).toFixed(1));
-      const wrongSummary = wc ? '錯：' + LITEMS.filter((_,i)=>!results[i]).map(it=>it.short).join('、') : '✨ 8格全對';
+      if (gasApiUrl && !name) { fb.className='feedback show err'; fb.textContent='⚠️ 已連線教師雲端看板，請先於上方輸入姓名！'; return; }
+      if (!name) name = '本機練習生';
+      if (!seat) seat = '00';
+      const results = (lblFirst || LITEMS.map((it,i)=>lblPlaced[i]===it.id)).slice(0, 8);
+      const cc = results.filter(Boolean).length, wc = 8 - cc, score = Number(((cc/8)*100).toFixed(1));
+      const wrongSummary = wc ? '錯：' + LITEMS.filter((_,i)=>!results[i]).map(it=>it.short||it.label).join('、') : '✨ 8格全對';
       const rec = { seat, name, results, correctCount: cc, wrongCount: wc, score, durationSec: Math.floor((Date.now()-lblStart)/1000), wrongSummary };
       saveLoc(LKEY_LBL, rec);
+      syncPassport({ lblDone: true, lblScore: score });
       if (gasApiUrl) { try { await fetch(gasApiUrl, { method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ type:'labeling', ...rec }) }); } catch(_) {} }
-      fb.className='feedback show ok'; fb.textContent=`🎉 ${name} 的填圖成績（答對 ${cc}/8、錯 ${wc} 題）已計入全班錯題人數統計！`;
+      fb.className='feedback show ok'; fb.textContent=`🎉 ${name} 的填圖成績（答對 ${cc}/8、錯 ${wc} 題）已保存！`;
     });
 
-    // --- Unified Class Dashboard Modal ---
+    // --- Unified Class Dashboard Modal (Teacher PIN Protected + Privacy Default) ---
+    function verifyTeacherPin() {
+      if (sessionStorage.getItem(PIN_SESSION_KEY) === '1') return true;
+      const entered = prompt('🔒 全班看板含學生作答明細，請輸入教師 4 位數驗證 PIN 碼以開啟：');
+      if (entered === null) return false;
+      if (entered.trim() === TEACHER_PIN) {
+        sessionStorage.setItem(PIN_SESSION_KEY, '1');
+        return true;
+      }
+      alert('❌ 教師 PIN 碼不正確，無法開啟全班統計看板（學生可於自主學習護照查看自己的個人紀錄）。');
+      return false;
+    }
+
     async function syncCloud() {
       if (!gasApiUrl) { renderDash(); return; }
       try {
@@ -458,24 +789,47 @@
     function renderDash() {
       document.querySelectorAll('#dashTabs button').forEach(b => b.className = 'btn ' + (b.dataset.dt===dashTab?'primary':'outline'));
       const box = document.getElementById('dashContent');
+      const privacyToggleHtml = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding:8px 12px;border-radius:10px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.25);font-size:0.8rem;">
+          <span>🛡️ 學生隱私保護：答錯姓名名單預設隱藏，避免大螢幕投影公開點名</span>
+          <button class="btn outline" id="btnToggleNames" type="button" style="padding:4px 10px;font-size:0.76rem;">${showWrongNames ? '🙈 隱藏學生姓名明細' : '👁️ 教師檢視學生姓名'}</button>
+        </div>
+      `;
       if (dashTab === 'label') {
         const list = getList('labeling', LKEY_LBL), n = list.length;
-        const wc = [0,0,0,0,0,0,0,0], wNames = [[],[],[],[],[],[],[],[]];
-        list.forEach(r => (r.results||[]).slice(0,8).forEach((ok,i)=>{ if(!ok){ wc[i]++; wNames[i].push(r.name); } }));
-        const ranked = LITEMS.map((it,i)=>({ it, w:wc[i], pct:n?Math.round((wc[i]/n)*100):0, names:wNames[i] })).sort((a,b)=>b.w-a.w);
-        box.innerHTML = `<div class="grid-4"><div class="kpi"><div>作答人數</div><div class="k-v" style="color:var(--teal);">${n} 人</div></div><div class="kpi"><div>平均得分</div><div class="k-v" style="color:var(--green);">${n?(list.reduce((a,r)=>a+Number(r.score||0),0)/n).toFixed(1):'--'} 分</div></div><div class="kpi"><div>🚨 錯題最多</div><div class="k-v" style="color:#ff7b93;font-size:1rem;">${ranked[0]&&ranked[0].w>0?`${ranked[0].it.short}(錯${ranked[0].w}人)`:'無錯題'}</div></div><div class="kpi"><div>8 格全對</div><div class="k-v">${list.filter(r=>r.wrongCount===0).length} 人</div></div></div>` +
-          `<div class="grid-2">${ranked.map(x=>`<div style="background:rgba(30,41,59,0.85);border-left:4px solid ${x.pct>=30?'#ff3b5c':(x.pct>=15?'#facc15':'#4ade80')};border-radius:9px;padding:8px 10px;font-size:0.82rem;"><div style="display:flex;justify-content:space-between;"><strong>${esc(x.it.short)}</strong><strong>錯 ${x.w} 人 (${x.pct}%)</strong></div><div style="font-size:0.74rem;color:var(--muted);margin-top:3px;">答錯名單：${x.names.length?esc(x.names.join('、')):'全員答對！'}</div></div>`).join('')}</div>` +
-          (n ? `<table><thead><tr><th>座號</th><th>姓名</th>${LITEMS.map(it=>`<th>${it.num}</th>`).join('')}<th>錯題數</th><th>得分</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.results||[]).slice(0,8).map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:#ff7b93;font-weight:800;">錯${r.wrongCount}題</td><td>${r.score}</td></tr>`).join('')}</tbody></table>` : '');
+        if (!n) {
+          box.innerHTML = privacyToggleHtml + '<div style="text-align:center;padding:28px;color:#94a3b8;font-size:0.95rem;">📭 尚無作答資料（學生交卷後即即時統計，或點擊上方「🧪 預覽 20 人示範數據」預覽看板）。</div>';
+        } else {
+          const wc = [0,0,0,0,0,0,0,0], wNames = [[],[],[],[],[],[],[],[]];
+          list.forEach(r => (r.results||[]).slice(0,8).forEach((ok,i)=>{ if(!ok){ wc[i]++; wNames[i].push(r.name); } }));
+          const ranked = LITEMS.map((it,i)=>({ it, w:wc[i], pct:Math.round((wc[i]/n)*100), names:wNames[i] })).sort((a,b)=>b.w-a.w);
+          const itemName = it => it.short || (it.num + it.label);
+          box.innerHTML = privacyToggleHtml +
+            `<div class="grid-4"><div class="kpi"><div>作答人數</div><div class="k-v" style="color:var(--teal);">${n} 人</div></div><div class="kpi"><div>平均得分</div><div class="k-v" style="color:var(--green);">${(list.reduce((a,r)=>a+Number(r.score||0),0)/n).toFixed(1)} 分</div></div><div class="kpi"><div>🚨 錯題最多</div><div class="k-v" style="color:#ff7b93;font-size:0.95rem;">${ranked[0]&&ranked[0].w>0?`${esc(itemName(ranked[0].it))}(錯${ranked[0].w}人)`:'全班零錯題'}</div></div><div class="kpi"><div>8 格全對</div><div class="k-v">${list.filter(r=>r.wrongCount===0).length} 人</div></div></div>` +
+            `<div class="grid-2">${ranked.map(x=>`<div style="background:rgba(30,41,59,0.85);border-left:4px solid ${x.pct>=30?'#ff3b5c':(x.pct>=15?'#facc15':'#4ade80')};border-radius:9px;padding:8px 10px;font-size:0.82rem;"><div style="display:flex;justify-content:space-between;"><strong>${esc(itemName(x.it))}</strong><strong>錯 ${x.w} 人 (${x.pct}%)</strong></div>${showWrongNames ? `<div style="font-size:0.74rem;color:var(--muted);margin-top:3px;">答錯名單：${x.names.length?esc(x.names.join('、')):'本題全對'}</div>` : `<div style="font-size:0.74rem;color:#64748b;margin-top:3px;">（已隱藏個別名單｜僅顯示彙整錯題人數）</div>`}</div>`).join('')}</div>` +
+            (showWrongNames ? `<table><thead><tr><th>座號</th><th>姓名</th>${LITEMS.map(it=>`<th>${it.num}</th>`).join('')}<th>錯題數</th><th>得分</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.results||[]).slice(0,8).map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:#ff7b93;font-weight:800;">錯${r.wrongCount}題</td><td>${r.score}</td></tr>`).join('')}</tbody></table>` : '');
+        }
       } else if (dashTab === 'order') {
         const list = getList('pathway', LKEY_ORD), n = list.length;
-        box.innerHTML = n ? `<table><thead><tr><th>座號</th><th>姓名</th>${STAGES.map(s=>`<th>${esc(s.shortName)}</th>`).join('')}<th>正確率</th><th>診斷</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.results||[]).map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:var(--pink);font-weight:800;">${r.accuracy}%</td><td>${esc(r.misconception)}</td></tr>`).join('')}</tbody></table>` : '<p style="text-align:center;color:var(--muted);padding:20px;">尚無排序測驗紀錄，可點上方「🧪 預覽 20 人示範數據」。</p>';
+        box.innerHTML = privacyToggleHtml + (n
+          ? `<table><thead><tr><th>座號</th><th>${showWrongNames ? '姓名' : '匿名編號'}</th>${STAGES.map(s=>`<th>${esc(s.shortName)}</th>`).join('')}<th>正確率</th><th>診斷</th></tr></thead><tbody>${list.map((r,idx)=>`<tr><td>${showWrongNames ? esc(r.seat) : '#'+(idx+1)}</td><td>${showWrongNames ? esc(r.name) : '學生 '+(idx+1)}</td>${(r.results||[]).map(ok=>`<td>${ok?'✅':'❌'}</td>`).join('')}<td style="color:var(--pink);font-weight:800;">${r.accuracy}%</td><td>${esc(r.misconception)}</td></tr>`).join('')}</tbody></table>`
+          : '<p style="text-align:center;color:var(--muted);padding:24px;">📭 尚無作答資料（可點上方「🧪 預覽 20 人示範數據」）。</p>');
       } else {
         const list = getList('experiment', LKEY_EXP), n = list.length;
-        box.innerHTML = n ? `<table><thead><tr><th>座號</th><th>姓名</th><th>第1次</th><th>第2次</th><th>第3次</th><th>第4次</th><th>第5次</th><th>平均</th><th>第5-第1</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.seat)}</td><td>${esc(r.name)}</td>${(r.times||[]).map(t=>`<td>${t}</td>`).join('')}<td style="color:var(--green);font-weight:800;">${r.avg}</td><td>${r.diff51}</td></tr>`).join('')}</tbody></table>` : '<p style="text-align:center;color:var(--muted);padding:20px;">尚無實驗數據。</p>';
+        box.innerHTML = privacyToggleHtml + (n
+          ? `<table><thead><tr><th>座號</th><th>${showWrongNames ? '姓名' : '匿名編號'}</th><th>第1次</th><th>第2次</th><th>第3次</th><th>第4次</th><th>第5次</th><th>平均</th><th>第5-第1</th></tr></thead><tbody>${list.map((r,idx)=>`<tr><td>${showWrongNames ? esc(r.seat) : '#'+(idx+1)}</td><td>${showWrongNames ? esc(r.name) : '組別 '+(idx+1)}</td>${(r.times||[]).map(t=>`<td>${t}</td>`).join('')}<td style="color:var(--green);font-weight:800;">${r.avg}</td><td>${r.diff51}</td></tr>`).join('')}</tbody></table>`
+          : '<p style="text-align:center;color:var(--muted);padding:24px;">📭 尚無作答資料。</p>');
       }
+      const btnTN = document.getElementById('btnToggleNames');
+      if (btnTN) btnTN.addEventListener('click', () => { showWrongNames = !showWrongNames; renderDash(); });
     }
 
-    function openDash(t) { dashTab = t || dashTab; document.getElementById('dashModal').classList.add('open'); syncCloud(); }
+    function openDash(t) {
+      if (!verifyTeacherPin()) return;
+      dashTab = t || dashTab;
+      document.getElementById('dashModal').classList.add('open');
+      syncCloud();
+    }
     document.getElementById('openDashBtn').addEventListener('click', () => openDash());
     document.getElementById('ordOpenDashBtn').addEventListener('click', () => openDash('order'));
     document.getElementById('lblOpenDashBtn').addEventListener('click', () => openDash('label'));
@@ -485,14 +839,14 @@
     document.getElementById('dashDemoBtn').addEventListener('click', () => {
       const names = ['陳品睿','林宥廷','黃語彤','張子軒','李品妍','王冠宇','吳思妤','劉承翰','蔡宜臻','楊柏翰','許芷晴','鄭宇辰','謝心語','郭秉宸','曾詠晴','洪楷翔','邱沛珊','周彥廷','徐子晴','孫浩宇'];
       cloudData.labeling.records = names.map((nm,i)=>{ const r=[i%10!==0,i%7!==1,i%5!==2,i%4!==0,i%3!==1,i%3!==2,i%4!==1,i%4!==1]; const cc=r.filter(Boolean).length; return { seat:`${i+1}號`, name:nm, results:r, correctCount:cc, wrongCount:8-cc, score:Number(((cc/8)*100).toFixed(1)) }; });
-      cloudData.pathway.records = names.map((nm,i)=>{ const r=[i%6!==0,i%8!==1,i%4!==2,i%3!==0]; const r3=r.slice(0,3); const cc=r3.filter(Boolean).length; return { seat:`${i+1}號`, name:nm, results:r3, correctCount:cc, accuracy:Math.round((cc/3)*100), misconception:cc===4?'✨全對':'部分順序有誤' }; });
+      cloudData.pathway.records = names.map((nm,i)=>{ const r=[i%6!==0,i%8!==1,i%4!==2,i%3!==0].slice(0, STAGES.length); const cc=r.filter(Boolean).length; return { seat:`${i+1}號`, name:nm, results:r, correctCount:cc, accuracy:Math.round((cc/STAGES.length)*100), misconception:cc===STAGES.length?'✨全對':'部分順序有誤' }; });
       cloudData.experiment.records = names.map((nm,i)=>{ const sv=expCfg.sample_values||[240,225,212,200,190]; const ts=sv.map(v=>Math.round(v+(i%5)*6)); const avg=Number((ts.reduce((a,b)=>a+b,0)/5).toFixed(1)); return { seat:`${i+1}號`, name:nm, times:ts, avg, diff51:ts[4]-ts[0] }; });
       renderDash();
     });
     document.getElementById('dashCsvBtn').addEventListener('click', () => {
       const list = getList('labeling', LKEY_LBL); if (!list.length) return;
       const wc = [0,0,0,0,0,0,0,0]; list.forEach(r => (r.results||[]).slice(0,8).forEach((ok,i)=>{ if(!ok) wc[i]++; }));
-      const rows = ['題號部位,錯題人數,錯誤率(%)', ...LITEMS.map((it,i)=>`${it.short},${wc[i]},${((wc[i]/list.length)*100).toFixed(1)}%`), '', '座號,姓名,錯題數,得分', ...list.map(r=>`${r.seat},${r.name},${r.wrongCount},${r.score}`)];
+      const rows = ['題號部位,錯題人數,錯誤率(%)', ...LITEMS.map((it,i)=>`${it.short||it.label},${wc[i]},${((wc[i]/list.length)*100).toFixed(1)}%`), '', '座號,姓名,錯題數,得分', ...list.map(r=>`${r.seat},${r.name},${r.wrongCount},${r.score}`)];
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\r\n')],{type:'text/csv;charset=utf-8;'})); a.download = `${UNIT_CONFIG.title}_錯題人數統計.csv`; a.click();
     });
 
@@ -501,9 +855,17 @@
     if (ps.get('api') && ps.get('api').startsWith('https://script.google.com/')) { gasApiUrl = ps.get('api').trim(); localStorage.setItem(STORAGE_API, gasApiUrl); }
     else gasApiUrl = (localStorage.getItem(STORAGE_API) || '').trim();
     renderOrder(); renderLabelQuiz();
-    if (['exp','order','label'].includes(ps.get('mode'))) setMode(ps.get('mode'));
+    const validModes = ['exp','order','label','studio','microscope'];
+    if (validModes.includes(ps.get('mode'))) setMode(ps.get('mode'));
+    else if (savedSt.activeMode && validModes.includes(savedSt.activeMode)) setMode(savedSt.activeMode);
   </script>
 
-<footer id="site-author-footer" style="margin-top:28px; padding:14px 18px; text-align:center; font-size:0.84rem; color:#94a3b8; border-top:1px solid rgba(148,163,184,0.22); background:rgba(10,16,30,0.78); font-family:'Segoe UI','PingFang TC','Microsoft JhengHei',sans-serif;">作者：臺中市大雅國中林永祥老師｜信箱：<a href="mailto:9502@tyjh.tc.edu.tw" style="color:#7dd3fc; text-decoration:none; font-weight:700;">9502@tyjh.tc.edu.tw</a></footer>
+<footer id="site-author-footer" style="margin-top:28px; padding:14px 18px; text-align:center; font-size:0.84rem; color:#94a3b8; border-top:1px solid rgba(148,163,184,0.22); background:rgba(10,16,30,0.78); font-family:'Segoe UI','PingFang TC','Microsoft JhengHei',sans-serif;">作者：臺中市大雅國中林永祥老師｜信箱：<a href="mailto:9502@tyjh.tc.edu.tw" style="color:#7dd3fc; text-decoration:none; font-weight:700;">9502@tyjh.tc.edu.tw</a>
+  <div class="cc-license-strip" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.16);font-size:12px;opacity:0.92;line-height:1.6;">
+    © 2025–2027 臺中市大雅國中林永祥老師｜本站原創教材、互動工具與 AI 輔助繪製學習單採
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="license noopener" style="color:#fde68a;font-weight:700;text-decoration:underline;">CC BY-NC-SA 4.0（姓名標示－非商業性－相同方式分享）</a>
+    授權｜<a href="https://otterlin.github.io/bio7-srl-hub/copyright.html" target="_blank" rel="noopener" style="color:#93c5fd;font-weight:700;text-decoration:underline;">📜 完整版權與 CC 授權聲明</a>
+  </div>
+</footer>
 </body>
 </html>
