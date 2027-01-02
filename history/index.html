@@ -622,6 +622,7 @@
   </div>
 
   <!-- Zero-Fetch 4-Subject Data Bundles (Total 50 Classics, 150 Q&As, 150 MCQs + 50 Comic Scripts) -->
+  <script src="../qr_local.js?v=20270102"></script>
   <script src="./phy_history_data.js"></script>
   <script src="./chem_history_data.js"></script>
   <script src="./bio_history_data.js"></script>
@@ -1570,7 +1571,7 @@
         lastQrUrl = api
           ? `${REMOTE_BASE}?api=${encodeURIComponent(api)}`
           : REMOTE_BASE;
-        document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=' + encodeURIComponent(lastQrUrl);
+        document.getElementById('qrImg').src = window.makeQrDataUri(lastQrUrl, 240);
         document.getElementById('qrLinkText').textContent = lastQrUrl;
         document.getElementById('qrPreview').classList.add('show');
       });
