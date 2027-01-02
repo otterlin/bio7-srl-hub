@@ -35,12 +35,71 @@
     }
     .container { max-width: 1220px; margin: 0 auto; padding: 20px 18px 40px; }
 
-    /* Island Top Cross-Nav */
+    /* Island Top Cross-Nav (Mobile Collapsible) */
     .island-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    .island-tabs { display: inline-flex; gap: 8px; flex-wrap: wrap; }
-    .island-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; text-decoration: none; font-size: 0.84rem; font-weight: 800; border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; background: rgba(15, 23, 42, 0.8); transition: all 0.16s; }
+    .island-nav-mobile-bar { display: none; width: 100%; justify-content: space-between; align-items: center; gap: 8px; }
+    .island-tabs { display: inline-flex; gap: 7px; flex-wrap: wrap; }
+    .island-link { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; text-decoration: none; font-size: 0.81rem; font-weight: 800; border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; background: rgba(15, 23, 42, 0.8); transition: all 0.16s; }
     .island-link:hover { border-color: var(--cyan); color: #ffffff; transform: translateY(-1px); }
     .island-link.active { background: linear-gradient(135deg, #16a34a, #0284c7); border-color: transparent; color: #ffffff; box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35); }
+    @media (max-width: 820px) {
+      .island-nav-mobile-bar { display: flex; }
+      .island-tabs { display: none; width: 100%; padding-top: 6px; }
+      .island-tabs.open { display: flex; }
+      .island-tagline { display: none; }
+    }
+
+    /* SRL Passport, Continue & Weekly Mission Dashboard */
+    .srl-dash-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 860px) { .srl-dash-grid { grid-template-columns: 1fr; } }
+    .srl-card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(17, 36, 58, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.38); border-radius: 16px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .srl-card.weekly { border-color: rgba(74, 222, 128, 0.42); background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(6, 78, 59, 0.32)); }
+    .srl-bar-track { height: 9px; background: rgba(148, 163, 184, 0.2); border-radius: 999px; overflow: hidden; }
+    .srl-bar-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #4ade80); border-radius: 999px; transition: width 0.35s; }
+    .passport-drawer {
+      background: rgba(12, 20, 38, 0.95); border: 1px solid rgba(250, 204, 21, 0.42);
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 14px;
+    }
+    .review-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 9px; margin-top: 10px; }
+    .review-item {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(251, 113, 133, 0.38);
+      border-left: 4px solid #fb7185; border-radius: 11px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem;
+    }
+    .review-item.due-soon { border-left-color: #facc15; border-color: rgba(250, 204, 21, 0.4); }
+    .search-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 4px; }
+    .unit-search-inp {
+      flex: 1; min-width: 220px; background: #070d1a; border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 999px; color: #fff; padding: 8px 14px; font-size: 0.86rem; font-family: inherit; outline: none;
+    }
+    .unit-search-inp:focus { border-color: #4ade80; box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.2); }
+    .srl-path-box {
+      background: rgba(8, 15, 30, 0.78); border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .srl-path-label { font-size: 0.72rem; font-weight: 800; color: #7dd3fc; display: flex; justify-content: space-between; align-items: center; }
+    .srl-steps-row { display: flex; gap: 5px; flex-wrap: wrap; }
+    .step-btn {
+      display: inline-flex; align-items: center; gap: 3px; padding: 5px 8px; border-radius: 8px;
+      text-decoration: none; font-size: 0.74rem; font-weight: 800; color: #e2e8f0;
+      background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(148, 163, 184, 0.28);
+      transition: all 0.14s;
+    }
+    .step-btn:hover { border-color: var(--cyan); color: #fff; transform: translateY(-1px); }
+    .step-btn.done { background: rgba(22, 163, 74, 0.22); border-color: #4ade80; color: #bbf7d0; }
+    .unit-status-badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; background: rgba(148, 163, 184, 0.15);
+      border: 1px solid rgba(148, 163, 184, 0.35); color: #cbd5e1; margin-left: 5px;
+    }
+    .unit-status-badge.done { background: rgba(34, 197, 94, 0.22); border-color: #4ade80; color: #86efac; }
+    .unit-status-badge.prog { background: rgba(250, 204, 21, 0.18); border-color: #facc15; color: #fde047; }
+    .teacher-only-ctrl { display: none; }
+    body.mode-teacher .teacher-only-ctrl { display: inline-flex; }
 
     /* Hero Banner */
     .hero {
@@ -414,7 +473,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 90;
+      z-index: 10050;
       padding: 20px;
     }
     .modal-bg.open { display: flex; }
@@ -442,22 +501,25 @@
 <body>
   <div class="container">
 
-    <!-- Cross-Island Navigation -->
+    <!-- Cross-Island Navigation (Collapsible on Mobile) -->
     <nav class="island-nav" aria-label="自然科教學島嶼切換">
-      <div class="island-tabs">
-        <a class="island-link active" href="https://otterlin.github.io/bio7-srl-hub/">🧬 國中生物總入口（11 章 34 單元大滿貫）</a>
-        <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/">⚛️ 國中理化總入口（第3～6冊 16 單元）</a>
-        <a class="island-link" href="https://otterlin.github.io/earth-srl-hub/" style="border-color:rgba(74,222,128,0.55); color:#86efac;">🌍 地球科學總入口（第5～6冊 5 單元）</a>
+      <div class="island-nav-mobile-bar">
+        <a class="island-link active" href="https://otterlin.github.io/bio7-srl-hub/">🧬 國中生物 (34)</a>
+        <button class="btn outline sm" id="toggleIslandNavBtn" type="button" style="border-color:var(--cyan); color:#7dd3fc;">🧭 切換學科與工具 ▾</button>
+      </div>
+      <div class="island-tabs" id="islandTabs">
+        <a class="island-link active" href="https://otterlin.github.io/bio7-srl-hub/">🧬 國中生物總入口（34單元）</a>
+        <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/">⚛️ 國中理化（16單元）</a>
+        <a class="island-link" href="https://otterlin.github.io/earth-srl-hub/" style="border-color:rgba(74,222,128,0.55); color:#86efac;">🌍 地球科學（5單元）</a>
         <a class="island-link" href="https://otterlin.github.io/maker-srl-hub/" style="border-color:rgba(192,132,252,0.6); color:#e9d5ff;">🛠️ 創客課程（4專題）</a>
-        <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/sim-lab/?unit=cell" style="border-color:rgba(56,189,248,0.55); color:#bae6fd;">🔬 互動原理模擬 (59單元)</a>
-        <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/slides/?unit=cell" style="border-color:rgba(250,204,21,0.55); color:#fde047;">🖥️ 互動簡報 (59單元)</a>
-        <a class="island-link" href="https://otterlin.github.io/bio7-srl-hub/omr-scanner/" style="border-color:#34d399; color:#86efac;">📷 59單元 OMR診斷</a>
+        <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/sim-lab/?unit=cell" style="border-color:rgba(56,189,248,0.55); color:#bae6fd;">🔬 原理模擬 (全站59)</a>
+        <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/slides/?unit=cell" style="border-color:rgba(250,204,21,0.55); color:#fde047;">🖥️ 互動簡報 (全站59)</a>
+        <a class="island-link" href="https://otterlin.github.io/bio7-srl-hub/omr-scanner/" style="border-color:#34d399; color:#86efac;">📷 OMR診斷 (全站59)</a>
         <a class="island-link" href="https://otterlin.github.io/phychem-srl-hub/literacy/" style="border-color:#f59e0b; color:#fde68a;">🧩 素養＆40題模擬</a>
-        <a class="island-link" href="https://otterlin.github.io/bio7-inquiry-comics/" style="border-color:#f472b6; color:#fbcfe8;">📖 探究式對話彩漫</a>
-        <a class="island-link" href="https://otterlin.github.io/bio7-inquiry-comics/quiz-battle/" style="border-color:#c084fc; color:#f5d0fe;">⚡ 素養搶答大作戰</a>
+        <a class="island-link" href="https://otterlin.github.io/bio7-inquiry-comics/island/" style="border-color:#f472b6; color:#fbcfe8;">🏝️ 皮倫特群島3D(暖身/搶答)</a>
         <a class="island-link" href="https://otterlin.github.io/bio7-srl-hub/history/" style="border-color:#fbbf24; color:#fef08a;">📜 科學史探索館 (50書)</a>
       </div>
-      <span style="font-size:0.78rem; color:var(--muted);">🏝️ 國中自然科自主學習四學模式數位教學島嶼</span>
+      <span class="island-tagline" style="font-size:0.76rem; color:var(--muted);">🏝️ 全站 59 單元＝生物 34＋理化 16＋地科 5＋創客 4</span>
     </nav>
 
     <!-- Hero Banner -->
@@ -479,15 +541,55 @@
     <!-- Role Switcher & Global Cloud Bar -->
     <div class="control-bar">
       <div class="role-switch" role="tablist">
-        <button class="role-btn active-stu" id="btnRoleStudent" type="button">👩‍🎓 學生學習模式（選單元進入）</button>
-        <button class="role-btn" id="btnRoleTeacher" type="button">👨‍🏫 教師公開授課模式（說觀議課／管理後台）</button>
+        <button class="role-btn active-stu" id="btnRoleStudent" type="button">👩‍🎓 學生自主學習模式</button>
+        <button class="role-btn" id="btnRoleTeacher" type="button">🔒 教師公開授課模式（需 PIN 碼）</button>
       </div>
 
       <div class="cloud-inline">
-        <span class="cloud-pill" id="globalCloudPill">⚪ 雲端試算表：未綁定</span>
-        <button class="btn outline sm" id="toggleCloudDrawerBtn" type="button" style="border-color:var(--teal); color:#5eead4;">☁️ 綁定全站 Google Sheet</button>
+        <span class="cloud-pill ok" id="stuSavePill">💾 本機護照自動存檔（與皮倫特群島互通）</span>
+        <span class="cloud-pill teacher-only-ctrl" id="globalCloudPill">⚪ 雲端試算表：未綁定</span>
+        <button class="btn outline sm teacher-only-ctrl" id="toggleCloudDrawerBtn" type="button" style="border-color:var(--teal); color:#5eead4;">☁️ 綁定全站 Google Sheet</button>
       </div>
     </div>
+
+    <!-- Self-Regulated Learning Passport: Continue Last + Weekly Mission + Spaced Review -->
+    <section class="srl-dash-grid" id="srlDashboard" aria-label="自主學習護照與本週任務">
+      <div class="srl-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:0.96rem; color:#7dd3fc;">📘 我的生物自主學習護照（34 單元進度總覽）</strong>
+          <span id="passportStatBadge" style="font-size:0.78rem; font-weight:800; color:#fde047;">已完成 0 / 34 單元・★ 0</span>
+        </div>
+        <div class="srl-bar-track"><div class="srl-bar-fill" id="passportBarFill" style="width:0%;"></div></div>
+        <div id="continueLastBox" style="font-size:0.83rem; color:#cbd5e1; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:2px;"></div>
+        <div style="font-size:0.73rem; color:#94a3b8;">
+          📌 單元完成定義：完成「素養題 ≥60% ＋ 10分測驗」或完成 3 項以上本單元工具即標記 <strong style="color:#86efac;">✅ 已完成</strong>（依最高分頒發 ★～★★★）。
+        </div>
+      </div>
+
+      <div class="srl-card weekly">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:0.96rem; color:#86efac;">📌 本週自主學習任務（建議 5 步路徑）</strong>
+          <select id="weeklyUnitSel" aria-label="設定本週目標單元" style="background:#070d1a; color:#f8fafc; border:1px solid rgba(74,222,128,0.45); border-radius:8px; padding:4px 8px; font-size:0.76rem; font-weight:700; max-width:210px;"></select>
+        </div>
+        <div id="weeklyStepsBox" class="srl-steps-row" style="margin-top:2px;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:auto;">
+          <span style="font-size:0.74rem; color:#bbf7d0;">💡 建議流程：① 互動簡報 ➔ ② 原理模擬 ➔ ③ 互動實驗室 ➔ ④ 素養題 ➔ ⑤ 10分測驗</span>
+          <a class="btn outline sm" href="https://otterlin.github.io/bio7-inquiry-comics/island/" target="_blank" style="border-color:#f472b6; color:#fbcfe8;">🏝️ 去皮倫特群島暖身</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wrong-Answer Notebook & 3-Day / 7-Day Spaced Repetition List -->
+    <section class="passport-drawer" id="spacedReviewPanel" aria-label="錯題本與間隔複習清單">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div>
+          <strong style="font-size:0.95rem; color:#fde047;">🔁 我的錯題本與 3 天／7 天間隔複習清單（自動彙整素養題、10分測驗、實驗室與皮倫特群島迷思）</strong>
+          <div id="reviewSummarySub" style="font-size:0.76rem; color:#94a3b8; margin-top:2px;">答錯的觀念會自動依「迷思標籤」排入 3 天／7 天重測提醒！</div>
+        </div>
+        <button class="btn outline sm" id="toggleReviewListBtn" type="button" style="border-color:#facc15; color:#fde047;">📂 展開／收合複習清單</button>
+      </div>
+      <div id="reviewListHost" class="review-list"></div>
+    </section>
 
     <!-- Collapsible Global Apps Script Binder -->
     <div class="cloud-drawer" id="cloudDrawer">
@@ -542,8 +644,12 @@
       </div>
     </section>
 
-    <!-- Chapter Filter Bar (108 課綱全 11 章 34 單元零缺口) -->
-    <div class="filter-group-wrap" id="filterBar" aria-label="108 課綱生物章節頁籤">
+    <!-- Chapter Filter Bar + Instant 34-Unit Search -->
+    <div class="filter-group-wrap" id="filterBar" aria-label="108 課綱生物章節頁籤與搜尋">
+      <div class="search-row">
+        <input type="search" id="unitSearchInput" class="unit-search-inp" placeholder="🔎 搜尋 34 單元名稱、章節、實驗或關鍵字（如 顯微鏡、光合作用、遺傳、恆定、年輪）..." />
+        <span id="unitMatchCount" style="font-size:0.78rem; color:#7dd3fc; font-weight:800;">顯示 34 / 34 單元</span>
+      </div>
       <div class="filter-row">
         <button class="filter-btn active" data-ch="all" type="button">🏝️ 全部 34 單元</button>
         <button class="filter-btn" data-ch="g7a" type="button">📘 七上・第一冊 (15)</button>
@@ -1438,23 +1544,209 @@
       document.getElementById('qrModal').classList.add('open');
     }
 
+    const PASSPORT_KEY = 'srl_bio_passport_v1';
+    const PIERENT_LOCAL_KEY = 'pierent_fb_local_attempts_v1';
+    const WEEKLY_UNIT_KEY = 'srl_bio_weekly_unit_v1';
+    const MASTERED_TAGS_KEY = 'srl_bio_mastered_tags_v1';
+    const TEACHER_PIN = '9502';
+    const PIN_SESSION_KEY = 'srl_teacher_pin_ok';
+    let searchQuery = '';
+    let reviewListOpen = true;
+
+    function readPassport() {
+      try { return JSON.parse(localStorage.getItem(PASSPORT_KEY) || 'null') || { units: {} }; }
+      catch (_) { return { units: {} }; }
+    }
+    function getMasteredSet() {
+      try { return new Set(JSON.parse(localStorage.getItem(MASTERED_TAGS_KEY) || '[]')); }
+      catch (_) { return new Set(); }
+    }
+    function markTagMastered(tagKey) {
+      const s = getMasteredSet();
+      s.add(tagKey);
+      try { localStorage.setItem(MASTERED_TAGS_KEY, JSON.stringify([...s])); } catch (_) {}
+      renderPassportDashboard();
+    }
+    function evalUnitProgress(slug, p) {
+      const r = (p && p.units && p.units[slug]) || {};
+      const stepsDone = [!!r.slidesDone, !!r.simDone, !!r.labDone, !!r.literacyDone, !!r.quizDone];
+      const count = stepsDone.filter(Boolean).length;
+      const litPass = typeof r.literacyBest === 'number' ? r.literacyBest >= 60 : (typeof r.literacyScore === 'number' && r.literacyScore >= 60);
+      const completed = (litPass && !!r.quizDone) || count >= 3;
+      const bestScore = Math.max(r.literacyBest || r.literacyScore || 0, r.quizBest || r.quizScore || 0);
+      let stars = 0;
+      if (completed) stars = bestScore >= 90 ? 3 : (bestScore >= 75 ? 2 : 1);
+      else if (count > 0) stars = 1;
+      return { r, stepsDone, count, completed, stars, bestScore };
+    }
+
+    function renderPassportDashboard() {
+      const p = readPassport();
+      let doneUnits = 0, totalStars = 0;
+      UNITS.forEach(u => {
+        const st = evalUnitProgress(u.id, p);
+        if (st.completed) doneUnits++;
+        totalStars += st.stars;
+      });
+      const pct = Math.round((doneUnits / UNITS.length) * 100);
+      const statEl = document.getElementById('passportStatBadge');
+      if (statEl) statEl.textContent = `已完成 ${doneUnits} / ${UNITS.length} 單元 (${pct}%)・★ ${totalStars}`;
+      const barEl = document.getElementById('passportBarFill');
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      // Continue Last Learning card
+      const contEl = document.getElementById('continueLastBox');
+      if (contEl) {
+        if (p.lastUrl && p.lastTitle) {
+          const dt = p.updatedAt ? new Date(p.updatedAt).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+          contEl.innerHTML = `
+            <span>🕒 上次停留：<strong>${p.lastTitle}</strong>（${p.lastStep || '學習中'}${dt ? '｜' + dt : ''}）</span>
+            <a class="btn sky sm" href="${p.lastUrl}" target="_blank">▶️ 繼續上次學習</a>
+          `;
+        } else {
+          contEl.innerHTML = `
+            <span>🌱 還沒開始嗎？建議從第一課 <strong>七上 1-1 生命現象、科學方法與顯微鏡</strong> 開始你的自主學習旅程！</span>
+            <a class="btn emerald sm" href="https://otterlin.github.io/phychem-srl-hub/slides/?unit=sci-method" target="_blank">▶️ 從第 1 課簡報出發</a>
+          `;
+        }
+      }
+
+      // Weekly target unit selector + 5-step path checklist
+      const wSel = document.getElementById('weeklyUnitSel');
+      if (wSel) {
+        if (!wSel.options.length) {
+          wSel.innerHTML = UNITS.map(u => `<option value="${u.id}">${u.chap.split('｜')[0]} ${u.title}</option>`).join('');
+          wSel.addEventListener('change', () => {
+            localStorage.setItem(WEEKLY_UNIT_KEY, wSel.value);
+            renderPassportDashboard();
+          });
+        }
+        const savedWeekly = localStorage.getItem(WEEKLY_UNIT_KEY) || p.lastUnit || UNITS[0].id;
+        if (UNITS.some(u => u.id === savedWeekly)) wSel.value = savedWeekly;
+        const wu = UNITS.find(u => u.id === wSel.value) || UNITS[0];
+        const wst = evalUnitProgress(wu.id, p);
+        const wSteps = [
+          { lbl: '① 簡報', done: wst.stepsDone[0], url: wu.slidesUrl || ('https://otterlin.github.io/phychem-srl-hub/slides/?unit=' + wu.id) },
+          { lbl: '② 模擬', done: wst.stepsDone[1], url: 'https://otterlin.github.io/phychem-srl-hub/sim-lab/?unit=' + wu.id },
+          { lbl: '③ 實驗室', done: wst.stepsDone[2], url: withApi(wu.labUrl) },
+          { lbl: '④ 素養題', done: wst.stepsDone[3], url: 'https://otterlin.github.io/phychem-srl-hub/literacy/quiz.html?mode=unit&id=' + wu.id },
+          { lbl: '⑤ 10分測驗', done: wst.stepsDone[4], url: 'https://otterlin.github.io/bio7-srl-hub/omr-scanner/quiz.html?unit=' + wu.id }
+        ];
+        document.getElementById('weeklyStepsBox').innerHTML = wSteps.map(s =>
+          `<a class="step-btn ${s.done ? 'done' : ''}" href="${s.url}" target="_blank">${s.done ? '✅' : '⬜'} ${s.lbl}</a>`
+        ).join('');
+      }
+
+      // Wrong-answer notebook + 3-day / 7-day spaced repetition (merging bio passport + Pierent Island!)
+      const mastered = getMasteredSet();
+      const wrongs = [];
+      Object.keys(p.units || {}).forEach(slug => {
+        const uObj = UNITS.find(x => x.id === slug);
+        const arr = (p.units[slug] && p.units[slug].wrongs) || [];
+        arr.forEach(w => {
+          const key = `${slug}::${w.tag}`;
+          if (!mastered.has(key)) {
+            wrongs.push({
+              key, slug,
+              unitTitle: w.unitTitle || (uObj ? uObj.title : slug),
+              tag: w.tag, source: w.source || '生物島嶼',
+              at: w.at || Date.now(),
+              url: w.url || ('https://otterlin.github.io/phychem-srl-hub/literacy/quiz.html?mode=unit&id=' + slug)
+            });
+          }
+        });
+      });
+      // Bridge Pierent Island local misconception attempts on the same otterlin.github.io origin
+      try {
+        const pierentArr = JSON.parse(localStorage.getItem(PIERENT_LOCAL_KEY) || '[]');
+        if (Array.isArray(pierentArr)) {
+          pierentArr.filter(a => a && a.isCorrect === false).slice(0, 15).forEach(a => {
+            const tag = a.misconceptionTag || a.topic || a.episodeTitle || '皮倫特群島錯題';
+            const key = `pierent::${tag}`;
+            if (!mastered.has(key) && !wrongs.some(w => w.key === key)) {
+              wrongs.push({
+                key, slug: 'pierent',
+                unitTitle: '🏝️ 皮倫特群島：' + (a.episodeTitle || a.unit || '劇場闖關'),
+                tag, source: '皮倫特群島同步',
+                at: a.timestamp || Date.now(),
+                url: 'https://otterlin.github.io/bio7-inquiry-comics/island/'
+              });
+            }
+          });
+        }
+      } catch (_) {}
+
+      wrongs.sort((a, b) => (a.at || 0) - (b.at || 0));
+      const host = document.getElementById('reviewListHost');
+      const subEl = document.getElementById('reviewSummarySub');
+      if (subEl) {
+        subEl.textContent = wrongs.length
+          ? `目前共有 ${wrongs.length} 個待複習迷思標籤（依答錯時間自動排程 3 天／7 天間隔複習；精熟後可勾選移除）。`
+          : '目前尚無錯題紀錄！當你在「素養題」、「10 分測驗」、「實驗室」或「皮倫特群島」答錯時，迷思標籤會自動匯入這裡安排 3 天／7 天複習。';
+      }
+      if (host) {
+        host.style.display = reviewListOpen ? 'grid' : 'none';
+        if (!wrongs.length) {
+          host.innerHTML = `<div style="grid-column:1/-1;font-size:0.8rem;color:#86efac;padding:8px 12px;background:rgba(22,163,74,0.12);border:1px solid rgba(74,222,128,0.3);border-radius:10px;">✨ 錯題本目前乾乾淨淨！去挑戰任一單元的 <strong>④ 素養題</strong> 或 <strong>⑤ 10分測驗</strong> 來累積星級與診斷吧！</div>`;
+        } else {
+          const now = Date.now();
+          host.innerHTML = wrongs.slice(0, 12).map(w => {
+            const days = (now - (w.at || now)) / 86400000;
+            const dueLbl = days >= 7 ? '🔴 7天鞏固到期（建議立即重測）'
+              : (days >= 3 ? '🟠 3天間隔到期（建議今日重測）'
+              : `🟡 今日錯題（預定 3 天後 ${new Date((w.at || now) + 3 * 86400000).toLocaleDateString('zh-TW')} 複習）`);
+            return `
+              <div class="review-item ${days >= 3 ? '' : 'due-soon'}">
+                <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;">
+                  <strong style="color:#fecdd3;">⚠️ ${w.tag}</strong>
+                  <span style="font-size:0.68rem;color:#94a3b8;">${w.source}</span>
+                </div>
+                <div style="font-size:0.75rem;color:#cbd5e1;">${w.unitTitle}</div>
+                <div style="font-size:0.72rem;color:#fde047;font-weight:700;">${dueLbl}</div>
+                <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;">
+                  <a class="btn sky sm" href="${w.url}" target="_blank">🔁 立即重測</a>
+                  <button class="btn outline sm" type="button" data-master-tag="${encodeURIComponent(w.key)}">✅ 已精熟移除</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+          host.querySelectorAll('[data-master-tag]').forEach(b => {
+            b.addEventListener('click', () => markTagMastered(decodeURIComponent(b.dataset.masterTag)));
+          });
+        }
+      }
+    }
+
     function renderUnits() {
       const mUrl = getMasterUrl();
       document.getElementById('masterQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(mUrl)}`;
+      renderPassportDashboard();
 
       const pill = document.getElementById('globalCloudPill');
       if (globalApi) {
-        pill.className = 'cloud-pill ok';
+        pill.className = 'cloud-pill ok teacher-only-ctrl';
         pill.textContent = '🟢 全站已綁定 Google Sheet';
       } else {
-        pill.className = 'cloud-pill';
+        pill.className = 'cloud-pill teacher-only-ctrl';
         pill.textContent = '⚪ 雲端試算表：未綁定（可單獨於各單元設定）';
       }
 
-      const shown = activeChapter === 'all' ? UNITS : (activeChapter === 'g7a' || activeChapter === 'g7b') ? UNITS.filter(u => u.sem === activeChapter) : UNITS.filter(u => u.ch === activeChapter);
+      const isTeacher = document.body.classList.contains('mode-teacher') && sessionStorage.getItem(PIN_SESSION_KEY) === '1';
+      const passport = readPassport();
+      const q = (searchQuery || '').trim().toLowerCase();
+      const baseShown = activeChapter === 'all' ? UNITS : (activeChapter === 'g7a' || activeChapter === 'g7b') ? UNITS.filter(u => u.sem === activeChapter) : UNITS.filter(u => u.ch === activeChapter);
+      const shown = !q ? baseShown : baseShown.filter(u => (u.title + ' ' + u.chap + ' ' + u.comic + ' ' + u.desc + ' ' + u.id + ' #' + u.omrId).toLowerCase().includes(q));
+      const matchEl = document.getElementById('unitMatchCount');
+      if (matchEl) matchEl.textContent = `顯示 ${shown.length} / ${UNITS.length} 單元`;
+
       const grid = document.getElementById('unitsGrid');
+      if (!shown.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:34px;background:var(--card);border:1px solid var(--border);border-radius:16px;color:#94a3b8;">🔎 找不到符合「${q}」的生物單元，請清除搜尋字或切換「全部 34 單元」。</div>`;
+        return;
+      }
       grid.innerHTML = shown.map(u => {
         const idx = UNITS.indexOf(u);
+        const st = evalUnitProgress(u.id, passport);
         const labMain = withApi(u.labUrl);
         const labOrder = withApi(u.labUrl, u.orderParam);
         const labLabel = withApi(u.labUrl, u.labelParam);
@@ -1466,50 +1758,27 @@
         const quizKeyPdf = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/quizzes/${omrId2}_${u.id}_key.pdf`;
         const onlineQuizUrl = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/quiz.html?unit=${u.id}` + (globalApi ? `&api=${encodeURIComponent(globalApi)}` : '');
         const omrScanUrl = `https://otterlin.github.io/bio7-srl-hub/omr-scanner/?unit=${u.id}` + (globalApi ? `&api=${encodeURIComponent(globalApi)}` : '');
+        const slidesHref = u.slidesUrl || ('https://otterlin.github.io/phychem-srl-hub/slides/?unit=' + u.id);
+        const simHref = 'https://otterlin.github.io/phychem-srl-hub/sim-lab/?unit=' + u.id;
+        const litHref = 'https://otterlin.github.io/phychem-srl-hub/literacy/quiz.html?mode=unit&id=' + u.id;
+        const starStr = st.stars ? '★'.repeat(st.stars) + '☆'.repeat(3 - st.stars) : '';
+        const statusBadge = st.completed
+          ? `<span class="unit-status-badge done">✅ 已完成 ${starStr}</span>`
+          : (st.count > 0 ? `<span class="unit-status-badge prog">⏳ 進行中 (${st.count}/5)</span>` : `<span class="unit-status-badge">⬜ 未開始</span>`);
+
         const INQUIRY_COMIC_MAP = {
-          'sci-method': { id: '1-1', lbl: '📖 探究式對話漫畫 (1-1)' },
-          'cell': { id: '1-2', lbl: '📖 探究式對話漫畫 (1-2)' },
-          'diffusion': { id: '1-3', lbl: '📖 探究式對話漫畫 (1-3)' },
-          'org-levels': { id: '1-4', lbl: '📖 探究式對話漫畫 (1-4)' },
-          'nutrients-enzymes': { id: '2-1', lbl: '📖 探究式對話漫畫 (2-1/2-2)' },
-          'photo': { id: '2-3', lbl: '📖 探究式對話漫畫 (2-3)' },
-          'digest': { id: '2-4', lbl: '📖 探究式對話漫畫 (2-4)' }
+          'sci-method': { id: '1-1', lbl: '📖 探究彩漫' },
+          'cell': { id: '1-2', lbl: '📖 探究彩漫' },
+          'diffusion': { id: '1-3', lbl: '📖 探究彩漫' },
+          'org-levels': { id: '1-4', lbl: '📖 探究彩漫' },
+          'nutrients-enzymes': { id: '2-1', lbl: '📖 探究彩漫' },
+          'photo': { id: '2-3', lbl: '📖 探究彩漫' },
+          'digest': { id: '2-4', lbl: '📖 探究彩漫' }
         };
         const inqComic = INQUIRY_COMIC_MAP[u.id];
-        return `
-          <article class="unit-card ${u.theme}">
-            <div class="unit-head">
-              <div>
-                <span class="unit-chap">${u.chap}</span>
-                <h2>${u.title}</h2>
-                <div class="unit-comic-tag">${u.comic}</div>
-              </div>
-              <button class="btn outline sm" data-unit-qr="${idx}" type="button" title="投影本單元 QR Code">📱 QR</button>
-            </div>
-
-            <p class="unit-desc">${u.desc}</p>
-
-            <div class="feature-pills">
-              ${u.pills.map(p => `<span class="fpill">${p}</span>`).join('')}
-            </div>
-
-            <div class="btn-row">
-              <a class="btn ${u.theme}" href="${labMain}" target="_blank">🧪 實驗室</a>
-              <a class="btn outline" href="https://otterlin.github.io/phychem-srl-hub/sim-lab/?unit=${u.id}" target="_blank" style="border-color:#38bdf8; color:#bae6fd; background:rgba(14,165,233,0.16);">🔬 原理模擬</a>
-            <a class="btn outline" href="https://otterlin.github.io/phychem-srl-hub/literacy/quiz.html?mode=unit&id=${u.id}" target="_blank" style="border-color:#f59e0b; color:#fde68a; background:rgba(245,158,11,.14);">🧩 素養題</a>
-            <a class="btn outline" href="https://otterlin.github.io/bio7-inquiry-comics/quiz-battle/?unit=${u.id}" target="_blank" style="border-color:#c084fc; color:#f5d0fe; background:rgba(168,85,247,.18);">⚡ 搶答開房</a>
-              ${u.studioUrl ? `<a class="btn outline" href="${u.studioUrl}" target="_blank" style="border-color:#818cf8; color:#c7d2fe; background:rgba(99,102,241,0.16);">🔬 顯微影像量測</a>` : ''}
-              <a class="btn outline" href="${labOrder}" target="_blank" style="border-color:#f472b6; color:#fbcfe8;">🧠 排序</a>
-              <a class="btn outline" href="${labLabel}" target="_blank" style="border-color:#2dd4bf; color:#99f6e4;">🩻 填圖</a>
-              <a class="btn outline" href="${u.slidesUrl || ('https://otterlin.github.io/phychem-srl-hub/slides/?unit=' + u.id)}" target="_blank" style="border-color:#facc15; color:#fef08a; background:rgba(250,204,21,0.14);">🖥️ 互動簡報</a>
-              <a class="btn outline" href="${u.wsPdf}" target="_blank">📄 AI彩漫單</a>
-              ${inqComic ? `<a class="btn outline" href="https://otterlin.github.io/bio7-inquiry-comics/?unit=${inqComic.id}" target="_blank" style="border-color:#f472b6; color:#fbcfe8; background:rgba(244,114,182,0.16);">${inqComic.lbl}</a>` : ''}
-              <a class="btn outline" href="${onlineQuizUrl}" target="_blank" style="border-color:#4ade80; color:#86efac;">📱 線上測驗</a>
-              <a class="btn outline" href="${quizPdf}" target="_blank" style="border-color:#facc15; color:#fde047;">📝 紙本畫卡卷</a>
-            </div>
-
-            <div class="teacher-panel">
-              <div class="teacher-panel-title">👨‍🏫 教師公開授課・說觀議課・OMR 讀卡與 Google Sheet 管理入口</div>
+        const teacherPanelHtml = isTeacher ? `
+            <div class="teacher-panel" style="display:block;">
+              <div class="teacher-panel-title">👨‍🏫 教師已驗證｜公開授課・說觀議課・解答下載與 OMR 管理</div>
               <div class="btn-row" style="margin-top:0;">
                 <a class="btn sky sm" href="${hubMain}" target="_blank">🏫 單元入口網</a>
                 ${u.studioUrl ? `<a class="btn indigo sm" href="${u.studioUrl}" target="_blank">🔬 MicroScope Studio</a>` : ''}
@@ -1521,7 +1790,46 @@
                 <a class="btn outline sm" href="${quizKeyPdf}" target="_blank" style="border-color:#34d399; color:#86efac;">✅ 測驗卷解答</a>
                 ${u.signPdf ? `<a class="btn outline sm" href="${u.signPdf}" target="_blank">✍️ 簽到單</a>` : ''}
               </div>
+            </div>` : '';
+
+        return `
+          <article class="unit-card ${u.theme}">
+            <div class="unit-head">
+              <div>
+                <div><span class="unit-chap">${u.chap}</span>${statusBadge}</div>
+                <h2>${u.title}</h2>
+                <div class="unit-comic-tag">${u.comic}</div>
+              </div>
+              <button class="btn outline sm" data-unit-qr="${idx}" type="button" title="投影本單元 QR Code">📱 QR</button>
             </div>
+
+            <p class="unit-desc">${u.desc}</p>
+
+            <div class="srl-path-box">
+              <div class="srl-path-label">
+                <span>🧭 建議自主學習順序（依序完成 5 步）</span>
+                <span>${st.bestScore ? '最高 ' + st.bestScore + ' 分' : '條碼#' + omrId2}</span>
+              </div>
+              <div class="srl-steps-row">
+                <a class="step-btn ${st.stepsDone[0] ? 'done' : ''}" href="${slidesHref}" target="_blank">${st.stepsDone[0] ? '✅' : '①'} 簡報</a>
+                <a class="step-btn ${st.stepsDone[1] ? 'done' : ''}" href="${simHref}" target="_blank">${st.stepsDone[1] ? '✅' : '②'} 模擬</a>
+                <a class="step-btn ${st.stepsDone[2] ? 'done' : ''}" href="${labMain}" target="_blank">${st.stepsDone[2] ? '✅' : '③'} 實驗室</a>
+                <a class="step-btn ${st.stepsDone[3] ? 'done' : ''}" href="${litHref}" target="_blank">${st.stepsDone[3] ? '✅' : '④'} 素養題</a>
+                <a class="step-btn ${st.stepsDone[4] ? 'done' : ''}" href="${onlineQuizUrl}" target="_blank">${st.stepsDone[4] ? '✅' : '⑤'} 10分測驗</a>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <a class="btn outline sm" href="${labOrder}" target="_blank" style="border-color:#f472b6; color:#fbcfe8;">🧠 排序</a>
+              <a class="btn outline sm" href="${labLabel}" target="_blank" style="border-color:#2dd4bf; color:#99f6e4;">🩻 填圖</a>
+              <a class="btn outline sm" href="${u.wsPdf}" target="_blank">📄 AI彩漫單</a>
+              ${inqComic ? `<a class="btn outline sm" href="https://otterlin.github.io/bio7-inquiry-comics/?unit=${inqComic.id}" target="_blank" style="border-color:#f472b6; color:#fbcfe8; background:rgba(244,114,182,0.16);">${inqComic.lbl}</a>` : ''}
+              <a class="btn outline sm" href="https://otterlin.github.io/bio7-inquiry-comics/quiz-battle/?unit=${u.id}" target="_blank" style="border-color:#c084fc; color:#f5d0fe;">⚡ 搶答</a>
+              <a class="btn outline sm" href="${quizPdf}" target="_blank" style="border-color:#facc15; color:#fde047;">📝 紙本卷</a>
+              ${u.studioUrl ? `<a class="btn outline sm" href="${u.studioUrl}" target="_blank" style="border-color:#818cf8; color:#c7d2fe;">🔬 顯微量測</a>` : ''}
+            </div>
+
+            ${teacherPanelHtml}
           </article>
         `;
       }).join('');
@@ -1552,18 +1860,52 @@
       });
     });
 
-    // Role switch
+    // Mobile nav toggle, search, review toggle & Teacher PIN protected role switch
+    const toggleNavBtn = document.getElementById('toggleIslandNavBtn');
+    const islandTabsEl = document.getElementById('islandTabs');
+    if (toggleNavBtn && islandTabsEl) {
+      toggleNavBtn.addEventListener('click', () => {
+        const open = islandTabsEl.classList.toggle('open');
+        toggleNavBtn.textContent = open ? '🧭 收合學科選單 ▴' : '🧭 切換學科與工具 ▾';
+      });
+    }
+    const searchInp = document.getElementById('unitSearchInput');
+    if (searchInp) {
+      searchInp.addEventListener('input', () => { searchQuery = searchInp.value; renderUnits(); });
+    }
+    const toggleRevBtn = document.getElementById('toggleReviewListBtn');
+    if (toggleRevBtn) {
+      toggleRevBtn.addEventListener('click', () => { reviewListOpen = !reviewListOpen; renderPassportDashboard(); });
+    }
+
     const btnStu = document.getElementById('btnRoleStudent');
     const btnTch = document.getElementById('btnRoleTeacher');
     btnStu.addEventListener('click', () => {
       document.body.classList.remove('mode-teacher');
       btnStu.className = 'role-btn active-stu';
       btnTch.className = 'role-btn';
+      btnTch.textContent = sessionStorage.getItem(PIN_SESSION_KEY) === '1'
+        ? '👨‍🏫 教師公開授課模式（已驗證）' : '🔒 教師公開授課模式（需 PIN 碼）';
+      renderUnits();
     });
     btnTch.addEventListener('click', () => {
+      if (sessionStorage.getItem(PIN_SESSION_KEY) !== '1') {
+        const pin = prompt('🔒 教師公開授課模式包含 PPTX、參考解答與 OMR 管理後台，請輸入教師 4 位數 PIN 碼：');
+        if (pin === null) return;
+        if (pin.trim() !== TEACHER_PIN) {
+          alert('❌ 教師 PIN 碼不正確，已保持於學生自主學習模式！');
+          return;
+        }
+        sessionStorage.setItem(PIN_SESSION_KEY, '1');
+      }
       document.body.classList.add('mode-teacher');
       btnStu.className = 'role-btn';
       btnTch.className = 'role-btn active-tch';
+      btnTch.textContent = '👨‍🏫 教師公開授課模式（已驗證）';
+      renderUnits();
+    });
+    window.addEventListener('storage', e => {
+      if (e.key === PASSPORT_KEY || e.key === PIERENT_LOCAL_KEY) renderUnits();
     });
 
     // Cloud drawer

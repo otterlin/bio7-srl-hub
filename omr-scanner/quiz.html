@@ -60,13 +60,30 @@
     }
     .card h2 { font-size: 1.02rem; color: #7dd3fc; margin-bottom: 10px; }
 
-    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr 1fr; } }
-    label.fld { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid label.fld:last-child { grid-column: 1 / -1; }
+    }
+    label.fld { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--muted); font-weight: 700; min-width: 0; }
     input, select {
+      width: 100%; min-width: 0; max-width: 100%;
       background: #040915; color: #fff; border: 1px solid rgba(148, 163, 184, 0.35);
       border-radius: 10px; padding: 9px 11px; font-size: 0.92rem; font-family: inherit;
     }
+    input.inp-err { border-color: #fb7185 !important; box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.35); }
+    .err-banner {
+      display: none; margin-bottom: 12px; padding: 11px 14px; border-radius: 12px;
+      background: rgba(159, 18, 57, 0.35); border: 1.5px solid #fb7185;
+      color: #fecdd3; font-size: 0.88rem; font-weight: 800; line-height: 1.5;
+    }
+    .err-banner.show { display: block; }
+    .prev-banner {
+      display: none; margin-bottom: 12px; padding: 10px 14px; border-radius: 12px;
+      background: rgba(14, 116, 144, 0.24); border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd; font-size: 0.84rem; font-weight: 700;
+    }
+    .prev-banner.show { display: block; }
     input:focus, select:focus { outline: none; border-color: var(--cyan); }
 
     .q-card {
@@ -206,24 +223,29 @@
 
     <!-- Student Info + Unit Picker -->
     <section class="card" id="infoCard">
-      <h2>🧑‍🎓 填寫基本資料（自動記憶，下次免重填）</h2>
+      <h2 id="infoHeading">🧑‍🎓 基本資料（本機練習免填個資，直接作答即可；若已連線教師表單則請填寫）</h2>
       <div class="form-grid" style="margin-bottom:10px;">
-        <label class="fld">班級 *
-          <input type="text" id="inpClass" placeholder="例：701" value="701" />
+        <label class="fld"><span id="lblClass">班級（選填）</span>
+          <input type="text" id="inpClass" placeholder="例：701" />
         </label>
-        <label class="fld">座號 (01~49) *
-          <input type="text" id="inpSeat" placeholder="例：07" maxlength="2" />
+        <label class="fld"><span id="lblSeat">座號 01~49（選填）</span>
+          <input type="text" id="inpSeat" placeholder="例：07" maxlength="2" inputmode="numeric" />
         </label>
-        <label class="fld">姓名 *
-          <input type="text" id="inpName" placeholder="請輸入姓名" />
+        <label class="fld"><span id="lblName">姓名（選填）</span>
+          <input type="text" id="inpName" placeholder="本機練習免填" />
         </label>
       </div>
       <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <label style="font-size:0.8rem; color:var(--muted); font-weight:700;">測驗單元：</label>
         <select id="selUnit" style="flex:1; min-width:210px;"></select>
-        <span id="cloudBadge" style="font-size:0.75rem; color:#94a3b8;">⚪ 本機練習模式</span>
+        <span id="cloudBadge" style="font-size:0.75rem; color:#86efac;">💻 本機練習模式（免填個資・自動保存本機成績）</span>
+      </div>
+      <div style="font-size:0.74rem; color:#94a3b8; margin-top:6px;">
+        ℹ️ 單元前的「OMR條碼 #01～#59」為 6-bit 紙本讀卡機編碼（全站 59 單元＝生物 34＋理化 16＋地科 5＋創客 4），非課本章節順序。
       </div>
     </section>
+
+    <div id="prevAttemptBanner" class="prev-banner"></div>
 
     <!-- Quiz Form -->
     <div id="quizBody">
@@ -238,6 +260,7 @@
         <div id="p2Interactive"></div>
       </section>
 
+      <div id="formErrBanner" class="err-banner" role="alert"></div>
       <button class="btn submit" id="btnSubmitQuiz" type="button">🚀 送出測驗並立即查看個人診斷報告</button>
     </div>
 
@@ -309,10 +332,26 @@
       labelPicked = [null, null, null, null];
       activeBlankIdx = 0;
 
-      document.getElementById('heroChap').textContent = `單元碼 #${String(unit.id).padStart(2, '0')} ｜ ${unit.chapter}`;
+      document.getElementById('heroChap').textContent = `OMR 讀卡條碼 #${String(unit.id).padStart(2, '0')} ｜ ${unit.chapter}`;
       document.getElementById('heroTitle').textContent = `📱 ${unit.title}｜十分鐘線上測驗`;
       document.getElementById('quizBody').style.display = 'block';
       document.getElementById('resultPanel').style.display = 'none';
+      const errB = document.getElementById('formErrBanner');
+      if (errB) { errB.classList.remove('show'); errB.textContent = ''; }
+      // Restore previous local attempt banner if exists
+      const prevB = document.getElementById('prevAttemptBanner');
+      if (prevB) {
+        try {
+          const p = JSON.parse(localStorage.getItem('srl_bio_passport_v1') || 'null');
+          const uRec = p && p.units && p.units[unit.slug];
+          if (uRec && typeof uRec.quizScore === 'number') {
+            prevB.textContent = `📘 本機已保存你本單元上次成績：${uRec.quizScore} / 100 分（最佳 ${uRec.quizBest || uRec.quizScore} 分）｜隨時可重測刷新紀錄！`;
+            prevB.classList.add('show');
+          } else {
+            prevB.classList.remove('show');
+          }
+        } catch (_) { prevB.classList.remove('show'); }
+      }
 
       // Render 5 MCQs
       const letters = ['A', 'B', 'C', 'D'];
@@ -414,20 +453,47 @@
     }
 
     async function submitQuiz() {
-      const cls = document.getElementById('inpClass').value.trim();
-      const seatRaw = document.getElementById('inpSeat').value.replace(/\D/g, '');
-      const name = document.getElementById('inpName').value.trim();
-      if (!cls || !seatRaw || !name) {
-        alert('⚠️ 請先完整填寫「班級」、「座號」與「姓名」再交卷！'); return;
+      const inpCls = document.getElementById('inpClass');
+      const inpSeat = document.getElementById('inpSeat');
+      const inpName = document.getElementById('inpName');
+      const errB = document.getElementById('formErrBanner');
+      [inpCls, inpSeat, inpName].forEach(el => el.classList.remove('inp-err'));
+      if (errB) { errB.classList.remove('show'); errB.textContent = ''; }
+
+      let cls = inpCls.value.trim();
+      let seatRaw = inpSeat.value.replace(/\D/g, '');
+      let name = inpName.value.trim();
+      if (gasUrl) {
+        const missing = [];
+        if (!cls) { missing.push('班級'); inpCls.classList.add('inp-err'); }
+        if (!seatRaw) { missing.push('座號'); inpSeat.classList.add('inp-err'); }
+        if (!name) { missing.push('姓名'); inpName.classList.add('inp-err'); }
+        if (missing.length) {
+          if (errB) {
+            errB.textContent = `⚠️ 目前為教師雲端收卷模式，請先填寫：${missing.join('、')}，再按下送出！`;
+            errB.classList.add('show');
+            errB.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          document.getElementById('infoCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+      } else {
+        // 本機自主練習模式：完全免填個資
+        if (!cls) cls = '自主練習';
+        if (!seatRaw) seatRaw = '00';
+        if (!name) name = '練習生';
       }
       if (mcqSelected.some(v => !v)) {
-        if (!confirm('第一大題尚有未作答的題目，確定要直接交卷嗎？')) return;
+        const unanswered = mcqSelected.map((v, i) => v ? null : `第 ${i + 1} 題`).filter(Boolean);
+        if (!confirm(`第一大題尚有 ${unanswered.join('、')} 未作答，確定要直接交卷嗎？`)) return;
       }
 
       clearInterval(timerHandle);
       const durSec = Math.max(1, Math.round((Date.now() - startTs) / 1000));
       const seat = seatRaw.padStart(2, '0');
-      localStorage.setItem(STORAGE_STU_KEY, JSON.stringify({ cls, seat, name }));
+      if (inpCls.value.trim() || inpSeat.value.trim() || inpName.value.trim()) {
+        localStorage.setItem(STORAGE_STU_KEY, JSON.stringify({ cls: inpCls.value.trim(), seat: inpSeat.value.replace(/\D/g, ''), name: inpName.value.trim() }));
+      }
 
       // Grade Part 1
       let okMcq = 0;
@@ -488,12 +554,43 @@
         duration_sec: durSec
       };
 
-      // Save locally too
+      // Save locally too + sync shared SRL Passport
       try {
         const arr = JSON.parse(localStorage.getItem(STORAGE_RECORDS_KEY) || '[]');
         const idx = arr.findIndex(r => Number(r.unit_id) === rec.unit_id && r.class_name === rec.class_name && String(r.seat_no).padStart(2,'0') === rec.seat_no);
         if (idx >= 0) arr[idx] = rec; else arr.push(rec);
         localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(arr));
+      } catch (_) {}
+      try {
+        const p = JSON.parse(localStorage.getItem('srl_bio_passport_v1') || 'null') || { units: {} };
+        if (!p.units) p.units = {};
+        const u = p.units[currentUnit.slug] || {};
+        u.quizScore = totalScore;
+        u.quizBest = Math.max(u.quizBest || 0, totalScore);
+        u.quizDone = true;
+        u.quizAt = Date.now();
+        const prevWrongs = Array.isArray(u.wrongs) ? u.wrongs : [];
+        const nowTs = Date.now();
+        weakTags.forEach(tag => {
+          if (!prevWrongs.some(w => w.tag === tag && (nowTs - (w.at || 0)) < 60000)) {
+            prevWrongs.unshift({
+              tag,
+              unit: currentUnit.slug,
+              unitTitle: currentUnit.title,
+              source: '十分鐘測驗',
+              at: nowTs,
+              url: 'https://otterlin.github.io/bio7-srl-hub/omr-scanner/quiz.html?unit=' + encodeURIComponent(currentUnit.slug)
+            });
+          }
+        });
+        u.wrongs = prevWrongs.slice(0, 20);
+        p.units[currentUnit.slug] = u;
+        p.lastUnit = currentUnit.slug;
+        p.lastTitle = currentUnit.title;
+        p.lastStep = '10分鐘線上測驗';
+        p.lastUrl = 'https://otterlin.github.io/bio7-srl-hub/omr-scanner/quiz.html?unit=' + encodeURIComponent(currentUnit.slug);
+        p.updatedAt = nowTs;
+        localStorage.setItem('srl_bio_passport_v1', JSON.stringify(p));
       } catch (_) {}
 
       // Show diagnostic UI
@@ -554,14 +651,16 @@
       } else {
         stEl.textContent = '📌 目前為自主練習模式（若由老師投影的綁定 QR Code 掃碼進入，成績會自動上傳 Google Sheet）';
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const rpEl = document.getElementById('resultPanel');
+      if (rpEl) rpEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     (function boot() {
       const sel = document.getElementById('selUnit');
+      const subMap = { bio: '生物', phychem: '理化', earth: '地科', maker: '創客' };
       OMR_SPEC.units.forEach(u => {
-        const sub = u.subject === 'bio' ? '生物' : '理化';
-        sel.innerHTML += `<option value="${u.slug}">#${String(u.id).padStart(2,'0')} [${sub}] ${u.title}</option>`;
+        const sub = subMap[u.subject] || (u.id >= 56 ? '創客' : (u.id >= 51 ? '地科' : '理化'));
+        sel.innerHTML += `<option value="${u.slug}">[OMR#${String(u.id).padStart(2,'0')}｜${sub}] ${u.title}</option>`;
       });
 
       const qp = new URLSearchParams(window.location.search);
@@ -579,6 +678,12 @@
       if (gasUrl) {
         badge.textContent = '🟢 已連線教師 Google Sheet（交卷自動上傳診斷）';
         badge.style.color = '#4ade80';
+        const ih = document.getElementById('infoHeading');
+        if (ih) ih.textContent = '🧑‍🎓 填寫基本資料（已連線教師表單，送出將同步至課堂統計）';
+        document.getElementById('lblClass').textContent = '班級 *';
+        document.getElementById('lblSeat').textContent = '座號 01~49 *';
+        document.getElementById('lblName').textContent = '姓名 *';
+        document.getElementById('inpName').placeholder = '請輸入姓名';
       }
 
       try {
