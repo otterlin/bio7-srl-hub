@@ -435,7 +435,8 @@
   </div>
 </div>
 
-<script src="./units_data.js"></script>
+<script src="./qr_local.js"></script>
+  <script src="./units_data.js"></script>
 <script>
 (function() {
   const TEACHER_PIN = '0928';
@@ -467,14 +468,14 @@
     modalUrl = url;
     document.getElementById('qrModalTitle').textContent = title;
     document.getElementById('qrModalSub').textContent = sub;
-    document.getElementById('qrModalImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(url)}`;
+    document.getElementById('qrModalImg').src = window.makeQrDataUri(url, 300);
     document.getElementById('qrModalUrl').textContent = url;
     document.getElementById('qrModal').classList.add('open');
   }
 
   function renderTeacherCards() {
     const stuUrl = getStudentPortalUrl();
-    document.getElementById('studentQrThumb').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(stuUrl)}`;
+    document.getElementById('studentQrThumb').src = window.makeQrDataUri(stuUrl, 160);
     const cSt = document.getElementById('cloudStatusTxt');
     if (globalApi) {
       cSt.style.color = '#86efac';

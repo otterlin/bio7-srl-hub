@@ -1126,6 +1126,7 @@
     </div>
   </div>
 
+  <script src="./qr_local.js"></script>
   <script src="./units_data.js"></script>
   <script>
     const GLOBAL_API_KEY = 'bio7_global_gas_api_url';
@@ -1154,7 +1155,7 @@
       modalCurrentUrl = url;
       document.getElementById('qrModalTitle').textContent = title;
       document.getElementById('qrModalSub').textContent = sub;
-      document.getElementById('qrModalImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(url)}`;
+      document.getElementById('qrModalImg').src = window.makeQrDataUri(url, 300);
       document.getElementById('qrModalUrl').textContent = url;
       document.getElementById('qrModal').classList.add('open');
     }
@@ -1332,7 +1333,7 @@
 
     function renderUnits() {
       const mUrl = getMasterUrl();
-      document.getElementById('masterQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(mUrl)}`;
+      document.getElementById('masterQrImg').src = window.makeQrDataUri(mUrl, 160);
       renderPassportDashboard();
 
       const passport = readPassport();
