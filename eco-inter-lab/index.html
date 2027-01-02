@@ -238,7 +238,7 @@
     const UNIT_SLUG = "eco-inter";
     const PREDICT_OPTS = ["先升高達高峰（最適條件／劇烈變化）後再逐步下降回穩", "隨組別／時間一路持續上升不回降", "隨組別／時間一路單調下降", "全程維持固定數值不變"];
     const STAGE_HINTS = {"Q1": ["先找出最源頭的『起點條件／初始構造』放第 1 步，再一步步沿因果箭頭往後推演！", "確認『第 1 步（起點）』與『最後一步（最終結果）』的位置，再把中間轉折步驟銜接起來。"], "Q2": ["先找出最源頭的『起點條件／初始構造』放第 1 步，再一步步沿因果箭頭往後推演！", "確認『第 1 步（起點）』與『最後一步（最終結果）』的位置，再把中間轉折步驟銜接起來。"], "Q3": ["先找出最源頭的『起點條件／初始構造』放第 1 步，再一步步沿因果箭頭往後推演！", "確認『第 1 步（起點）』與『最後一步（最終結果）』的位置，再把中間轉折步驟銜接起來。"]};
-    const TEACHER_PIN = '9502';
+    const TEACHER_PIN = '0928';
     const PIN_SESSION_KEY = 'srl_teacher_pin_ok';
 
     let gasApiUrl = '';
@@ -716,7 +716,7 @@
     // --- Unified Class Dashboard Modal (Teacher PIN Protected + Privacy Default) ---
     function verifyTeacherPin() {
       if (sessionStorage.getItem(PIN_SESSION_KEY) === '1') return true;
-      const entered = prompt('🔒 全班看板含學生作答明細，請輸入教師 4 位數驗證 PIN 碼以開啟：');
+      const entered = prompt('🔒 全班看板含學生作答明細，請輸入教師 4 位數 PIN 碼（提示：0928 教師節）以開啟：');
       if (entered === null) return false;
       if (entered.trim() === TEACHER_PIN) {
         sessionStorage.setItem(PIN_SESSION_KEY, '1');

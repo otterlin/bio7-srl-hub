@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>👨‍🏫 教師公開授課與備課專屬入口｜國中生物自主學習數位教學島嶼（34 單元）</title>
+  <title>👨‍🏫 國中生物（34 單元）教師燈塔島｜公開授課・備課與派發控制台</title>
   <style>
     :root {
       --bg: #060b17;
@@ -18,9 +18,7 @@
       --purple: #c084fc;
       --rose: #fb7185;
       --teal: #2dd4bf;
-      --orange: #fb923c;
       --emerald: #34d399;
-      --indigo: #818cf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -36,47 +34,128 @@
     }
     .container { max-width: 1240px; margin: 0 auto; padding: 20px 18px 40px; }
 
-    /* Dual-Portal Top Switch Strip */
-    .dual-gate {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;
+    /* Dual-Island Ocean Gateway (Student Explorer Island vs. Teacher Lighthouse Island) */
+    .island-gateway {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 16px 18px 20px;
+      margin-bottom: 16px;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(52, 211, 153, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 80% 16%, rgba(250, 204, 21, 0.18) 0%, transparent 42%),
+        linear-gradient(180deg, #0b1c3a 0%, #0d2b52 54%, #08203e 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52);
     }
-    @media (max-width: 720px) { .dual-gate { grid-template-columns: 1fr; } }
-    .portal-tab {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 13px 16px; border-radius: 16px; text-decoration: none;
-      border: 1.5px solid var(--border); background: rgba(15, 23, 42, 0.85);
-      color: #cbd5e1; transition: all 0.16s;
+    .island-gateway::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0; height: 22px;
+      background: repeating-radial-gradient(circle at 18px 22px, rgba(125, 211, 252, 0.18) 0 10px, transparent 10px 26px);
+      opacity: 0.65;
+      pointer-events: none;
     }
-    .portal-tab:hover { border-color: var(--cyan); transform: translateY(-1px); color: #fff; }
-    .portal-tab.active-teacher {
-      background: linear-gradient(135deg, rgba(30, 58, 138, 0.92), rgba(14, 116, 144, 0.82));
-      border-color: #38bdf8; color: #fff;
-      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.25);
+    .ig-top-caption {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 12px; font-size: 0.8rem; color: #bae6fd; font-weight: 800;
     }
-    .portal-badge {
-      padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 900;
-      background: rgba(255, 255, 255, 0.14); color: #fff; white-space: nowrap;
+    .ig-pin-hint-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 11px; border-radius: 999px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.55);
+      color: #fde047; font-size: 0.76rem; font-weight: 900;
+    }
+    .ig-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center;
+    }
+    .ig-bridge {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      color: #7dd3fc; font-size: 0.72rem; font-weight: 800; opacity: 0.9;
+    }
+    .island-card {
+      position: relative;
+      display: flex; align-items: center; gap: 14px;
+      padding: 13px 16px; border-radius: 18px; text-decoration: none;
+      background: rgba(10, 20, 42, 0.78);
+      border: 1.8px solid rgba(148, 163, 184, 0.32);
+      color: #e2e8f0;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(6px);
+    }
+    .island-card:hover {
+      transform: translateY(-3px);
+      border-color: #38bdf8;
+      box-shadow: 0 12px 30px rgba(14, 165, 233, 0.28);
+      color: #ffffff;
+    }
+    .island-card.is-student.active-isle {
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.88), rgba(14, 116, 144, 0.76));
+      border-color: #4ade80;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.28);
+      color: #ffffff;
+    }
+    .island-card.is-teacher.active-isle {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.92), rgba(124, 58, 237, 0.56));
+      border-color: #facc15;
+      box-shadow: 0 10px 30px rgba(250, 204, 21, 0.26);
+      color: #ffffff;
+    }
+    .isle-svg {
+      flex-shrink: 0; width: 92px; height: 74px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+      animation: isleBob 4.2s ease-in-out infinite;
+    }
+    .island-card.is-teacher .isle-svg { animation-delay: -2.1s; }
+    @keyframes isleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .isle-body { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+    .isle-title { font-size: 1.04rem; font-weight: 900; color: #ffffff; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .isle-sub { font-size: 0.77rem; color: #cbd5e1; line-height: 1.4; }
+    .isle-cta {
+      display: inline-flex; align-items: center; gap: 5px; align-self: flex-start;
+      margin-top: 3px; padding: 4px 11px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 900;
+    }
+    .isle-cta.stu-on { background: rgba(74, 222, 128, 0.24); border: 1px solid #4ade80; color: #bbf7d0; }
+    .isle-cta.stu-go { background: linear-gradient(135deg, #22c55e, #0d9488); color: #022c22; }
+    .isle-cta.tch-on { background: rgba(250, 204, 21, 0.22); border: 1px solid #facc15; color: #fef08a; }
+    .isle-cta.tch-go { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #ffffff; }
+    @media (max-width: 820px) {
+      .ig-grid { grid-template-columns: 1fr; }
+      .ig-bridge { display: none; }
+      .isle-svg { width: 74px; height: 60px; }
     }
 
-    /* PIN Security Gate */
+
+    /* Lighthouse Island PIN Gate */
     .pin-gate-wrap {
-      max-width: 520px; margin: 38px auto; background: var(--card);
-      border: 2px solid rgba(56, 189, 248, 0.55); border-radius: 22px;
+      max-width: 540px; margin: 24px auto;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(30, 58, 138, 0.72));
+      border: 2px solid rgba(250, 204, 21, 0.58); border-radius: 24px;
       padding: 28px 26px; text-align: center;
       box-shadow: 0 24px 65px rgba(0, 0, 0, 0.65);
     }
-    .pin-gate-wrap h1 { font-size: 1.45rem; color: #fff; margin: 8px 0; }
-    .pin-gate-wrap p { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 16px; }
+    .pin-gate-wrap h1 { font-size: 1.45rem; color: #fff; margin: 8px 0 6px; }
+    .pin-gate-wrap p { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 12px; }
+    .pin-hint-box {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
+      background: rgba(250, 204, 21, 0.18); border: 1.5px solid #facc15;
+      color: #fef08a; font-size: 0.86rem; font-weight: 900;
+    }
     .pin-input-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
     .pin-input {
       width: 190px; text-align: center; letter-spacing: 8px; font-size: 1.5rem; font-weight: 900;
-      background: #050a14; color: #7dd3fc; border: 2px solid rgba(56, 189, 248, 0.55);
+      background: #050a14; color: #fde047; border: 2px solid rgba(56, 189, 248, 0.55);
       border-radius: 12px; padding: 10px 14px; font-family: inherit; outline: none;
     }
-    .pin-input:focus { border-color: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2); }
+    .pin-input:focus { border-color: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22); }
     .pin-err { color: #fda4af; font-size: 0.84rem; font-weight: 800; min-height: 22px; margin-bottom: 8px; }
 
-    /* Workspace (Hidden until PIN verified) */
     #teacherWorkspace { display: none; }
     #teacherWorkspace.unlocked { display: block; }
 
@@ -86,7 +165,7 @@
       padding: 20px 24px; margin-bottom: 16px;
       display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
     }
-    .hero h1 { font-size: 1.52rem; color: #fff; margin: 4px 0; }
+    .hero h1 { font-size: 1.46rem; color: #fff; margin: 4px 0; }
     .hero p { font-size: 0.88rem; color: #cbd5e1; max-width: 720px; }
 
     .control-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 14px; margin-bottom: 16px; }
@@ -96,7 +175,6 @@
       padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
     }
     .panel-card h2 { font-size: 1rem; color: #7dd3fc; display: flex; align-items: center; gap: 6px; }
-
     .cloud-input {
       flex: 1; min-width: 240px; background: #070d1a; border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 10px; color: #fff; padding: 9px 12px; font-size: 0.86rem; font-family: inherit; outline: none;
@@ -122,7 +200,6 @@
     }
     .filter-btn:hover { border-color: var(--cyan); color: #fff; }
     .filter-btn.active { background: linear-gradient(135deg, #0ea5e9, #6366f1); border-color: transparent; color: #fff; }
-    .filter-btn.active-g7b { background: linear-gradient(135deg, #16a34a, #0d9488); border-color: transparent; color: #fff; }
     .unit-search-inp {
       flex: 1; min-width: 220px; background: #070d1a; border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 999px; color: #fff; padding: 8px 14px; font-size: 0.86rem; font-family: inherit; outline: none;
@@ -162,7 +239,6 @@
     .btn.outline { background: rgba(255, 255, 255, 0.06); color: #f8fafc; border-color: rgba(255, 255, 255, 0.2); }
     .btn.sm { padding: 5px 9px; font-size: 0.74rem; }
 
-    /* Modal */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(4, 9, 20, 0.92); backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; z-index: 10050; padding: 20px;
@@ -177,73 +253,126 @@
 </head>
 <body>
 <div class="container">
-  <!-- Dual-Portal Navigation Strip -->
-  <nav class="dual-gate" aria-label="學生與教師雙入口區隔">
-    <a class="portal-tab" href="./index.html?portal=student">
-      <div>
-        <div style="font-size:1rem; font-weight:900; color:#86efac;">🎒 學生自主學習入口</div>
-        <div style="font-size:0.76rem; color:#94a3b8;">純淨無解答版・5步自主學習路徑・學習護照與錯題間隔複習</div>
+    <!-- Dual-Island Visual Entry Gateway (Student Explorer Island vs. Teacher Lighthouse Island) -->
+    <section class="island-gateway" aria-label="雙島嶼入口航道（學生探索島 vs. 教師燈塔島）">
+      <div class="ig-top-caption">
+        <span>🌊 🧬 國中生物（七上～七下 34 單元）｜雙島嶼航道分流入口（請依身分選擇登島）</span>
+        <span class="ig-pin-hint-pill">🔑 教師燈塔島驗證 PIN 碼提示：0928（教師節）</span>
       </div>
-      <span class="portal-badge" style="background:rgba(34,197,94,0.22);color:#86efac;">切換學生端 ↗</span>
-    </a>
-    <div class="portal-tab active-teacher">
-      <div>
-        <div style="font-size:1rem; font-weight:900; color:#fff;">👨‍🏫 教師公開授課與備課入口（獨立專屬頁）</div>
-        <div style="font-size:0.76rem; color:#bae6fd;">PPTX・教師解答 PDF・OMR 讀卡・Google Sheet 派發與觀課管理</div>
-      </div>
-      <span class="portal-badge">目前所在</span>
-    </div>
-  </nav>
+      <div class="ig-grid">
+        <a class="island-card is-student " href="./index.html?portal=student">
+          <svg class="isle-svg" viewBox="0 0 110 86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <ellipse cx="55" cy="74" rx="44" ry="7" fill="rgba(56,189,248,0.28)"/>
+  <path d="M16,66 Q30,74 55,74 Q80,74 94,66 L86,52 Q55,44 24,52 Z" fill="#b45309" stroke="#fde68a" stroke-width="1.4"/>
+  <path d="M20,54 Q55,34 90,54 Q74,62 55,62 Q36,62 20,54 Z" fill="#16a34a" stroke="#86efac" stroke-width="1.5"/>
+  <path d="M32,48 Q55,30 78,48 Q55,54 32,48 Z" fill="#22c55e"/>
+  <rect x="44" y="28" width="22" height="18" rx="3" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+  <polygon points="40,30 55,16 70,30" fill="#f97316" stroke="#ffedd5" stroke-width="1.4"/>
+  <rect x="52" y="36" width="6" height="10" rx="1.5" fill="#0284c7"/>
+  <line x1="76" y1="45" x2="76" y2="20" stroke="#fde68a" stroke-width="2"/>
+  <polygon points="76,20 92,25 76,30" fill="#38bdf8"/>
+  <path d="M18,72 Q26,68 34,72 T50,72" fill="none" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round"/>
+  <polygon points="18,65 25,65 23,69 20,69" fill="#facc15"/>
+  <polygon points="22,65 22,55 28,63" fill="#ffffff"/>
+</svg>
+          <div class="isle-body">
+            <div class="isle-title">🏝️ 學生探索島（純淨自主學習端）</div>
+            <div class="isle-sub">34 單元 5 步路徑・個人護照・錯題間隔複習・免登入零解答干擾</div>
+            <span class="isle-cta stu-go">⛵ 航向學生探索島 ↗</span>
+          </div>
+        </a>
 
-  <!-- PIN Security Gate (Shown when locked — ZERO answers/admin rendered in DOM!) -->
-  <section id="pinGate" class="pin-gate-wrap" aria-label="教師身分驗證">
-    <div style="font-size:2.4rem;">🔒</div>
-    <h1>教師公開授課與備課入口驗證</h1>
-    <p>本頁面包含全 34 單元 <strong>PPTX 簡報、學習單與測驗卷參考解答 PDF、OMR 讀卡管理與 Google Sheet 後台</strong>。<br/>為維護評量公平與學生隱私，請輸入 4 位數教師 PIN 碼解鎖（驗證後將同步解鎖本工作階段全站 34 座實驗室看板）。</p>
+        <div class="ig-bridge" aria-hidden="true">
+          <span style="font-size:1.2rem;">⛵</span>
+          <span>雙島分流</span>
+        </div>
+
+        <div class="island-card is-teacher active-isle">
+          <svg class="isle-svg" viewBox="0 0 110 86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <ellipse cx="55" cy="74" rx="44" ry="7" fill="rgba(250,204,21,0.24)"/>
+  <polygon points="56,19 104,6 104,32" fill="rgba(250,204,21,0.26)"/>
+  <path d="M18,66 Q34,74 55,74 Q76,74 92,66 L84,52 Q55,44 26,52 Z" fill="#334155" stroke="#93c5fd" stroke-width="1.4"/>
+  <path d="M22,54 Q55,38 88,54 Q70,61 55,61 Q40,61 22,54 Z" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="1.4"/>
+  <polygon points="48,50 62,50 59,22 51,22" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.4"/>
+  <polygon points="50,39 60,39 59.5,33 50.5,33" fill="#ef4444"/>
+  <rect x="49" y="16" width="12" height="7" rx="1.5" fill="#facc15" stroke="#fef08a" stroke-width="1.2"/>
+  <polygon points="47,16 55,9 63,16" fill="#0f172a" stroke="#fde047" stroke-width="1.2"/>
+  <circle cx="55" cy="19.5" r="2.8" fill="#ffffff"/>
+  <rect x="28" y="42" width="16" height="10" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+  <line x1="31" y1="45" x2="41" y2="45" stroke="#0284c7" stroke-width="1.3"/>
+  <line x1="31" y1="48" x2="39" y2="48" stroke="#0284c7" stroke-width="1.3"/>
+</svg>
+          <div class="isle-body">
+            <div class="isle-title">🏰 教師燈塔島（公開授課與備課端）</div>
+            <div class="isle-sub">PPTX・學習單＆測驗卷解答・OMR 讀卡・Google Sheet 綁定與雙 QR 派發</div>
+            <span class="isle-cta tch-on">✅ 目前停泊於教師燈塔島</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- Lighthouse PIN Security Gate -->
+  <section id="pinGate" class="pin-gate-wrap" aria-label="教師燈塔島登島驗證">
+    <div style="display:flex; justify-content:center; margin-bottom:4px;"><svg class="isle-svg" viewBox="0 0 110 86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <ellipse cx="55" cy="74" rx="44" ry="7" fill="rgba(250,204,21,0.24)"/>
+  <polygon points="56,19 104,6 104,32" fill="rgba(250,204,21,0.26)"/>
+  <path d="M18,66 Q34,74 55,74 Q76,74 92,66 L84,52 Q55,44 26,52 Z" fill="#334155" stroke="#93c5fd" stroke-width="1.4"/>
+  <path d="M22,54 Q55,38 88,54 Q70,61 55,61 Q40,61 22,54 Z" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="1.4"/>
+  <polygon points="48,50 62,50 59,22 51,22" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.4"/>
+  <polygon points="50,39 60,39 59.5,33 50.5,33" fill="#ef4444"/>
+  <rect x="49" y="16" width="12" height="7" rx="1.5" fill="#facc15" stroke="#fef08a" stroke-width="1.2"/>
+  <polygon points="47,16 55,9 63,16" fill="#0f172a" stroke="#fde047" stroke-width="1.2"/>
+  <circle cx="55" cy="19.5" r="2.8" fill="#ffffff"/>
+  <rect x="28" y="42" width="16" height="10" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+  <line x1="31" y1="45" x2="41" y2="45" stroke="#0284c7" stroke-width="1.3"/>
+  <line x1="31" y1="48" x2="39" y2="48" stroke="#0284c7" stroke-width="1.3"/>
+</svg></div>
+    <h1>🏰 教師燈塔島｜登島驗證閘門</h1>
+    <p>本島存放 <strong>PPTX 簡報、學習單與測驗卷教師解答 PDF、OMR 讀卡管理與 Google Sheet 派發中心</strong>。<br/>輸入 4 位數教師 PIN 碼即可登島，並自動同步解鎖同瀏覽器全站實驗室全班看板。</p>
+    <div class="pin-hint-box">💡 教師登島 PIN 碼提示：0928（教師節）</div>
     <div class="pin-input-row">
-      <input type="password" id="pinInput" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••" autocomplete="off" />
-      <button type="button" class="btn sky" id="pinUnlockBtn" style="padding:10px 22px; font-size:0.95rem;">🔓 驗證解鎖</button>
+      <input type="password" id="pinInput" class="pin-input" maxlength="6" inputmode="numeric" placeholder="0928" autocomplete="off" />
+      <button type="button" class="btn sky" id="pinUnlockBtn" style="padding:10px 22px; font-size:0.95rem;">🔓 驗證登島</button>
     </div>
     <div class="pin-err" id="pinErr"></div>
-    <div style="margin-top:12px;">
-      <a class="btn outline" href="./index.html?portal=student">🎒 我是學生，返回純淨學生自主學習入口</a>
+    <div style="margin-top:10px;">
+      <a class="btn outline" href="./index.html?portal=student">⛵ 我是學生，返回學生探索島</a>
     </div>
   </section>
 
-  <!-- Teacher Workspace (Only populated after PIN verified!) -->
+  <!-- Teacher Workspace (Populated ONLY after PIN verified) -->
   <main id="teacherWorkspace">
     <header class="hero">
       <div>
-        <span style="display:inline-block;padding:3px 11px;border-radius:999px;background:rgba(74,222,128,0.2);border:1px solid #4ade80;color:#86efac;font-size:0.76rem;font-weight:800;margin-bottom:6px;">✅ 教師已通過 PIN 驗證（已同步解鎖全站 34 座實驗室全班統計看板）</span>
-        <h1>👨‍🏫 國中生物（34 單元）教師公開授課・備課與派發控制台</h1>
-        <p>集中管理七上 Ch1～Ch6（15 單元）與七下 Ch1～Ch5（19 單元）之 <strong>PPTX、學習單／測驗卷教師解答、觀課簽到單、OMR 讀卡與免設定學生 QR Code 派發</strong>。</p>
+        <span style="display:inline-block;padding:3px 11px;border-radius:999px;background:rgba(74,222,128,0.2);border:1px solid #4ade80;color:#86efac;font-size:0.76rem;font-weight:800;margin-bottom:6px;">✅ 教師已通過 PIN（0928）登島驗證｜同步解鎖全站四大領域教師端與實驗室看板</span>
+        <h1>👨‍🏫 國中生物（34 單元）教師燈塔島｜公開授課・備課與派發控制台</h1>
+        <p>集中管理七上 Ch1～Ch6（15 單元）與七下 Ch1～Ch5（19 單元）之 PPTX、學習單／測驗卷教師解答、觀課簽到單、OMR 讀卡與免設定學生 QR Code 派發。</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn rose" id="btnLockOut">🔒 鎖定並返回學生入口（公用電腦登出）</button>
+        <button type="button" class="btn rose" id="btnLockOut">🔒 鎖定並返回學生探索島</button>
       </div>
     </header>
 
-    <!-- Global Google Sheet Binder + Student QR Dispatcher -->
     <section class="control-grid">
       <div class="panel-card">
         <h2>☁️ 全站 Google Sheet（Apps Script）一鍵綁定中心</h2>
         <div style="font-size:0.82rem; color:#cbd5e1;">
-          貼上部署好的 <code>/exec</code> 網址後，下方 34 個單元的 OMR 讀卡、管理後台與「學生專屬 QR Code」都會自動帶上 <code>?api=...</code>！
+          貼上部署好的 <code>/exec</code> 網址後，下方所有單元的 OMR 讀卡、管理後台與「學生探索島專屬 QR Code」都會自動帶上 <code>?api=...</code>！
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <input type="text" id="globalApiInput" class="cloud-input" placeholder="貼上 https://script.google.com/macros/s/.../exec" />
           <button type="button" class="btn teal" id="saveGlobalApiBtn">✅ 儲存套用全站</button>
           <button type="button" class="btn outline" id="clearGlobalApiBtn">✕ 清除</button>
         </div>
-        <div id="cloudStatusTxt" style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⚪ 目前未綁定全站 Google Sheet（可隨時於各單元獨立設定）</div>
+        <div id="cloudStatusTxt" style="font-size:0.8rem; color:#94a3b8; font-weight:700;">⚪ 目前未綁定全站 Google Sheet</div>
       </div>
 
       <div class="panel-card" style="border-color:rgba(74,222,128,0.45);">
-        <h2>📱 派發純淨「學生總入口 QR Code」</h2>
+        <h2>📱 派發純淨「學生探索島 QR Code」</h2>
         <div style="display:flex; align-items:center; gap:12px;">
-          <img id="studentQrThumb" src="" alt="學生總入口 QR" style="width:86px;height:86px;background:#fff;padding:5px;border-radius:10px;cursor:pointer;" />
+          <img id="studentQrThumb" src="" alt="學生探索島 QR" style="width:86px;height:86px;background:#fff;padding:5px;border-radius:10px;cursor:pointer;" />
           <div style="display:flex; flex-direction:column; gap:6px; font-size:0.79rem; color:#cbd5e1;">
-            <span>掃碼僅開啟<strong>純淨學生入口</strong>（零解答、零教師後台），並自動帶入已綁定試算表！</span>
+            <span>掃碼僅開啟<strong>純淨學生探索島</strong>（零解答、零教師後台），並自動帶入已綁定試算表！</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button type="button" class="btn emerald sm" id="btnShowStudentQr">🖥️ 放大投影學生 QR</button>
               <button type="button" class="btn outline sm" id="btnCopyStudentUrl">📋 複製學生網址</button>
@@ -253,24 +382,22 @@
       </div>
     </section>
 
-    <!-- Cross-System Teacher Consoles -->
-    <section class="tools-strip" aria-label="跨系統教師控制台快捷列">
-      <strong style="font-size:0.84rem; color:#fde047;">🎛️ 全站教師後台快捷列：</strong>
-      <a class="btn emerald sm" href="https://otterlin.github.io/bio7-srl-hub/omr-scanner/" target="_blank">📷 59單元 6-Bit OMR 讀卡後台</a>
-      <a class="btn amber sm" href="https://otterlin.github.io/phychem-srl-hub/literacy/omr.html" target="_blank">📷 7-Bit 素養＆40題模擬讀卡</a>
-      <a class="btn purple sm" href="https://otterlin.github.io/bio7-inquiry-comics/island/" target="_blank">🏝️ 皮倫特群島教師控制台 (Firebase)</a>
-      <a class="btn sky sm" href="https://otterlin.github.io/bio7-inquiry-comics/quiz-battle/" target="_blank">⚡ 素養搶答大作戰開房 (191場)</a>
-      <a class="btn outline sm" href="https://otterlin.github.io/bio7-srl-hub/history/" target="_blank">📜 科學史 50 書後台</a>
-      <a class="btn outline sm" href="https://otterlin.github.io/phychem-srl-hub/" target="_blank">⚛️ 理化總入口</a>
-      <a class="btn outline sm" href="https://otterlin.github.io/earth-srl-hub/" target="_blank">🌍 地科總入口</a>
-      <a class="btn outline sm" href="https://otterlin.github.io/maker-srl-hub/" target="_blank">🛠️ 創客總入口</a>
+    <section class="tools-strip" aria-label="四大領域教師燈塔島切換與跨系統後台">
+      <strong style="font-size:0.84rem; color:#fde047;">🏰 四大領域教師島與全站後台：</strong>
+      <a class="btn sky sm" href="https://otterlin.github.io/bio7-srl-hub/teacher.html">🧬 生物教師島(34)</a>
+      <a class="btn outline sm" href="https://otterlin.github.io/phychem-srl-hub/teacher.html">⚛️ 理化教師島(16)</a>
+      <a class="btn outline sm" href="https://otterlin.github.io/earth-srl-hub/teacher.html">🌍 地科教師島(5)</a>
+      <a class="btn outline sm" href="https://otterlin.github.io/maker-srl-hub/teacher.html">🛠️ 創客教師島(4)</a>
+      <a class="btn emerald sm" href="https://otterlin.github.io/bio7-srl-hub/omr-scanner/" target="_blank">📷 59單元 OMR讀卡</a>
+      <a class="btn amber sm" href="https://otterlin.github.io/phychem-srl-hub/literacy/omr.html" target="_blank">📷 7-Bit 素養模擬讀卡</a>
+      <a class="btn purple sm" href="https://otterlin.github.io/bio7-inquiry-comics/quiz-battle/" target="_blank">⚡ 素養搶答開房(191場)</a>
+      <a class="btn outline sm" href="https://otterlin.github.io/bio7-inquiry-comics/island/" target="_blank">🏝️ 皮倫特教師控制台</a>
     </section>
 
-    <!-- Search & Chapter Filter -->
     <div class="filter-group-wrap" id="filterBar">
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <input type="search" id="tSearchInput" class="unit-search-inp" placeholder="🔎 搜尋 34 單元備課資源（單元名稱、章節、OMR 條碼號）..." />
-        <span id="tMatchCount" style="font-size:0.8rem; color:#7dd3fc; font-weight:800;">顯示 34 / 34 單元</span>
+        <input type="search" id="tSearchInput" class="unit-search-inp" placeholder="🔎 搜尋本領域單元備課資源（名稱、章節、OMR 條碼號）..." />
+        <span id="tMatchCount" style="font-size:0.8rem; color:#7dd3fc; font-weight:800;"></span>
       </div>
       <div class="filter-row">
         <button class="filter-btn active" data-ch="all" type="button">全部 34 單元</button>
@@ -290,12 +417,10 @@
       </div>
     </div>
 
-    <!-- 34-Unit Teacher Cards -->
     <section class="units-grid" id="teacherUnitsGrid"></section>
   </main>
 </div>
 
-<!-- Projection QR Modal -->
 <div class="modal-bg" id="qrModal">
   <div class="qr-modal">
     <h2 id="qrModalTitle" style="font-size:1.12rem; color:#fff;"></h2>
@@ -313,9 +438,11 @@
 <script src="./units_data.js"></script>
 <script>
 (function() {
-  const TEACHER_PIN = '9502';
+  const TEACHER_PIN = '0928';
   const PIN_SESSION_KEY = 'srl_teacher_pin_ok';
   const GLOBAL_API_KEY = 'bio7_srl_global_api_v1';
+  const BASE_STUDENT_URL = 'https://otterlin.github.io/bio7-srl-hub/';
+  const SUBJECT_LABEL = "🧬 國中生物（七上～七下 34 單元）";
   const UNITS = window.BIO_UNITS || [];
 
   let globalApi = (localStorage.getItem(GLOBAL_API_KEY) || '').trim();
@@ -332,7 +459,7 @@
   }
 
   function getStudentPortalUrl() {
-    const base = 'https://otterlin.github.io/bio7-srl-hub/?portal=student';
+    const base = BASE_STUDENT_URL + '?portal=student';
     return globalApi ? `${base}&api=${encodeURIComponent(globalApi)}` : base;
   }
 
@@ -351,15 +478,15 @@
     const cSt = document.getElementById('cloudStatusTxt');
     if (globalApi) {
       cSt.style.color = '#86efac';
-      cSt.textContent = '🟢 已綁定全站 Google Sheet！所有 34 單元與學生 QR 皆已自動帶入雲端收卷參數。';
+      cSt.textContent = '🟢 已綁定全站 Google Sheet！所有單元與學生探索島 QR 皆已自動帶入雲端收卷參數。';
     } else {
       cSt.style.color = '#94a3b8';
       cSt.textContent = '⚪ 目前未綁定全站 Google Sheet（本機練習照常運作；貼上 /exec 即可全班收卷）。';
     }
 
     const q = searchQ.trim().toLowerCase();
-    const base = activeCh === 'all' ? UNITS : (activeCh === 'g7a' || activeCh === 'g7b') ? UNITS.filter(u => u.sem === activeCh) : UNITS.filter(u => u.ch === activeCh);
-    const shown = !q ? base : base.filter(u => (u.title + ' ' + u.chap + ' ' + u.id + ' #' + u.omrId).toLowerCase().includes(q));
+    const base = activeCh === 'all' ? UNITS : UNITS.filter(u => u.sem === activeCh || u.ch === activeCh);
+    const shown = !q ? base : base.filter(u => (u.title + ' ' + u.chap + ' ' + u.id + ' #' + (u.omrId || '')).toLowerCase().includes(q));
     document.getElementById('tMatchCount').textContent = `顯示 ${shown.length} / ${UNITS.length} 單元`;
 
     const grid = document.getElementById('teacherUnitsGrid');
@@ -450,7 +577,7 @@
       err.textContent = '';
       unlockWorkspace();
     } else {
-      err.textContent = '❌ 教師 PIN 碼不正確，請重新輸入！';
+      err.textContent = '❌ 教師 PIN 碼不正確（提示：0928 教師節），請重新輸入！';
       document.getElementById('pinInput').value = '';
       document.getElementById('pinInput').focus();
     }
@@ -477,24 +604,18 @@
     renderTeacherCards();
   });
 
-  document.getElementById('studentQrThumb').addEventListener('click', () => {
-    openQr('🎒 國中生物自主學習｜學生專屬入口', '學生掃碼直接進入純淨學生端（34 單元 5 步路徑＋個人護照）', getStudentPortalUrl());
-  });
-  document.getElementById('btnShowStudentQr').addEventListener('click', () => {
-    openQr('🎒 國中生物自主學習｜學生專屬入口', '學生掃碼直接進入純淨學生端（34 單元 5 步路徑＋個人護照）', getStudentPortalUrl());
-  });
+  const showStuQr = () => openQr(`🏝️ ${SUBJECT_LABEL}｜學生探索島`, '學生掃碼直接進入純淨學生端（零解答干擾）', getStudentPortalUrl());
+  document.getElementById('studentQrThumb').addEventListener('click', showStuQr);
+  document.getElementById('btnShowStudentQr').addEventListener('click', showStuQr);
   document.getElementById('btnCopyStudentUrl').addEventListener('click', () => {
-    navigator.clipboard.writeText(getStudentPortalUrl()).then(() => alert('✅ 已複製純淨學生入口網址！'));
+    navigator.clipboard.writeText(getStudentPortalUrl()).then(() => alert('✅ 已複製純淨學生探索島網址！'));
   });
 
   document.getElementById('tSearchInput').addEventListener('input', e => { searchQ = e.target.value; renderTeacherCards(); });
   document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       activeCh = btn.dataset.ch;
-      document.querySelectorAll('#filterBar .filter-btn').forEach(b => {
-        b.classList.remove('active', 'active-g7b');
-        if (b === btn) b.classList.add((activeCh === 'g7b' || activeCh.startsWith('h7b-')) ? 'active-g7b' : 'active');
-      });
+      document.querySelectorAll('#filterBar .filter-btn').forEach(b => b.classList.toggle('active', b === btn));
       renderTeacherCards();
     });
   });
@@ -505,7 +626,6 @@
     navigator.clipboard.writeText(modalUrl).then(() => alert('✅ 已複製網址！'));
   });
 
-  // Auto-unlock only if already verified in this browser session
   if (sessionStorage.getItem(PIN_SESSION_KEY) === '1') {
     unlockWorkspace();
   } else {
