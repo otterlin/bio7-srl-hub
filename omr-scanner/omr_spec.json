@@ -348,7 +348,7 @@
       "id": 31,
       "slug": "sci-method",
       "subject": "bio",
-      "chapter": "翰林七上 Ch1｜1-1～1-3 生命現象・科學方法・顯微鏡",
+      "chapter": "七上 Ch1｜1-1～1-3 生命現象・科學方法・顯微鏡",
       "title": "生命現象、科學方法與顯微鏡操作",
       "answers": [
         "C",
@@ -436,7 +436,7 @@
       "id": 1,
       "slug": "cell",
       "subject": "bio",
-      "chapter": "翰林七上 Ch2｜2-1～2-2 細胞的構造",
+      "chapter": "七上 Ch2｜2-1～2-2 細胞的構造",
       "title": "細胞構造與細胞學說",
       "answers": [
         "A",
@@ -531,7 +531,7 @@
       "id": 29,
       "slug": "diffusion",
       "subject": "bio",
-      "chapter": "翰林七上 Ch2｜2-3 物質進出細胞（擴散與滲透）",
+      "chapter": "七上 Ch2｜2-3 物質進出細胞（擴散與滲透）",
       "title": "擴散作用與滲透作用（物質進出細胞）",
       "answers": [
         "B",
@@ -627,7 +627,7 @@
       "id": 32,
       "slug": "org-levels",
       "subject": "bio",
-      "chapter": "翰林七上 Ch2｜2-4 生物體的組成層次",
+      "chapter": "七上 Ch2｜2-4 生物體的組成層次",
       "title": "生物體的組成層次（單細胞與多細胞生物）",
       "answers": [
         "B",
@@ -723,7 +723,7 @@
       "id": 33,
       "slug": "nutrients-enzymes",
       "subject": "bio",
-      "chapter": "翰林七上 Ch3｜3-1～3-2 食物中的養分測定與酵素",
+      "chapter": "七上 Ch3｜3-1～3-2 食物中的養分測定與酵素",
       "title": "食物中的養分測定與酵素作用",
       "answers": [
         "B",
@@ -819,7 +819,7 @@
       "id": 2,
       "slug": "photo",
       "subject": "bio",
-      "chapter": "翰林七上 Ch3｜3-3 植物如何製造養分（光合作用）",
+      "chapter": "七上 Ch3｜3-3 植物如何製造養分（光合作用）",
       "title": "光合作用",
       "answers": [
         "B",
@@ -920,7 +920,7 @@
       "id": 3,
       "slug": "digest",
       "subject": "bio",
-      "chapter": "翰林七上 Ch3｜3-2・3-4 酵素與人體消化",
+      "chapter": "七上 Ch3｜3-2・3-4 酵素與人體消化",
       "title": "消化系統",
       "answers": [
         "D",
@@ -1015,7 +1015,7 @@
       "id": 4,
       "slug": "plant",
       "subject": "bio",
-      "chapter": "翰林七上 Ch4｜4-1～4-2 植物的運輸構造與作用",
+      "chapter": "七上 Ch4｜4-1～4-2 植物的運輸構造與作用",
       "title": "植物的運輸作用",
       "answers": [
         "C",
@@ -1118,7 +1118,7 @@
       "id": 30,
       "slug": "tree-rings",
       "subject": "bio",
-      "chapter": "翰林七上 Ch4｜4-1 年輪如何形成（木質部與形成層）",
+      "chapter": "七上 Ch4｜4-1 年輪如何形成（木質部與形成層）",
       "title": "年輪如何形成（形成層・春材秋材與樹幹密碼）",
       "answers": [
         "B",
@@ -1206,7 +1206,7 @@
       "id": 5,
       "slug": "circulatory",
       "subject": "bio",
-      "chapter": "翰林七上 Ch4｜4-3～4-4 人體心血管與循環系統",
+      "chapter": "七上 Ch4｜4-3～4-4 人體心血管與循環系統",
       "title": "循環系統",
       "answers": [
         "B",
@@ -1301,7 +1301,7 @@
       "id": 6,
       "slug": "immune",
       "subject": "bio",
-      "chapter": "翰林七上 Ch4｜4-4 淋巴循環與人體防禦（免疫）",
+      "chapter": "七上 Ch4｜4-4 淋巴循環與人體防禦（免疫）",
       "title": "免疫反應",
       "answers": [
         "B",
@@ -1396,7 +1396,7 @@
       "id": 7,
       "slug": "reaction",
       "subject": "bio",
-      "chapter": "翰林七上 Ch5｜5-1～5-2 刺激反應與神經系統",
+      "chapter": "七上 Ch5｜5-1～5-2 刺激反應與神經系統",
       "title": "神經系統與反應時間",
       "answers": [
         "B",
@@ -1491,7 +1491,7 @@
       "id": 8,
       "slug": "endocrine",
       "subject": "bio",
-      "chapter": "翰林七上 Ch5｜5-3 內分泌系統",
+      "chapter": "七上 Ch5｜5-3 內分泌系統",
       "title": "內分泌系統",
       "answers": [
         "C",
@@ -1594,7 +1594,7 @@
       "id": 34,
       "slug": "behavior-tropism",
       "subject": "bio",
-      "chapter": "翰林七上 Ch5｜5-4 動物行為與植物的感應",
+      "chapter": "七上 Ch5｜5-4 動物行為與植物的感應",
       "title": "動物行為與植物的感應（向性與膨壓運動）",
       "answers": [
         "B",
@@ -1682,7 +1682,7 @@
       "id": 9,
       "slug": "homeo",
       "subject": "bio",
-      "chapter": "翰林七上 Ch6｜6-1～6-3 生物體的恆定",
+      "chapter": "七上 Ch6｜6-1～6-3 生物體的恆定",
       "title": "生物的恆定性",
       "answers": [
         "B",
@@ -1777,7 +1777,7 @@
       "id": 10,
       "slug": "division",
       "subject": "bio",
-      "chapter": "翰林七下 Ch1｜1-1 細胞的分裂",
+      "chapter": "七下 Ch1｜1-1 細胞的分裂",
       "title": "細胞分裂與減數分裂",
       "answers": [
         "B",
@@ -1872,7 +1872,7 @@
       "id": 11,
       "slug": "repro",
       "subject": "bio",
-      "chapter": "翰林七下 Ch1｜1-2～1-3 無性與有性生殖",
+      "chapter": "七下 Ch1｜1-2～1-3 無性與有性生殖",
       "title": "有性生殖與無性生殖",
       "answers": [
         "B",
@@ -1975,7 +1975,7 @@
       "id": 12,
       "slug": "genetics",
       "subject": "bio",
-      "chapter": "翰林七下 Ch2｜2-1～2-2 遺傳法則與人類遺傳",
+      "chapter": "七下 Ch2｜2-1～2-2 遺傳法則與人類遺傳",
       "title": "遺傳法則（孟德爾・棋盤方格・血型與性別）",
       "answers": [
         "B",
@@ -2080,7 +2080,7 @@
       "id": 13,
       "slug": "biotech",
       "subject": "bio",
-      "chapter": "翰林七下 Ch2｜2-3～2-4 突變與生物技術",
+      "chapter": "七下 Ch2｜2-3～2-4 突變與生物技術",
       "title": "突變、遺傳諮詢與生物科技",
       "answers": [
         "B",
@@ -2175,7 +2175,7 @@
       "id": 23,
       "slug": "evolution",
       "subject": "bio",
-      "chapter": "翰林七下 Ch3｜3-1 化石與演化",
+      "chapter": "七下 Ch3｜3-1 化石與演化",
       "title": "演化與化石（天擇說・化石證據與地質年代）",
       "answers": [
         "B",
@@ -2263,7 +2263,7 @@
       "id": 14,
       "slug": "taxonomy",
       "subject": "bio",
-      "chapter": "翰林七下 Ch3｜3-2 生物的命名與分類",
+      "chapter": "七下 Ch3｜3-2 生物的命名與分類",
       "title": "生物的命名與分類階層",
       "answers": [
         "B",
@@ -2358,7 +2358,7 @@
       "id": 24,
       "slug": "monera-protist",
       "subject": "bio",
-      "chapter": "翰林七下 Ch3｜3-3 原核與原生生物界",
+      "chapter": "七下 Ch3｜3-3 原核與原生生物界",
       "title": "原核生物界與原生生物界（細菌・藍綠菌・藻類・原生動物）",
       "answers": [
         "B",
@@ -2453,7 +2453,7 @@
       "id": 25,
       "slug": "fungi",
       "subject": "bio",
-      "chapter": "翰林七下 Ch3｜3-3 真菌界（菌物界）",
+      "chapter": "七下 Ch3｜3-3 真菌界（菌物界）",
       "title": "真菌界（酵母菌・黴菌・蕈類與自然清道夫）",
       "answers": [
         "B",
@@ -2549,7 +2549,7 @@
       "id": 26,
       "slug": "plantae",
       "subject": "bio",
-      "chapter": "翰林七下 Ch3｜3-4 植物界",
+      "chapter": "七下 Ch3｜3-4 植物界",
       "title": "植物界（蘚苔・蕨類・裸子・被子植物演化樹）",
       "answers": [
         "A",
@@ -2637,7 +2637,7 @@
       "id": 27,
       "slug": "invertebrates",
       "subject": "bio",
-      "chapter": "翰林七下 Ch3｜3-5 動物界－無脊椎動物",
+      "chapter": "七下 Ch3｜3-5 動物界－無脊椎動物",
       "title": "動物界－無脊椎動物（刺絲胞・扁形・軟體・環節・節肢・棘皮）",
       "answers": [
         "C",
@@ -2733,7 +2733,7 @@
       "id": 28,
       "slug": "chordates",
       "subject": "bio",
-      "chapter": "翰林七下 Ch3｜3-5 動物界－脊索動物門",
+      "chapter": "七下 Ch3｜3-5 動物界－脊索動物門",
       "title": "動物界－脊索動物門（魚・兩生・爬蟲・鳥・哺乳類）",
       "answers": [
         "C",
@@ -2821,7 +2821,7 @@
       "id": 15,
       "slug": "pop-est",
       "subject": "bio",
-      "chapter": "翰林七下 Ch4｜4-1 族群估算（抓放法與樣區法）",
+      "chapter": "七下 Ch4｜4-1 族群估算（抓放法與樣區法）",
       "title": "族群的估算：抓放法與樣區採樣法",
       "answers": [
         "B",
@@ -2916,7 +2916,7 @@
       "id": 16,
       "slug": "eco-levels",
       "subject": "bio",
-      "chapter": "翰林七下 Ch4｜4-1 族群、群集、生態系與生物圈",
+      "chapter": "七下 Ch4｜4-1 族群、群集、生態系與生物圈",
       "title": "族群、群集、生態系與生物圈",
       "answers": [
         "C",
@@ -3011,7 +3011,7 @@
       "id": 21,
       "slug": "eco-inter",
       "subject": "bio",
-      "chapter": "翰林七下 Ch4｜4-2 生物間的互動關係",
+      "chapter": "七下 Ch4｜4-2 生物間的互動關係",
       "title": "生物之間的交互關係（掠食・競爭・寄生・共生）",
       "answers": [
         "B",
@@ -3113,7 +3113,7 @@
       "id": 17,
       "slug": "foodweb",
       "subject": "bio",
-      "chapter": "翰林七下 Ch4｜4-3 生態系（食物鏈與食物網）",
+      "chapter": "七下 Ch4｜4-3 生態系（食物鏈與食物網）",
       "title": "食物鏈與食物網（交互作用與生物放大）",
       "answers": [
         "B",
@@ -3218,7 +3218,7 @@
       "id": 18,
       "slug": "energy-cycle",
       "subject": "bio",
-      "chapter": "翰林七下 Ch4｜4-3 生態系（能量流動與物質循環）",
+      "chapter": "七下 Ch4｜4-3 生態系（能量流動與物質循環）",
       "title": "能量塔：能量流動與物質循環（碳・氮・水）",
       "answers": [
         "C",
@@ -3323,7 +3323,7 @@
       "id": 35,
       "slug": "eco-types",
       "subject": "bio",
-      "chapter": "翰林七下 Ch4｜4-4 生態系的類型",
+      "chapter": "七下 Ch4｜4-4 生態系的類型",
       "title": "生態系的類型（陸域與水域生態系）",
       "answers": [
         "B",
@@ -3419,7 +3419,7 @@
       "id": 36,
       "slug": "biodiversity",
       "subject": "bio",
-      "chapter": "翰林七下 Ch5｜5-1～5-3 生物多樣性・外來種與保育",
+      "chapter": "七下 Ch5｜5-1～5-3 生物多樣性・外來種與保育",
       "title": "生物多樣性、外來種危機與生態保育",
       "answers": [
         "A",
@@ -3515,7 +3515,7 @@
       "id": 22,
       "slug": "biomagnify",
       "subject": "bio",
-      "chapter": "翰林七下 Ch5｜5-2 生物多樣性危機（生物放大作用）",
+      "chapter": "七下 Ch5｜5-2 生物多樣性危機（生物放大作用）",
       "title": "生物放大作用（重金屬・農藥累積與食安保育）",
       "answers": [
         "D",
@@ -3603,7 +3603,7 @@
       "id": 19,
       "slug": "density",
       "subject": "phychem",
-      "chapter": "翰林八上（第三冊）Ch1～Ch2｜基本測量・物質的世界",
+      "chapter": "八上（第三冊）Ch1～Ch2｜基本測量・物質的世界",
       "title": "測量、密度與水溶液濃度",
       "answers": [
         "C",
@@ -3698,7 +3698,7 @@
       "id": 37,
       "slug": "matter-air",
       "subject": "phychem",
-      "chapter": "翰林八上（第三冊）Ch2｜2-1・2-3 物質變化・分離與空氣",
+      "chapter": "八上（第三冊）Ch2｜2-1・2-3 物質變化・分離與空氣",
       "title": "物質變化、混合物分離與空氣組成",
       "answers": [
         "B",
@@ -3794,7 +3794,7 @@
       "id": 38,
       "slug": "waves-sound",
       "subject": "phychem",
-      "chapter": "翰林八上（第三冊）Ch3｜3-1～3-4 波動與聲音",
+      "chapter": "八上（第三冊）Ch3｜3-1～3-4 波動與聲音",
       "title": "波動與聲音（波速・三要素・回聲測距）",
       "answers": [
         "B",
@@ -3890,7 +3890,7 @@
       "id": 20,
       "slug": "optics",
       "subject": "phychem",
-      "chapter": "翰林八上（第三冊）Ch4｜光、影像與顏色",
+      "chapter": "八上（第三冊）Ch4｜光、影像與顏色",
       "title": "光學（反射・折射・透鏡成像）",
       "answers": [
         "B",
@@ -3993,7 +3993,7 @@
       "id": 39,
       "slug": "heat-temp",
       "subject": "phychem",
-      "chapter": "翰林八上（第三冊）Ch5｜5-1～5-4 溫度與熱",
+      "chapter": "八上（第三冊）Ch5｜5-1～5-4 溫度與熱",
       "title": "溫度與熱（溫標・比熱・相變與熱傳播）",
       "answers": [
         "C",
@@ -4081,7 +4081,7 @@
       "id": 40,
       "slug": "atoms-elements",
       "subject": "phychem",
-      "chapter": "翰林八上（第三冊）Ch6｜6-1～6-5 物質的基本結構",
+      "chapter": "八上（第三冊）Ch6｜6-1～6-5 物質的基本結構",
       "title": "物質的基本結構（元素・週期表・原子與化學式）",
       "answers": [
         "B",
@@ -4177,7 +4177,7 @@
       "id": 41,
       "slug": "chem-rxn-redox",
       "subject": "phychem",
-      "chapter": "翰林八下（第四冊）Ch1～Ch2｜化學反應、莫耳計量與氧化還原",
+      "chapter": "八下（第四冊）Ch1～Ch2｜化學反應、莫耳計量與氧化還原",
       "title": "化學反應、莫耳計量與氧化還原",
       "answers": [
         "B",
@@ -4273,7 +4273,7 @@
       "id": 42,
       "slug": "acid-base",
       "subject": "phychem",
-      "chapter": "翰林八下（第四冊）Ch3｜電解質、酸鹼鹽與 pH 值中和滴定",
+      "chapter": "八下（第四冊）Ch3｜電解質、酸鹼鹽與 pH 值中和滴定",
       "title": "電解質、酸鹼鹽與 pH 值中和滴定",
       "answers": [
         "B",
@@ -4369,7 +4369,7 @@
       "id": 43,
       "slug": "rate-eq",
       "subject": "phychem",
-      "chapter": "翰林八下（第四冊）Ch4｜反應速率、碰撞學說與化學平衡",
+      "chapter": "八下（第四冊）Ch4｜反應速率、碰撞學說與化學平衡",
       "title": "反應速率、碰撞學說與化學平衡",
       "answers": [
         "B",
@@ -4457,7 +4457,7 @@
       "id": 44,
       "slug": "organic",
       "subject": "phychem",
-      "chapter": "翰林八下（第四冊）Ch5｜有機化合物（烴・醇・酸・酯化・聚合物與皂化）",
+      "chapter": "八下（第四冊）Ch5｜有機化合物（烴・醇・酸・酯化・聚合物與皂化）",
       "title": "有機化合物（烴・醇・酸・酯化・聚合物與皂化）",
       "answers": [
         "B",
@@ -4553,7 +4553,7 @@
       "id": 45,
       "slug": "force-pressure",
       "subject": "phychem",
-      "chapter": "翰林八下（第四冊）Ch6｜力與平衡、摩擦力、大氣壓力與浮力",
+      "chapter": "八下（第四冊）Ch6｜力與平衡、摩擦力、大氣壓力與浮力",
       "title": "力與平衡、摩擦力、大氣壓力與浮力",
       "answers": [
         "B",
@@ -4649,7 +4649,7 @@
       "id": 46,
       "slug": "motion-newton",
       "subject": "phychem",
-      "chapter": "翰林九上（第五冊）Ch1～Ch2｜直線運動、自由落體與牛頓三大定律",
+      "chapter": "九上（第五冊）Ch1～Ch2｜直線運動、自由落體與牛頓三大定律",
       "title": "直線運動、自由落體與牛頓三大定律",
       "answers": [
         "B",
@@ -4745,7 +4745,7 @@
       "id": 47,
       "slug": "work-energy",
       "subject": "phychem",
-      "chapter": "翰林九上（第五冊）Ch3｜功、功率、力學能守恆與簡單機械",
+      "chapter": "九上（第五冊）Ch3｜功、功率、力學能守恆與簡單機械",
       "title": "功、功率、力學能守恆與簡單機械",
       "answers": [
         "C",
@@ -4841,7 +4841,7 @@
       "id": 48,
       "slug": "electricity",
       "subject": "phychem",
-      "chapter": "翰林九上（第五冊）Ch4｜靜電現象、歐姆定律與串並聯電路",
+      "chapter": "九上（第五冊）Ch4｜靜電現象、歐姆定律與串並聯電路",
       "title": "靜電現象、歐姆定律與串並聯電路",
       "answers": [
         "B",
@@ -4929,7 +4929,7 @@
       "id": 49,
       "slug": "electric-chem",
       "subject": "phychem",
-      "chapter": "翰林九下（第六冊）Ch1｜電與生活（電功率・電池・電解電鍍）",
+      "chapter": "九下（第六冊）Ch1｜電與生活（電功率・電池・電解電鍍）",
       "title": "電功率、用電安全、鋅銅電池與電解電鍍",
       "answers": [
         "C",
@@ -5025,7 +5025,7 @@
       "id": 50,
       "slug": "electromagnetism",
       "subject": "phychem",
-      "chapter": "翰林九下（第六冊）Ch2｜電與磁（磁場・安培右手・馬達・電磁感應）",
+      "chapter": "九下（第六冊）Ch2｜電與磁（磁場・安培右手・馬達・電磁感應）",
       "title": "磁場、電流磁效應、電動機與電磁感應",
       "answers": [
         "B",
@@ -5121,7 +5121,7 @@
       "id": 51,
       "slug": "earth-surface",
       "subject": "earth",
-      "chapter": "翰林九上（第五冊）Ch5｜地表作用、岩石礦物與地質事件",
+      "chapter": "九上（第五冊）Ch5｜地表作用、岩石礦物與地質事件",
       "title": "地表作用、岩石礦物與地質事件",
       "answers": [
         "B",
@@ -5217,7 +5217,7 @@
       "id": 52,
       "slug": "plate-quake",
       "subject": "earth",
-      "chapter": "翰林九上（第五冊）Ch6｜板塊運動、地震與臺灣地質構造",
+      "chapter": "九上（第五冊）Ch6｜板塊運動、地震與臺灣地質構造",
       "title": "板塊運動、地震與臺灣地質構造",
       "answers": [
         "B",
@@ -5313,7 +5313,7 @@
       "id": 53,
       "slug": "astronomy",
       "subject": "earth",
-      "chapter": "翰林九上（第五冊）Ch7｜探索宇宙、太陽系與日月地相對運動",
+      "chapter": "九上（第五冊）Ch7｜探索宇宙、太陽系與日月地相對運動",
       "title": "探索宇宙、太陽系與日月地相對運動",
       "answers": [
         "B",
@@ -5409,7 +5409,7 @@
       "id": 54,
       "slug": "weather-atmo",
       "subject": "earth",
-      "chapter": "翰林九下（第六冊）Ch3｜大氣分層、氣壓風系、鋒面與天氣圖",
+      "chapter": "九下（第六冊）Ch3｜大氣分層、氣壓風系、鋒面與天氣圖",
       "title": "大氣分層、氣壓風系、鋒面與天氣圖判讀",
       "answers": [
         "B",
@@ -5505,7 +5505,7 @@
       "id": 55,
       "slug": "climate-sustain",
       "subject": "earth",
-      "chapter": "翰林九下（第六冊）Ch4｜全球氣候變遷、聖嬰現象與永續發展",
+      "chapter": "九下（第六冊）Ch4｜全球氣候變遷、聖嬰現象與永續發展",
       "title": "全球氣候變遷、聖嬰現象與永續發展",
       "answers": [
         "B",

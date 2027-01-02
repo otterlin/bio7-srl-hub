@@ -20,7 +20,7 @@
       skyTop: '#d7e6dc',
       skyBot: '#e8e0ca',
       ground: '#cbd6b2',
-      badge: 'POP-UP BIOLOGY ATLAS · 翰林國中生物 34 單元',
+      badge: 'POP-UP BIOLOGY ATLAS · 國中生物 34 單元',
       caption: '立體紙雕生物探索書｜顯微鏡・細胞葉綠體・DNA 雙螺旋與生態島嶼',
     },
     phychem: {
@@ -29,7 +29,7 @@
       skyTop: '#d4e1ec',
       skyBot: '#eae0cc',
       ground: '#d4ccb8',
-      badge: 'POP-UP PHYSICS & CHEMISTRY · 翰林國中理化 16 單元',
+      badge: 'POP-UP PHYSICS & CHEMISTRY · 國中理化 16 單元',
       caption: '立體紙雕理化實驗書｜三稜鏡分光・燒瓶反應・原子軌道與電磁力學',
     },
     earth: {
@@ -38,7 +38,7 @@
       skyTop: '#d4dbe8',
       skyBot: '#ebd8c0',
       ground: '#d9c6a6',
-      badge: 'POP-UP EARTH & SPACE ATLAS · 翰林國中地球科學 5 單元',
+      badge: 'POP-UP EARTH & SPACE ATLAS · 國中地球科學 5 單元',
       caption: '立體紙雕地球科學書｜板塊火山剖面・日月地軌道・大氣環流與氣候變遷',
     },
     maker: {

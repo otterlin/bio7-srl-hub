@@ -5,7 +5,7 @@
 [![History](https://img.shields.io/badge/科學史探索館-50%20經典%20150%20題-f59e0b?style=for-the-badge)](https://otterlin.github.io/bio7-srl-hub/history/)
 
 > **作者**：臺中市大雅國中 林永祥老師（`9502@tyjh.tc.edu.tw`）  
-> **課程對齊**：臺灣 108 課綱 翰林版國中自然第一～六冊（生物・理化・地球科學）＋ 創客數位製造課程（3D 列印・雷射切割・Onshape）
+> **課程對齊**：臺灣 108 課綱國中自然第一～六冊（生物・理化・地球科學）＋ 創客數位製造課程（3D 列印・雷射切割・Onshape）
 
 ---
 
@@ -21,9 +21,9 @@
 
 | 系統名稱 | 規模與核心功能 | 線上直達連結 |
 | :--- | :--- | :--- |
-| **🧬 國中生物總入口** | 翰林七上＋七下共 **34 單元**（零缺口完封・學生／教師公開課雙模式） | https://otterlin.github.io/bio7-srl-hub/ |
-| **⚛️ 國中理化總入口** | 翰林第三～六冊共 **16 單元**（八上～九下零缺口完封） | https://otterlin.github.io/phychem-srl-hub/ |
-| **🌍 地球科學總入口** | 翰林九上 Ch5～Ch7 ＋ 九下 Ch3～Ch4 共 **5 單元** | https://otterlin.github.io/earth-srl-hub/ |
+| **🧬 國中生物總入口** | 七上＋七下共 **34 單元**（零缺口完封・學生／教師公開課雙模式） | https://otterlin.github.io/bio7-srl-hub/ |
+| **⚛️ 國中理化總入口** | 自然第三～六冊共 **16 單元**（八上～九下零缺口完封） | https://otterlin.github.io/phychem-srl-hub/ |
+| **🌍 地球科學總入口** | 九上 Ch5～Ch7 ＋ 九下 Ch3～Ch4 共 **5 單元** | https://otterlin.github.io/earth-srl-hub/ |
 | **🛠️ 創客課程總入口** | 3D 列印・雷射切割・Onshape 3D 繪圖・Onshape 雷切繪圖共 **4 專題** | https://otterlin.github.io/maker-srl-hub/ |
 | **🔬 互動原理模擬實驗室** | 全站 **59 / 59 單元** HTML5 Canvas 即時動畫原理模擬 | https://otterlin.github.io/phychem-srl-hub/sim-lab/ |
 | **🖥️ 線上互動網頁簡報** | 全站 **59 / 59 單元** 互動簡報（定標・計時・翻牌・內嵌模擬・畫筆） | https://otterlin.github.io/phychem-srl-hub/slides/ |

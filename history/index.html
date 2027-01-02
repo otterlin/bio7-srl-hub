@@ -958,7 +958,7 @@
               <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
                 <div>
                   <div style="font-size:0.78rem; font-weight:800; color:var(--gold-soft);">🎨 全 50 書「摺紙阿特老師時空導覽 × 理論形成 4 格全彩漫畫」經典藝廊</div>
-                  <div style="font-size:1.06rem; font-weight:900; color:#fff;">${readyTotal === COMICS_BUNDLE.total ? '🏆 終極大滿貫完封：50 / 50 頁全彩上線（物理 15・化學 7・生物 18・地科 10｜100% 對齊翰林課本！）' : `全彩完稿進度：${readyTotal} / ${COMICS_BUNDLE.total} 頁（全 50 頁分鏡腳本 100% 就緒！）`}</div>
+                  <div style="font-size:1.06rem; font-weight:900; color:#fff;">${readyTotal === COMICS_BUNDLE.total ? '🏆 終極大滿貫完封：50 / 50 頁全彩上線（物理 15・化學 7・生物 18・地科 10｜100% 對齊 108 課綱課本！）' : `全彩完稿進度：${readyTotal} / ${COMICS_BUNDLE.total} 頁（全 50 頁分鏡腳本 100% 就緒！）`}</div>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                   <span class="score-chip ${readyTotal === COMICS_BUNDLE.total ? 'done' : ''}">${readyTotal === COMICS_BUNDLE.total ? '🏆 50 / 50 完封' : `⏰ 排程啟動：${esc(COMICS_BUNDLE.scheduleStart || '2026-12-30')}`}</span>
@@ -1091,7 +1091,7 @@
             <h2>${esc(b.title)} — ${esc(b.author)}</h2>
             <div class="orig-title">${esc(b.origTitle)}｜${esc(b.tagline)}</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:0.83rem; color:#cbd5e1;">
-              <span>📘 <strong>對應翰林課本：</strong>${esc(b.textbook)}</span>
+              <span>📘 <strong>對應國中自然課本：</strong>${esc(b.textbook)}</span>
               <span style="color:var(--gold-soft);">（108 課綱：<code>${esc(b.curriculum)}</code>）</span>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">

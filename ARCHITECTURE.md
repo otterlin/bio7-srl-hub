@@ -10,13 +10,13 @@
 
 ## 1. 系統願景與核心規模總覽
 
-本系統為一套針對 **臺灣 108 課綱（翰林版國中自然第一～六冊 ＋ 創客數位製造課程）** 所建置的**免伺服器（Serverless）、零外部依賴（Zero-Fetch）、雙軌評量（紙本 OMR ＋ 手機掃碼）** 自主學習數位教學生態系，完整支援公開授課的 **「說課 → 觀課 → 議課」** 與課堂 **「學生自學 → 組內共學 → 組間互學 → 教師導學」四學模式**。
+本系統為一套針對 **臺灣 108 課綱（國中自然第一～六冊 ＋ 創客數位製造課程）** 所建置的**免伺服器（Serverless）、零外部依賴（Zero-Fetch）、雙軌評量（紙本 OMR ＋ 手機掃碼）** 自主學習數位教學生態系，完整支援公開授課的 **「說課 → 觀課 → 議課」** 與課堂 **「學生自學 → 組內共學 → 組間互學 → 教師導學」四學模式**。
 
 | 系統支柱 / 共享引擎 | 核心規模 | 託管儲存庫與線上入口 |
 | :--- | :--- | :--- |
-| **🧬 國中生物總入口** | 翰林七上 Ch1～Ch6（15 單元）＋ 七下 Ch1～Ch5（19 單元）＝ **34 單元** | `otterlin/bio7-srl-hub`<br>https://otterlin.github.io/bio7-srl-hub/ |
-| **⚛️ 國中理化總入口** | 翰林第三～六冊（八上 6 ＋ 八下 5 ＋ 九上 3 ＋ 九下 2）＝ **16 單元** | `otterlin/phychem-srl-hub`<br>https://otterlin.github.io/phychem-srl-hub/ |
-| **🌍 地球科學總入口** | 翰林九上 Ch5～Ch7（3 單元）＋ 九下 Ch3～Ch4（2 單元）＝ **5 單元** | `otterlin/earth-srl-hub`<br>https://otterlin.github.io/earth-srl-hub/ |
+| **🧬 國中生物總入口** | 七上 Ch1～Ch6（15 單元）＋ 七下 Ch1～Ch5（19 單元）＝ **34 單元** | `otterlin/bio7-srl-hub`<br>https://otterlin.github.io/bio7-srl-hub/ |
+| **⚛️ 國中理化總入口** | 自然第三～六冊（八上 6 ＋ 八下 5 ＋ 九上 3 ＋ 九下 2）＝ **16 單元** | `otterlin/phychem-srl-hub`<br>https://otterlin.github.io/phychem-srl-hub/ |
+| **🌍 地球科學總入口** | 九上 Ch5～Ch7（3 單元）＋ 九下 Ch3～Ch4（2 單元）＝ **5 單元** | `otterlin/earth-srl-hub`<br>https://otterlin.github.io/earth-srl-hub/ |
 | **🛠️ 創客與生活科技總入口** | 3D 列印、雷射切割設計、Onshape 3D 繪圖、Onshape 雷切繪圖 ＝ **4 專題** | `otterlin/maker-srl-hub`<br>https://otterlin.github.io/maker-srl-hub/ |
 | **🔬 互動原理模擬實驗室** | 全站 **59 / 59 單元** HTML5 Canvas 即時動畫物理／生物／地科／創客模擬引擎 | `phychem-srl-hub/sim-lab/`<br>https://otterlin.github.io/phychem-srl-hub/sim-lab/ |
 | **🖥️ 線上互動網頁簡報** | 全站 **59 / 59 單元** 10～12 頁簡報（定標、四學計時、迷思翻牌、內嵌模擬、畫筆） | `phychem-srl-hub/slides/`<br>https://otterlin.github.io/phychem-srl-hub/slides/ |
@@ -198,7 +198,7 @@ d:\教學島嶼\自主學習教案\
 ├── ARCHITECTURE.md                                 # 📘 本系統架構說明書（全站技術藍圖）
 ├── HANDOFF.md                                      # 📋 專案即時交接總表、59 單元對照與變更日誌
 ├── 科學史理論形成彩漫_50書課本對齊腳本與排程總表.md # 🎨 50 本科學史理論形成彩漫排程總表
-├── 翰林七上生物15單元_108自然課綱學習內容對照表.xlsx # 📊 七上生物 15 單元 × 108 課綱對照 Excel
+├── 七上生物15單元_108自然課綱學習內容對照表.xlsx # 📊 七上生物 15 單元 × 108 課綱對照 Excel
 ├── bio7-srl-hub\                                   # 🧬 生物總入口 + omr-scanner/ + history/ + architecture.html
 ├── phychem-srl-hub\                                # ⚛️ 理化總入口 + sim-lab/ + slides/ + literacy/
 ├── earth-srl-hub\                                  # 🌍 地球科學總入口 + 5 單元子目錄
